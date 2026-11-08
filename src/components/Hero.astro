@@ -73,6 +73,11 @@ const whatsappDisplay = whatsappNumber.startsWith("49")
   @media (min-width: 761px) {
     .hero-copy > .hero-hint { max-width: none; text-align: center; }
   }
+  @media (min-width: 1422px) {
+    /* Keep a small crop at the top while preserving the truck at the bottom. */
+    .hero-layout { min-height: calc(100vw * 941 / 1672 - 140px); }
+    .hero-background img { object-position: center bottom; }
+  }
   @media (max-width: 1000px) {
     .hero-background img { object-fit: contain; object-position: center bottom; }
     .hero-copy { width: 48%; }
