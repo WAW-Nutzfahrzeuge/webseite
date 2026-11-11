@@ -6,10 +6,21 @@ import { routeMap, getLocalizedEquivalentPath } from "../src/data/i18n.ts";
 const root = new URL("../dist/client/", import.meta.url);
 const readPage = (path) => readFile(new URL(`${path.replace(/^\//, "")}${path === "/" ? "" : "/"}index.html`, root), "utf8");
 const pages = Object.values(routeMap).flatMap((translations) => Object.entries(translations));
+const seenTitles = new Set();
+const seenDescriptions = new Set();
 pages.push(["de", "/danke"], ["en", "/en/danke"], ["fr", "/fr/danke"], ["de", "/standorte/bayern"], ["en", "/en/locations/bayern"], ["fr", "/fr/implantations/bayern"]);
 
 for (const [locale, path] of pages) {
   const html = await readPage(path);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title?.trim(), `${path}: nonempty title`);
+  assert.ok(description?.trim(), `${path}: nonempty description`);
+  assert.ok(!seenTitles.has(title), `${path}: duplicate title`);
+  assert.ok(!seenDescriptions.has(description), `${path}: duplicate description`);
+  seenTitles.add(title);
+  seenDescriptions.add(description);
+  assert.ok(html.includes(`property="og:title" content="${title}"`), `${path}: social title matches title`);
   assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`), path);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${path}: exactly one H1`);
   assert.match(html, new RegExp(`<link[^>]+rel="canonical"[^>]+href="https://www\\.wawnutzfahrzeuge\\.de${path === "/" ? "/" : path}"`), `${path}: canonical`);
@@ -61,7 +72,7 @@ for (const path of ["/", "/en", "/fr", "/kontakt", "/en/contact", "/fr/contact"]
     .map(([input]) => input)
     .filter((input) => /\brequired(?:\s|>|=)/.test(input))
     .map((input) => input.match(/\bname="([^"]+)"/)?.[1]);
-  assert.deepEqual(requiredNames.sort(), ["name", "phone"], `${path}: only first-contact essentials required`);
+  assert.deepEqual(requiredNames.sort(), ["email", "name", "phone"], `${path}: first-contact essentials required`);
 }
 
 const homeHtml = await readPage("/");

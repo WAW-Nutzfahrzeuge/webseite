@@ -24,7 +24,7 @@ const additionalFields = ["company", "year", "mileage"] as const;
       <span>{copy.labels.phone}</span>
       <input name="phone" type="tel" autocomplete="tel" maxlength="40" required />
     </label>
-    {!compact && fields.map((name) => (
+    {fields.filter((name) => !compact || name === "email").map((name) => (
       <label>
         <span>{copy.labels[name]}</span>
         <input name={name} type={name === "email" ? "email" : "text"} required={name === "email"} autocomplete={name === "email" ? "email" : undefined} maxlength={name === "email" ? 254 : 140} placeholder={name === "vehicle" ? copy.vehicleHint : name === "condition" ? copy.conditionHint : undefined} />

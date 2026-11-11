@@ -15,18 +15,17 @@ export function absoluteUrl(path = "") {
     return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-export function createLocalBusinessSchema(url = site.url, description = site.description) {
+export function createLocalBusinessSchema() {
     const schema: Record<string, unknown> = {
         "@context": "https://schema.org",
         "@type": "AutoDealer",
         "@id": `${site.url}/#localbusiness`,
         name: site.name,
-        url,
-        description,
+        url: site.url,
+        description: site.description,
         email: site.email,
         telephone: site.phoneDisplay,
         image: `${site.url}/og-image.png`,
-        priceRange: "€€",
         address: {
             "@type": "PostalAddress",
             streetAddress: site.address.street,
@@ -49,6 +48,7 @@ export function createLocalBusinessSchema(url = site.url, description = site.des
         areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
         makesOffer: [
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "LKW Ankauf" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Sattelzugmaschinen Ankauf" } },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Nutzfahrzeuge Ankauf" } },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Auflieger Ankauf" } },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Anhänger Ankauf" } },

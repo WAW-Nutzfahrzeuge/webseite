@@ -13,6 +13,7 @@ const {
 } = Astro.props;
 
 const currentLang = lang;
+const canonicalUrl = new URL(canonical || Astro.url.pathname, site.url).href;
 const schemaItems = [
     createLocalBusinessSchema(),
     ...(Array.isArray(schema) ? schema : [schema]),
@@ -31,8 +32,9 @@ const defaultAlternate = alternateLinks.find((item) => item.hreflang === "de");
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {import.meta.env.VERCEL_ENV === "preview" && <meta name="robots" content="noindex,nofollow" />}
 
-    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="canonical" href={canonicalUrl} />
     {alternateLinks.map((item) => (
         <link rel="alternate" hreflang={item.hreflang} href={item.href} />
     ))}
@@ -47,7 +49,9 @@ const defaultAlternate = alternateLinks.find((item) => item.hreflang === "de");
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={currentLang === "fr" ? "fr_FR" : currentLang === "en" ? "en_GB" : "de_DE"} />
     <meta property="og:image" content="https://www.wawnutzfahrzeuge.de/og-image.png" />
 
     <meta name="twitter:card" content="summary_large_image" />

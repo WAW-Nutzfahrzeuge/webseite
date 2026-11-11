@@ -9,7 +9,7 @@ export const homeFaqs = [
   },
   {
     question: "Welche Angaben brauche ich für eine Anfrage?",
-    answer: "Im Formular reichen Name und Telefonnummer. Wenn vorhanden, ergänzen Sie Fahrzeugtyp, Baujahr, Laufleistung, Zustand und Fahrzeugstandort. Fotos und Fahrzeuglisten können Sie uns per E-Mail senden. Fehlende Angaben klären wir im Gespräch.",
+    answer: "Im Formular reichen Name, Telefonnummer und E-Mail-Adresse. Wenn vorhanden, ergänzen Sie Fahrzeugtyp, Baujahr, Laufleistung, Zustand und Fahrzeugstandort. Fotos und Fahrzeuglisten können Sie uns per E-Mail senden. Fehlende Angaben klären wir im Gespräch.",
   },
   {
     question: "Kann ich ein Fahrzeug aus dem Ausland anbieten?",
