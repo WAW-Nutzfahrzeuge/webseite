@@ -1,0 +1,63 @@
+---
+import { getLocaleFromPath } from "../data/i18n";
+const lang = getLocaleFromPath(Astro.url.pathname);
+const copy = {
+  de: { label: "WAW in Zahlen", over: "Über", years: "Jahre Erfahrung", trucks: "verkaufte LKW", locale: "de-DE" },
+  en: { label: "WAW in numbers", over: "Over", years: "years of experience", trucks: "trucks sold", locale: "en-GB" },
+  fr: { label: "WAW en chiffres", over: "Plus de", years: "ans d’expérience", trucks: "camions vendus", locale: "fr-FR" },
+}[lang];
+---
+<span aria-label={`${copy.over} ${(7000).toLocaleString(copy.locale)}`}>
+  <span aria-hidden="true">{copy.over} <span class="sales-value"><span data-experience-count="7000" data-number-locale={copy.locale}>{(7000).toLocaleString(copy.locale)}</span><i class="sales-pulse"></i></span></span>
+</span>
+<script>
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      const element = entry.target as HTMLElement;
+      const target = Number(element.dataset.experienceCount);
+      const formatter = new Intl.NumberFormat(element.dataset.numberLocale);
+      if (reduced.matches) continue;
+      let start: number;
+      const tick = (now: number) => {
+        start ??= now;
+        const progress = Math.min((now - start) / 1400, 1);
+        element.textContent = formatter.format(Math.round(target * progress));
+        if (progress < 1 && !reduced.matches) requestAnimationFrame(tick);
+        else element.textContent = formatter.format(target);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.5 });
+  document.querySelectorAll("[data-experience-count]").forEach((element) => observer.observe(element));
+</script>
+<style>
+  .sales-value { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+  [data-experience-count] { display: inline-block; font-variant-numeric: tabular-nums; }
+  .sales-pulse {
+    position: relative;
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #22c55e;
+  }
+  .sales-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 2px solid #22c55e;
+    border-radius: 50%;
+    animation: sales-pulse 2s linear infinite;
+  }
+  @keyframes sales-pulse {
+    from { transform: scale(0.65); opacity: 0.65; }
+    to { transform: scale(1.5); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sales-pulse::after { animation: none; opacity: 0.25; }
+  }
+</style>

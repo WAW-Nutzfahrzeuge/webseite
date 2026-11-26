@@ -30,11 +30,12 @@ const { lang = getLocaleFromPath(Astro.url.pathname) } = Astro.props;
 const copy = aboutPageCopy[lang];
 const canonical = absoluteUrl(localizePath("about", lang));
 
-const germanHeroStats = [
-  { value: "Direkt", label: "Ankauf von gewerblichen Fahrzeugen" },
-  { value: "Weltweit", label: "An- und Verkauf von Nutzfahrzeugen" },
-  { value: "1:1", label: "Direkte Ansprechpartner statt Umwege" },
-];
+import ExperienceStats from "./ExperienceStats.astro";
+const heroStats = {
+  de: [{ value: "Über 30", label: "Jahre Erfahrung" }, { value: "Über 7.000", label: "verkaufte LKW" }, { value: "Weltweit", label: "An- und Verkauf von Nutzfahrzeugen" }],
+  en: [{ value: "Over 30", label: "years of experience" }, { value: "Over 7,000", label: "trucks sold" }, { value: "Worldwide", label: "Buying and selling commercial vehicles" }],
+  fr: [{ value: "Plus de 30", label: "ans d’expérience" }, { value: "Plus de 7 000", label: "camions vendus" }, { value: "Mondial", label: "Achat et vente d’utilitaires" }],
+}[lang];
 
 const germanReasons = [
   {
@@ -122,7 +123,6 @@ const germanFaqs = [
   },
 ];
 
-const heroStats = lang === "de" ? germanHeroStats : copy.stats;
 const reasons = lang === "de" ? germanReasons : germanReasons.map((reason, index) => ({ ...reason, ...copy.reasons[index] }));
 const sellerGroups = lang === "de" ? germanSellerGroups : germanSellerGroups.map((group, index) => ({ ...group, ...copy.sellers[index] }));
 const keywords = lang === "de" ? germanKeywords : copy.keywords;
@@ -181,9 +181,9 @@ const schema = [
 
     <section class="about-stats" aria-label={copy.statsLabel}>
       <div class="container about-stats__grid">
-        {heroStats.map((stat) => (
+        {heroStats.map((stat, index) => (
           <article class="about-stat-card" data-animate>
-            <strong>{stat.value}</strong>
+            <strong>{index === 1 ? <ExperienceStats /> : stat.value}</strong>
             <span>{stat.label}</span>
           </article>
         ))}
