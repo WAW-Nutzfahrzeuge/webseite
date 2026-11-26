@@ -20,7 +20,7 @@ const whatsappDisplay = whatsappNumber.startsWith("49")
     </picture>
   <div class="container hero-layout">
     <div class="hero-copy">
-      <h1 id="hero-title">{c.hero[0]}<br />{c.hero[1]}</h1>
+      <h1 id="hero-title">{c.hero[0]}<br />{c.hero[1].split(/(&)/).map((part) => part === "&" ? <span class="hero-ampersand">{part}</span> : part)}</h1>
       <p>{c.heroText}</p>
       <div class="hero-actions">
         {site.whatsappHref ? (
@@ -57,6 +57,7 @@ const whatsappDisplay = whatsappNumber.startsWith("49")
   .hero-layout { display: flex; align-items: center; min-height: clamp(560px, 52vw, 800px); padding-block: 56px; }
   .hero-copy { width: 43%; padding-block: 24px; }
   h1 { margin: 0; font-size: clamp(40px, 4.3vw, 68px); font-weight: 900; line-height: 1.06; color: var(--navy-deep); hyphens: none; text-wrap: initial; }
+  .hero-ampersand { font-family: "Montserrat", Arial, sans-serif; font-weight: 800; }
   .hero-copy > p { max-width: 510px; margin: 24px 0 0; color: #435063; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.65; }
   .hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; max-width: 240px; margin-top: 30px; margin-inline: auto; }
   .btn { gap: 8px; min-height: 44px; padding: 10px 16px; font-size: 14px; line-height: 1.4; border-radius: 8px; box-shadow: none; }
