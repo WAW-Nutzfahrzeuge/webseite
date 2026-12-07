@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { createServer } from "vite";
+import { supportedLocales } from "../src/data/localeRegistry.ts";
 
 let server;
 let POST;
@@ -106,4 +107,19 @@ test("missing required details and invalid email fail without sending mail", asy
   assert.equal(result.status, 400);
   assert.deepEqual(Object.keys(result.body.errors).sort(), ["email", "name", "phone"]);
   assert.equal(requests.length, 0);
+});
+
+test("every supported locale sends a confirmation and redirects within its language", async () => {
+  for (const locale of supportedLocales) {
+    const result = await submit({ locale, email: "seller@example.test" }, [accepted, accepted]);
+    assert.equal(result.status, 200, locale);
+    assert.equal(result.body.redirectTo, locale === "de" ? "/danke" : `/${locale}/danke`, locale);
+    assert.equal(requests.length, 2, locale);
+    assert.equal(requests[0].reply_to, "seller@example.test", locale);
+    assert.equal(requests[1].to, "seller@example.test", locale);
+    const invalid = await submit({ locale, email: "invalid" }, []);
+    assert.equal(invalid.status, 400, locale);
+    assert.ok(invalid.body.errors.email, locale);
+    assert.equal(requests.length, 0, locale);
+  }
 });

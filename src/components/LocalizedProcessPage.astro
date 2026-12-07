@@ -11,11 +11,12 @@ import AblaufInfo from "./AblaufInfo.astro";
 import AblaufFAQ from "./AblaufFAQ.astro";
 import AblaufCTA from "./AblaufCTA.astro";
 import { localizePath, type Locale } from "../data/i18n";
+import { expandRegionalLocales } from "../data/localeRegistry";
 import { absoluteUrl, createBreadcrumbSchema, createFaqSchema } from "../utils/seo";
 
-const { lang } = Astro.props as { lang: Exclude<Locale, "de"> };
+const { lang } = Astro.props as { lang: Locale };
 
-const content = {
+const content = expandRegionalLocales({
   en: {
     title: "Process | Sell trucks and commercial vehicles | WAW Commercial Vehicles",
     description:
@@ -73,28 +74,6 @@ const content = {
       { question: "Which documents do I need?", answer: "Registration documents, maintenance records, inspection reports and clear photos are helpful. For the first contact, vehicle type, location and your contact details are enough." },
       { question: "Do I have to deliver the vehicle myself?", answer: "Not necessarily. You can offer vehicles worldwide. Once we reach an agreement, we arrange handover, transport and possible pickup individually, depending on the vehicle and its location." },
     ],
-    cta: {
-      kicker: "SELL YOUR VEHICLE",
-      title: "Send your vehicle details and get a prompt response",
-      text: "Send us the key vehicle details. If documents are still missing, your contact details and a short description are enough to get started.",
-      callLabel: "Call now",
-      whatsappLabel: "WhatsApp",
-      whatsappText: "Message now",
-      source: "Process page EN",
-      submitLabel: "Sell your vehicle now",
-      sendingLabel: "Sending...",
-      privacyText: "Please see our privacy policy for information about how we process your details.",
-      defaultError: "Your inquiry could not be sent. Please try again or call us directly.",
-      placeholders: {
-        name: "Name",
-        phone: "Phone",
-        email: "Email",
-        vehicle: "Vehicle, e.g. MAN TGX",
-        year: "Year",
-        mileage: "Mileage (approx.)",
-        message: "Additional vehicle information",
-      },
-    },
   },
   fr: {
     title: "Processus | Vendre camions et véhicules utilitaires | WAW Véhicules Utilitaires",
@@ -153,30 +132,716 @@ const content = {
       { question: "Quels documents dois-je prévoir ?", answer: "Les documents du véhicule, justificatifs d'entretien, rapports de contrôle et photos claires sont utiles. Pour le premier contact, le type de véhicule, le lieu et vos coordonnées suffisent." },
       { question: "Dois-je livrer le véhicule moi-même ?", answer: "Pas forcément. Vous pouvez proposer des véhicules dans le monde entier. Une fois l'accord trouvé, nous convenons de la remise, du transport et d'un éventuel enlèvement selon le véhicule et son lieu." },
     ],
-    cta: {
-      kicker: "VENDRE VOTRE VÉHICULE",
-      title: "Envoyez les informations du véhicule et recevez un retour rapide",
-      text: "Envoyez-nous les informations essentielles du véhicule. S'il manque encore des documents, vos coordonnées et une courte description suffisent pour démarrer.",
-      callLabel: "Appeler maintenant",
-      whatsappLabel: "WhatsApp",
-      whatsappText: "Écrire maintenant",
-      source: "Processus FR",
-      submitLabel: "Vendre votre véhicule",
-      sendingLabel: "Envoi...",
-      privacyText: "Consultez notre politique de confidentialité pour le traitement de vos données.",
-      defaultError: "Votre demande n'a pas pu être envoyée. Veuillez réessayer ou nous appeler directement.",
-      placeholders: {
-        name: "Nom",
-        phone: "Téléphone",
-        email: "E-mail",
-        vehicle: "Véhicule, par ex. MAN TGX",
-        year: "Année",
-        mileage: "Kilométrage (env.)",
-        message: "Informations complémentaires sur le véhicule",
-      },
-    },
   },
-} as const;
+  de: {
+  "title": "Ablauf | LKW und Nutzfahrzeug verkaufen | WAW Nutzfahrzeuge",
+  "description": "So verkaufen Sie Ihren LKW oder Ihr Nutzfahrzeug an WAW: Fahrzeugdaten senden, Rückmeldung erhalten, Angebot abstimmen, Zahlung und Übergabe oder Abholung klären.",
+  "breadcrumbHome": "Startseite",
+  "breadcrumbCurrent": "Ablauf",
+  "hero": {
+    "kicker": "LKW VERKAUFEN",
+    "title": "So verkaufen Sie Ihr Nutzfahrzeug an WAW",
+    "text": "Senden Sie uns die wichtigsten Fahrzeugdaten. Wir melden uns zeitnah zurück und stimmen Angebot, Zahlung, Übergabe und mögliche Abholung direkt mit Ihnen ab.",
+    "primaryHref": "#anfrage",
+    "primaryLabel": "Fahrzeug unverbindlich anbieten",
+    "secondaryHref": localizePath("services", lang),
+    "secondaryLabel": "Leistungen ansehen",
+    "trustline": [
+      "Direkte Ansprechpartner",
+      "Faire Bewertung",
+      "Weltweiter Ankauf"
+    ]
+  },
+  "stepsKicker": "SO LÄUFT ES AB",
+  "stepsTitle": "In 5 klaren Schritten zum Verkauf",
+  "steps": [
+    {
+      "number": "01",
+      "title": "Fahrzeugdaten senden",
+      "text": "Nennen Sie Fahrzeugtyp, Marke, Baujahr, Kilometerstand, Standort und wenn möglich Fotos.",
+      "iconKey": "file"
+    },
+    {
+      "number": "02",
+      "title": "Rückmeldung erhalten",
+      "text": "Wir melden uns zeitnah und klären offene Punkte direkt mit Ihnen.",
+      "iconKey": "message"
+    },
+    {
+      "number": "03",
+      "title": "Angebot abstimmen",
+      "text": "Auf Basis Ihrer Angaben, Fotos und Unterlagen besprechen wir ein marktgerechtes Angebot.",
+      "iconKey": "euro"
+    },
+    {
+      "number": "04",
+      "title": "Zahlung festlegen",
+      "text": "Zahlungsart und Zeitpunkt stimmen wir vor der Übergabe klar mit Ihnen ab.",
+      "iconKey": "payment"
+    },
+    {
+      "number": "05",
+      "title": "Übergabe oder Abholung planen",
+      "text": "Nach der Einigung koordinieren wir die Übergabe oder eine mögliche Abholung zum passenden Termin.",
+      "iconKey": "truck"
+    }
+  ],
+  "benefitsKicker": "IHRE VORTEILE",
+  "benefitsTitle": "Warum Unternehmen und Fuhrparks an WAW verkaufen",
+  "benefits": [
+    {
+      "title": "Klare Abstimmung",
+      "text": "Vom ersten Kontakt bis zur Übergabe wissen Sie immer, was als Nächstes passiert.",
+      "iconKey": "shield"
+    },
+    {
+      "title": "Zeitnahe Rückmeldung",
+      "text": "Wir prüfen Ihre Angaben zügig und besprechen die nächsten Schritte direkt.",
+      "iconKey": "clock"
+    },
+    {
+      "title": "Faire Bewertung",
+      "text": "Unser Angebot richtet sich nach Fahrzeugdaten, Zustand und Standort.",
+      "iconKey": "euro"
+    },
+    {
+      "title": "Weltweiter Ankauf",
+      "text": "Bieten Sie uns einzelne Fahrzeuge oder komplette Fuhrparks weltweit direkt an.",
+      "iconKey": "map"
+    }
+  ],
+  "info": {
+    "kicker": "DIREKT & VERLÄSSLICH",
+    "title": "Ihr Verkauf in guten Händen",
+    "text": "Wir kaufen LKW, Auflieger, Anhänger, Transporter, Baumaschinen und komplette Fuhrparks an. Der Ablauf bleibt für Sie vom ersten Kontakt bis zur Übergabe klar, direkt und persönlich.",
+    "points": [
+      "Direkter Ankauf von Nutzfahrzeugen",
+      "Direkte Abstimmung mit festen Ansprechpartnern",
+      "Auch Fahrzeuge mit Schäden oder hoher Laufleistung",
+      "Alle Marken und Modelle"
+    ],
+    "imageAlt": "Nutzfahrzeuge auf einem Fahrzeugplatz",
+    "callLabel": "Direkt anrufen"
+  },
+  "faqTitle": "Häufige Fragen zum Verkauf",
+  "faqs": [
+    {
+      "question": "Wie schnell bekomme ich eine Rückmeldung?",
+      "answer": "Sobald Ihre Fahrzeugdaten bei uns eingehen, melden wir uns zeitnah zurück. Je vollständiger Ihre Angaben und Fotos sind, desto konkreter fällt unsere Einschätzung aus."
+    },
+    {
+      "question": "Entstehen mir Kosten?",
+      "answer": "Nein. Ihre Anfrage und die erste Abstimmung sind unverbindlich. Falls im weiteren Verlauf etwas zu klären ist, besprechen wir das vorab transparent mit Ihnen."
+    },
+    {
+      "question": "Kauft WAW auch Fahrzeuge mit Schäden?",
+      "answer": "Ja. Sie können uns auch LKW, Auflieger, Transporter, Baumaschinen und Fuhrparks mit Schäden, hoher Laufleistung oder älteren Baujahren anbieten."
+    },
+    {
+      "question": "Wie wird bezahlt?",
+      "answer": "Zahlungsart und Zahlungszeitpunkt vereinbaren wir vor der Übergabe mit Ihnen. Auch den Ablauf der Fahrzeugübergabe und mögliche Transportkosten stimmen wir vor dem Verkauf ab."
+    },
+    {
+      "question": "Welche Unterlagen brauche ich?",
+      "answer": "Hilfreich sind Fahrzeugschein, Fahrzeugbrief, Wartungsunterlagen, TÜV-Berichte und Fotos. Für den ersten Kontakt reichen Fahrzeugtyp, Standort und Ihre Kontaktdaten."
+    },
+    {
+      "question": "Muss ich das Fahrzeug selbst anliefern?",
+      "answer": "Nein, nicht zwingend. Sie können uns Fahrzeuge weltweit anbieten. Nach der Einigung stimmen wir Übergabe, Transport und mögliche Abholung je nach Fahrzeug und Standort individuell ab."
+    }
+  ]
+},
+  nl: {
+  "title": "Werkwijze | Vrachtwagens en bedrijfsvoertuigen verkopen | WAW",
+  "description": "Verkoop uw vrachtwagen of bedrijfsvoertuig aan WAW: stuur voertuiggegevens, ontvang snel reactie en bespreek het bod, de betaling en overdracht of ophaling.",
+  "breadcrumbHome": "Home",
+  "breadcrumbCurrent": "Werkwijze",
+  "hero": {
+    "kicker": "UW VRACHTWAGEN VERKOPEN",
+    "title": "Zo verkoopt u uw bedrijfsvoertuig aan WAW",
+    "text": "Stuur de belangrijkste voertuiggegevens. Wij reageren snel en stemmen het bod, de betaling, overdracht en eventuele ophaling rechtstreeks met u af.",
+    "primaryHref": "#anfrage",
+    "primaryLabel": "Uw voertuig vrijblijvend aanbieden",
+    "secondaryHref": localizePath("services", lang),
+    "secondaryLabel": "Diensten bekijken",
+    "trustline": [
+      "Rechtstreeks contact",
+      "Eerlijke waardebepaling",
+      "Wereldwijde inkoop"
+    ]
+  },
+  "stepsKicker": "ZO WERKT HET",
+  "stepsTitle": "Uw voertuig verkopen in 5 duidelijke stappen",
+  "steps": [
+    {
+      "number": "01",
+      "title": "Voertuiggegevens sturen",
+      "text": "Vermeld het voertuigtype, merk, bouwjaar, kilometerstand en locatie en stuur indien mogelijk foto's.",
+      "iconKey": "file"
+    },
+    {
+      "number": "02",
+      "title": "Reactie ontvangen",
+      "text": "Wij reageren snel en bespreken openstaande vragen rechtstreeks met u.",
+      "iconKey": "message"
+    },
+    {
+      "number": "03",
+      "title": "Het bod bespreken",
+      "text": "Op basis van uw gegevens, foto's en documenten bespreken wij een marktconform bod.",
+      "iconKey": "euro"
+    },
+    {
+      "number": "04",
+      "title": "Betaling afspreken",
+      "text": "Wij spreken de betaalwijze en het tijdstip duidelijk af vóór de overdracht.",
+      "iconKey": "payment"
+    },
+    {
+      "number": "05",
+      "title": "Overdracht of ophaling plannen",
+      "text": "Na akkoord plannen wij de overdracht of eventuele ophaling op een geschikt moment.",
+      "iconKey": "truck"
+    }
+  ],
+  "benefitsKicker": "UW VOORDELEN",
+  "benefitsTitle": "Waarom bedrijven en wagenparkbeheerders aan WAW verkopen",
+  "benefits": [
+    {
+      "title": "Duidelijke afspraken",
+      "text": "Van het eerste contact tot de overdracht weet u steeds wat de volgende stap is.",
+      "iconKey": "shield"
+    },
+    {
+      "title": "Snelle reactie",
+      "text": "Wij bekijken uw gegevens snel en bespreken de vervolgstappen rechtstreeks.",
+      "iconKey": "clock"
+    },
+    {
+      "title": "Eerlijke waardebepaling",
+      "text": "Ons bod is gebaseerd op voertuiggegevens, staat en locatie.",
+      "iconKey": "euro"
+    },
+    {
+      "title": "Wereldwijde inkoop",
+      "text": "Bied afzonderlijke voertuigen of complete wagenparken aan, waar ze ook staan.",
+      "iconKey": "map"
+    }
+  ],
+  "info": {
+    "kicker": "DIRECT & BETROUWBAAR",
+    "title": "Uw verkoop in goede handen",
+    "text": "Wij kopen vrachtwagens, opleggers, aanhangers, bestelwagens, bouwmachines en complete wagenparken. Van het eerste bericht tot de overdracht blijft het proces duidelijk, direct en persoonlijk.",
+    "points": [
+      "Rechtstreekse inkoop van bedrijfsvoertuigen",
+      "Rechtstreeks contact met vaste contactpersonen",
+      "Ook voertuigen met schade of hoge kilometerstand",
+      "Alle merken en modellen"
+    ],
+    "imageAlt": "Bedrijfsvoertuigen op een terrein",
+    "callLabel": "Nu bellen"
+  },
+  "faqTitle": "Veelgestelde vragen",
+  "faqs": [
+    {
+      "question": "Hoe snel krijg ik een reactie?",
+      "answer": "Zodra wij uw voertuiggegevens ontvangen, reageren wij zo snel mogelijk. Hoe vollediger de gegevens en foto's, hoe concreter onze beoordeling."
+    },
+    {
+      "question": "Zijn er kosten aan verbonden?",
+      "answer": "Nee. Uw aanvraag en het eerste overleg zijn vrijblijvend. Eventuele verdere afspraken bespreken wij vooraf transparant met u."
+    },
+    {
+      "question": "Koopt u ook beschadigde voertuigen?",
+      "answer": "Ja. U kunt ook vrachtwagens, aanhangers, bestelwagens, bouwmachines en wagenparken met schade, hoge kilometerstanden of oudere bouwjaren aanbieden."
+    },
+    {
+      "question": "Hoe verloopt de betaling?",
+      "answer": "Betaalwijze en tijdstip spreken wij vóór de overdracht af. Ook transport en eventuele kosten bespreken wij vóór de verkoop."
+    },
+    {
+      "question": "Welke documenten heb ik nodig?",
+      "answer": "Kentekenbewijzen, onderhoudsgegevens, keuringsrapporten en duidelijke foto's zijn nuttig. Voor het eerste contact volstaan voertuigtype, locatie en uw contactgegevens."
+    },
+    {
+      "question": "Moet ik het voertuig zelf brengen?",
+      "answer": "Niet noodzakelijk. U kunt wereldwijd voertuigen aanbieden. Na akkoord stemmen wij overdracht, transport en eventuele ophaling af op het voertuig en de locatie."
+    }
+  ]
+},
+  pl: {
+  "title": "Jak to działa | Sprzedaż ciężarówek i pojazdów użytkowych | WAW",
+  "description": "Sprzedaj ciężarówkę lub pojazd użytkowy WAW: prześlij dane, otrzymaj szybką odpowiedź i ustal ofertę, płatność oraz przekazanie lub odbiór.",
+  "breadcrumbHome": "Strona główna",
+  "breadcrumbCurrent": "Jak to działa",
+  "hero": {
+    "kicker": "SPRZEDAJ CIĘŻARÓWKĘ",
+    "title": "Tak sprzedasz swój pojazd użytkowy WAW",
+    "text": "Prześlij najważniejsze dane pojazdu. Szybko odpowiemy i bezpośrednio ustalimy ofertę, płatność, przekazanie oraz ewentualny odbiór.",
+    "primaryHref": "#anfrage",
+    "primaryLabel": "Zgłoś pojazd bez zobowiązań",
+    "secondaryHref": localizePath("services", lang),
+    "secondaryLabel": "Zobacz usługi",
+    "trustline": [
+      "Bezpośredni kontakt",
+      "Uczciwa wycena",
+      "Skup na całym świecie"
+    ]
+  },
+  "stepsKicker": "JAK TO DZIAŁA",
+  "stepsTitle": "Sprzedaj pojazd w 5 prostych krokach",
+  "steps": [
+    {
+      "number": "01",
+      "title": "Prześlij dane pojazdu",
+      "text": "Podaj typ, markę, rok produkcji, przebieg i lokalizację oraz, jeśli to możliwe, zdjęcia.",
+      "iconKey": "file"
+    },
+    {
+      "number": "02",
+      "title": "Otrzymaj odpowiedź",
+      "text": "Szybko odpowiemy i bezpośrednio wyjaśnimy wszelkie pytania.",
+      "iconKey": "message"
+    },
+    {
+      "number": "03",
+      "title": "Ustal ofertę",
+      "text": "Na podstawie danych, zdjęć i dokumentów omówimy ofertę zgodną z rynkiem.",
+      "iconKey": "euro"
+    },
+    {
+      "number": "04",
+      "title": "Ustal płatność",
+      "text": "Przed przekazaniem jasno uzgodnimy sposób i termin płatności.",
+      "iconKey": "payment"
+    },
+    {
+      "number": "05",
+      "title": "Zaplanuj przekazanie lub odbiór",
+      "text": "Po zawarciu porozumienia ustalimy dogodny termin przekazania lub ewentualnego odbioru.",
+      "iconKey": "truck"
+    }
+  ],
+  "benefitsKicker": "TWOJE KORZYŚCI",
+  "benefitsTitle": "Dlaczego firmy i operatorzy flot sprzedają WAW",
+  "benefits": [
+    {
+      "title": "Jasne ustalenia",
+      "text": "Od pierwszego kontaktu do przekazania zawsze znasz kolejny krok.",
+      "iconKey": "shield"
+    },
+    {
+      "title": "Szybka odpowiedź",
+      "text": "Sprawnie analizujemy dane i bezpośrednio omawiamy dalsze kroki.",
+      "iconKey": "clock"
+    },
+    {
+      "title": "Uczciwa wycena",
+      "text": "Oferta uwzględnia dane, stan i lokalizację pojazdu.",
+      "iconKey": "euro"
+    },
+    {
+      "title": "Skup na całym świecie",
+      "text": "Możesz zgłosić pojedyncze pojazdy lub całe floty niezależnie od lokalizacji.",
+      "iconKey": "map"
+    }
+  ],
+  "info": {
+    "kicker": "BEZPOŚREDNIO I RZETELNIE",
+    "title": "Sprzedaż w dobrych rękach",
+    "text": "Kupujemy ciężarówki, naczepy, przyczepy, samochody dostawcze, maszyny budowlane i całe floty. Od pierwszej wiadomości do przekazania proces jest jasny, bezpośredni i indywidualny.",
+    "points": [
+      "Bezpośredni skup pojazdów użytkowych",
+      "Stałe osoby kontaktowe",
+      "Także pojazdy uszkodzone i z dużym przebiegiem",
+      "Wszystkie marki i modele"
+    ],
+    "imageAlt": "Pojazdy użytkowe na placu",
+    "callLabel": "Zadzwoń teraz"
+  },
+  "faqTitle": "Najczęściej zadawane pytania",
+  "faqs": [
+    {
+      "question": "Jak szybko otrzymam odpowiedź?",
+      "answer": "Odpowiemy wkrótce po otrzymaniu danych pojazdu. Im pełniejsze dane i zdjęcia, tym dokładniejsza będzie ocena."
+    },
+    {
+      "question": "Czy ponoszę jakieś koszty?",
+      "answer": "Nie. Zapytanie i pierwsza rozmowa są niezobowiązujące. Dalsze kwestie omawiamy przejrzyście z wyprzedzeniem."
+    },
+    {
+      "question": "Czy kupujecie uszkodzone pojazdy?",
+      "answer": "Tak. Możesz zgłosić ciężarówki, przyczepy, samochody dostawcze, maszyny budowlane i floty z uszkodzeniami, dużym przebiegiem lub starszym rokiem produkcji."
+    },
+    {
+      "question": "Jak wygląda płatność?",
+      "answer": "Sposób i termin płatności ustalamy przed przekazaniem. Transport i ewentualne koszty omawiamy przed sprzedażą."
+    },
+    {
+      "question": "Jakich dokumentów potrzebuję?",
+      "answer": "Pomocne są dokumenty rejestracyjne, historia serwisu, przeglądy i wyraźne zdjęcia. Na początek wystarczą typ pojazdu, lokalizacja i dane kontaktowe."
+    },
+    {
+      "question": "Czy muszę sam dostarczyć pojazd?",
+      "answer": "Niekoniecznie. Przyjmujemy zgłoszenia z całego świata. Po uzgodnieniu oferty indywidualnie ustalamy przekazanie, transport i ewentualny odbiór."
+    }
+  ]
+},
+  es: {
+  "title": "Proceso | Vender camiones y vehículos industriales | WAW",
+  "description": "Venda su camión o vehículo industrial a WAW: envíe los datos, reciba una respuesta rápida y acuerde la oferta, el pago y la entrega o recogida.",
+  "breadcrumbHome": "Inicio",
+  "breadcrumbCurrent": "Proceso",
+  "hero": {
+    "kicker": "VENDA SU CAMIÓN",
+    "title": "Así vende su vehículo industrial a WAW",
+    "text": "Envíenos los datos principales. Le responderemos pronto y acordaremos directamente la oferta, el pago, la entrega y una posible recogida.",
+    "primaryHref": "#anfrage",
+    "primaryLabel": "Ofrezca su vehículo sin compromiso",
+    "secondaryHref": localizePath("services", lang),
+    "secondaryLabel": "Ver servicios",
+    "trustline": [
+      "Contacto directo",
+      "Valoración justa",
+      "Compra en todo el mundo"
+    ]
+  },
+  "stepsKicker": "ASÍ FUNCIONA",
+  "stepsTitle": "Venda su vehículo en 5 pasos claros",
+  "steps": [
+    {
+      "number": "01",
+      "title": "Envíe los datos",
+      "text": "Indique tipo de vehículo, marca, año, kilometraje y ubicación y, si es posible, adjunte fotos.",
+      "iconKey": "file"
+    },
+    {
+      "number": "02",
+      "title": "Reciba una respuesta",
+      "text": "Respondemos pronto y aclaramos las dudas directamente con usted.",
+      "iconKey": "message"
+    },
+    {
+      "number": "03",
+      "title": "Comente la oferta",
+      "text": "Con sus datos, fotos y documentos, comentamos una oferta ajustada al mercado.",
+      "iconKey": "euro"
+    },
+    {
+      "number": "04",
+      "title": "Acuerde el pago",
+      "text": "Definimos claramente el método y el momento del pago antes de la entrega.",
+      "iconKey": "payment"
+    },
+    {
+      "number": "05",
+      "title": "Organice la entrega o recogida",
+      "text": "Tras llegar a un acuerdo, coordinamos la entrega o una posible recogida en una fecha adecuada.",
+      "iconKey": "truck"
+    }
+  ],
+  "benefitsKicker": "SUS VENTAJAS",
+  "benefitsTitle": "Por qué empresas y flotas venden a WAW",
+  "benefits": [
+    {
+      "title": "Coordinación clara",
+      "text": "Desde el primer contacto hasta la entrega, siempre conoce el siguiente paso.",
+      "iconKey": "shield"
+    },
+    {
+      "title": "Respuesta rápida",
+      "text": "Revisamos sus datos con rapidez y comentamos directamente los siguientes pasos.",
+      "iconKey": "clock"
+    },
+    {
+      "title": "Valoración justa",
+      "text": "La oferta se basa en los datos, el estado y la ubicación del vehículo.",
+      "iconKey": "euro"
+    },
+    {
+      "title": "Compra mundial",
+      "text": "Ofrezca vehículos individuales o flotas completas desde cualquier lugar del mundo.",
+      "iconKey": "map"
+    }
+  ],
+  "info": {
+    "kicker": "DIRECTO Y FIABLE",
+    "title": "Su venta en buenas manos",
+    "text": "Compramos camiones, semirremolques, remolques, furgonetas, maquinaria de construcción y flotas completas. El proceso es claro, directo y personal, del primer mensaje a la entrega.",
+    "points": [
+      "Compra directa de vehículos industriales",
+      "Contacto directo con interlocutores fijos",
+      "También vehículos dañados o con alto kilometraje",
+      "Todas las marcas y modelos"
+    ],
+    "imageAlt": "Vehículos industriales en un recinto",
+    "callLabel": "Llamar ahora"
+  },
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Cuándo recibiré una respuesta?",
+      "answer": "Respondemos pronto tras recibir los datos. Cuanto más completos sean los datos y las fotos, más precisa será nuestra valoración."
+    },
+    {
+      "question": "¿Tiene algún coste?",
+      "answer": "No. Su consulta y el primer contacto no implican compromiso. Cualquier cuestión posterior se comenta con transparencia y antelación."
+    },
+    {
+      "question": "¿Compran vehículos dañados?",
+      "answer": "Sí. Puede ofrecer camiones, remolques, furgonetas, maquinaria y flotas con daños, alto kilometraje o años de fabricación antiguos."
+    },
+    {
+      "question": "¿Cómo se realiza el pago?",
+      "answer": "Acordamos el método y el momento del pago antes de la entrega. El transporte y sus posibles costes se comentan antes de la venta."
+    },
+    {
+      "question": "¿Qué documentos necesito?",
+      "answer": "Son útiles los documentos de matriculación, mantenimiento, inspecciones y fotos claras. Para empezar bastan el tipo, la ubicación y sus datos de contacto."
+    },
+    {
+      "question": "¿Debo entregar el vehículo personalmente?",
+      "answer": "No necesariamente. Puede ofrecer vehículos desde cualquier país. Acordamos la entrega, el transporte y una posible recogida según el vehículo y su ubicación."
+    }
+  ]
+},
+  it: {
+  "title": "Procedura | Vendere camion e veicoli commerciali | WAW",
+  "description": "Vendi il tuo camion o veicolo commerciale a WAW: invia i dati, ricevi una risposta rapida e concorda offerta, pagamento e consegna o ritiro.",
+  "breadcrumbHome": "Home",
+  "breadcrumbCurrent": "Procedura",
+  "hero": {
+    "kicker": "VENDI IL TUO CAMION",
+    "title": "Come vendere il tuo veicolo commerciale a WAW",
+    "text": "Inviaci i dati principali. Rispondiamo rapidamente e concordiamo direttamente offerta, pagamento, consegna ed eventuale ritiro.",
+    "primaryHref": "#anfrage",
+    "primaryLabel": "Proponi il veicolo senza impegno",
+    "secondaryHref": localizePath("services", lang),
+    "secondaryLabel": "Scopri i servizi",
+    "trustline": [
+      "Contatto diretto",
+      "Valutazione equa",
+      "Acquisto in tutto il mondo"
+    ]
+  },
+  "stepsKicker": "COME FUNZIONA",
+  "stepsTitle": "Vendi il veicolo in 5 semplici passi",
+  "steps": [
+    {
+      "number": "01",
+      "title": "Invia i dati",
+      "text": "Indica tipo, marca, anno, chilometraggio e posizione del veicolo e, se possibile, invia foto.",
+      "iconKey": "file"
+    },
+    {
+      "number": "02",
+      "title": "Ricevi una risposta",
+      "text": "Rispondiamo rapidamente e chiariamo direttamente ogni dubbio.",
+      "iconKey": "message"
+    },
+    {
+      "number": "03",
+      "title": "Concorda l'offerta",
+      "text": "In base a dati, foto e documenti discutiamo un'offerta in linea con il mercato.",
+      "iconKey": "euro"
+    },
+    {
+      "number": "04",
+      "title": "Definisci il pagamento",
+      "text": "Concordiamo modalità e tempi di pagamento prima della consegna.",
+      "iconKey": "payment"
+    },
+    {
+      "number": "05",
+      "title": "Pianifica consegna o ritiro",
+      "text": "Dopo l'accordo organizziamo la consegna o l'eventuale ritiro in una data adatta.",
+      "iconKey": "truck"
+    }
+  ],
+  "benefitsKicker": "I TUOI VANTAGGI",
+  "benefitsTitle": "Perché aziende e flotte vendono a WAW",
+  "benefits": [
+    {
+      "title": "Accordi chiari",
+      "text": "Dal primo contatto alla consegna sai sempre quale sarà il prossimo passo.",
+      "iconKey": "shield"
+    },
+    {
+      "title": "Risposta rapida",
+      "text": "Esaminiamo rapidamente i dati e discutiamo direttamente i prossimi passi.",
+      "iconKey": "clock"
+    },
+    {
+      "title": "Valutazione equa",
+      "text": "L'offerta si basa su dati, condizioni e posizione del veicolo.",
+      "iconKey": "euro"
+    },
+    {
+      "title": "Acquisto mondiale",
+      "text": "Puoi proporre veicoli singoli o intere flotte ovunque si trovino.",
+      "iconKey": "map"
+    }
+  ],
+  "info": {
+    "kicker": "DIRETTO E AFFIDABILE",
+    "title": "La tua vendita in buone mani",
+    "text": "Acquistiamo camion, semirimorchi, rimorchi, furgoni, macchine edili e flotte complete. Dal primo messaggio alla consegna, la procedura resta chiara, diretta e personale.",
+    "points": [
+      "Acquisto diretto di veicoli commerciali",
+      "Contatto diretto con referenti dedicati",
+      "Anche veicoli danneggiati o con chilometraggio elevato",
+      "Tutte le marche e i modelli"
+    ],
+    "imageAlt": "Veicoli commerciali in un piazzale",
+    "callLabel": "Chiama ora"
+  },
+  "faqTitle": "Domande frequenti",
+  "faqs": [
+    {
+      "question": "Quando riceverò una risposta?",
+      "answer": "Rispondiamo rapidamente dopo aver ricevuto i dati. Più completi sono dati e foto, più precisa sarà la valutazione."
+    },
+    {
+      "question": "Ci sono costi a mio carico?",
+      "answer": "No. La richiesta e il primo contatto sono senza impegno. Eventuali altre questioni vengono discusse prima con trasparenza."
+    },
+    {
+      "question": "Acquistate anche veicoli danneggiati?",
+      "answer": "Sì. Puoi proporre camion, rimorchi, furgoni, macchine edili e flotte con danni, chilometraggio elevato o di vecchia immatricolazione."
+    },
+    {
+      "question": "Come avviene il pagamento?",
+      "answer": "Concordiamo modalità e tempi prima della consegna. Anche il trasporto e gli eventuali costi vengono discussi prima della vendita."
+    },
+    {
+      "question": "Quali documenti servono?",
+      "answer": "Sono utili documenti di immatricolazione, manutenzione, revisioni e foto chiare. Per iniziare bastano tipo, posizione del veicolo e recapiti."
+    },
+    {
+      "question": "Devo consegnare personalmente il veicolo?",
+      "answer": "Non necessariamente. Puoi proporre veicoli da tutto il mondo. Dopo l'accordo definiamo consegna, trasporto ed eventuale ritiro in base al veicolo e alla posizione."
+    }
+  ]
+},
+  cs: {
+  "title": "Postup | Prodej nákladních a užitkových vozidel | WAW",
+  "description": "Prodejte nákladní nebo užitkové vozidlo WAW: zašlete údaje, získejte rychlou odpověď a dohodněte nabídku, platbu a předání nebo vyzvednutí.",
+  "breadcrumbHome": "Úvod",
+  "breadcrumbCurrent": "Postup",
+  "hero": {
+    "kicker": "PRODEJTE SVŮJ NÁKLADNÍ VŮZ",
+    "title": "Jak prodat užitkové vozidlo WAW",
+    "text": "Zašlete nám hlavní údaje o vozidle. Brzy se ozveme a přímo s vámi dohodneme nabídku, platbu, předání i případné vyzvednutí.",
+    "primaryHref": "#anfrage",
+    "primaryLabel": "Nabídněte vozidlo nezávazně",
+    "secondaryHref": localizePath("services", lang),
+    "secondaryLabel": "Zobrazit služby",
+    "trustline": [
+      "Přímý kontakt",
+      "Férové ocenění",
+      "Výkup po celém světě"
+    ]
+  },
+  "stepsKicker": "JAK TO FUNGUJE",
+  "stepsTitle": "Prodej vozidla v 5 přehledných krocích",
+  "steps": [
+    {
+      "number": "01",
+      "title": "Zašlete údaje",
+      "text": "Uveďte typ, značku, rok výroby, nájezd a umístění vozidla a pokud možno přiložte fotografie.",
+      "iconKey": "file"
+    },
+    {
+      "number": "02",
+      "title": "Získejte odpověď",
+      "text": "Brzy se ozveme a přímo s vámi vyjasníme případné otázky.",
+      "iconKey": "message"
+    },
+    {
+      "number": "03",
+      "title": "Dohodněte nabídku",
+      "text": "Na základě údajů, fotografií a dokumentů probereme nabídku odpovídající trhu.",
+      "iconKey": "euro"
+    },
+    {
+      "number": "04",
+      "title": "Dohodněte platbu",
+      "text": "Způsob a termín platby jasně dohodneme před předáním.",
+      "iconKey": "payment"
+    },
+    {
+      "number": "05",
+      "title": "Naplánujte předání nebo vyzvednutí",
+      "text": "Po dohodě zajistíme předání nebo případné vyzvednutí ve vhodném termínu.",
+      "iconKey": "truck"
+    }
+  ],
+  "benefitsKicker": "VAŠE VÝHODY",
+  "benefitsTitle": "Proč firmy a správci vozových parků prodávají WAW",
+  "benefits": [
+    {
+      "title": "Jasná domluva",
+      "text": "Od prvního kontaktu do předání vždy víte, jaký bude další krok.",
+      "iconKey": "shield"
+    },
+    {
+      "title": "Rychlá odpověď",
+      "text": "Údaje rychle prověříme a přímo probereme další postup.",
+      "iconKey": "clock"
+    },
+    {
+      "title": "Férové ocenění",
+      "text": "Nabídka vychází z údajů, stavu a umístění vozidla.",
+      "iconKey": "euro"
+    },
+    {
+      "title": "Celosvětový výkup",
+      "text": "Nabídněte jednotlivá vozidla nebo celé vozové parky odkudkoli na světě.",
+      "iconKey": "map"
+    }
+  ],
+  "info": {
+    "kicker": "PŘÍMO A SPOLEHLIVĚ",
+    "title": "Váš prodej v dobrých rukou",
+    "text": "Kupujeme nákladní vozy, návěsy, přívěsy, dodávky, stavební stroje a celé vozové parky. Od první zprávy do předání je postup jasný, přímý a osobní.",
+    "points": [
+      "Přímý výkup užitkových vozidel",
+      "Přímá domluva se stálými kontaktními osobami",
+      "Také poškozená vozidla a vysoký nájezd",
+      "Všechny značky a modely"
+    ],
+    "imageAlt": "Užitková vozidla na parkovišti",
+    "callLabel": "Zavolat nyní"
+  },
+  "faqTitle": "Časté dotazy",
+  "faqs": [
+    {
+      "question": "Jak rychle dostanu odpověď?",
+      "answer": "Ozveme se brzy po obdržení údajů. Čím úplnější jsou údaje a fotografie, tím přesnější bude naše posouzení."
+    },
+    {
+      "question": "Vzniknou mi nějaké náklady?",
+      "answer": "Ne. Poptávka a první domluva jsou nezávazné. Případné další otázky s vámi předem transparentně probereme."
+    },
+    {
+      "question": "Kupujete i poškozená vozidla?",
+      "answer": "Ano. Nabídnout můžete také nákladní vozy, přívěsy, dodávky, stavební stroje a vozové parky s poškozením, vysokým nájezdem nebo starším rokem výroby."
+    },
+    {
+      "question": "Jak probíhá platba?",
+      "answer": "Způsob a termín platby dohodneme před předáním. Přepravu a případné náklady probereme před prodejem."
+    },
+    {
+      "question": "Jaké dokumenty potřebuji?",
+      "answer": "Pomohou registrační doklady, servisní historie, protokoly z kontrol a jasné fotografie. Pro první kontakt stačí typ, umístění vozidla a vaše kontaktní údaje."
+    },
+    {
+      "question": "Musím vozidlo přistavit sám?",
+      "answer": "Ne nutně. Vozidla můžete nabídnout odkudkoli na světě. Po dohodě individuálně stanovíme předání, přepravu a případné vyzvednutí podle vozidla a jeho umístění."
+    }
+  ]
+},
+});
 
 const copy = content[lang];
 const canonical = absoluteUrl(localizePath("process", lang));
@@ -189,19 +854,19 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={copy.title} description={copy.description} canonical={canonical} schema={schema}>
-  <Header transparent />
+<BaseLayout title={copy.title} description={copy.description} canonical={canonical} schema={schema} lang={lang}>
+  <Header transparent lang={lang} />
 
   <main>
     <AblaufHero {...copy.hero} />
     <AblaufSteps kicker={copy.stepsKicker} title={copy.stepsTitle} steps={copy.steps} />
     <AblaufBenefits kicker={copy.benefitsKicker} title={copy.benefitsTitle} benefits={copy.benefits} />
     <AblaufInfo {...copy.info} />
-    <AblaufFAQ faqs={copy.faqs} title={copy.faqTitle} />
-    <AblaufCTA {...copy.cta} />
+    <AblaufFAQ faqs={copy.faqs} title={copy.faqTitle} kicker={copy.faqTitle} />
+    <AblaufCTA />
   </main>
 
-  <Footer />
-  <FloatingContact />
+  <Footer lang={lang} />
+  <FloatingContact lang={lang} />
   <ScrollAnimations />
 </BaseLayout>

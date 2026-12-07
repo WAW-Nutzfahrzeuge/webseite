@@ -1,12 +1,9 @@
 ---
 import { getLocaleFromPath, localizePath } from "../data/i18n";
+import { contactCopy, contactDisplayCopy } from "../data/contact";
 const lang = getLocaleFromPath(Astro.url.pathname);
-const inquiry = lang === "en" ? "Offer your vehicle without obligation" : lang === "fr" ? "Proposer votre véhicule sans engagement" : "Fahrzeug unverbindlich anbieten";
-const conditionText = lang === "en"
-  ? "Damaged, older, high-mileage, without inspection or non-running: offer your vehicle and we will assess whether a purchase is possible. The images illustrate vehicle types, not stock for sale."
-  : lang === "fr"
-    ? "Endommagé, ancien, fortement kilométré, sans contrôle technique ou non roulant : proposez votre véhicule. Nous examinerons la possibilité d'un rachat. Les images illustrent les types de véhicules, pas un stock à vendre."
-    : "Auch beschädigt, älter, mit hoher Laufleistung, ohne HU oder nicht fahrbereit: Bieten Sie uns Ihr Fahrzeug an. Ob ein Ankauf möglich ist, prüfen wir im Einzelfall. Die Bilder zeigen Fahrzeugarten, keine Verkaufsangebote.";
+const inquiry = contactCopy[lang].title;
+const conditionText = contactDisplayCopy[lang].vehicleCondition;
 const {
   kicker = "FAHRZEUGE",
   h1 = "Diese Fahrzeuge können Sie uns anbieten.",

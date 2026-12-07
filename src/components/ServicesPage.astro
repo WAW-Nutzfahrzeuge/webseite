@@ -15,6 +15,7 @@ import { site } from "../data/site";
 import { absoluteUrl, createBreadcrumbSchema, createFaqSchema } from "../utils/seo";
 import { getLocaleFromPath, localizePath, ui, type Locale } from "../data/i18n";
 import { servicesPageCopy, translatedServices, translatedServiceFaqs } from "../data/services-page";
+import { expandRegionalLocales } from "../data/localeRegistry";
 
 interface Props { lang?: Locale }
 const { lang = getLocaleFromPath(Astro.url.pathname) } = Astro.props;
@@ -173,8 +174,13 @@ const germanServiceFaqs = [
   },
 ];
 
-const services = lang === "de" ? germanServices : germanServices.map((service, index) => ({ ...service, ...translatedServices[lang][index] }));
-const serviceFaqs = lang === "de" ? germanServiceFaqs : translatedServiceFaqs[lang];
+const localizeServices = (locale: keyof typeof translatedServices) => germanServices.map((service, index) => ({ ...service, ...translatedServices[locale][index] }));
+const services = expandRegionalLocales({
+  de: germanServices,
+  en: localizeServices("en"), fr: localizeServices("fr"), nl: localizeServices("nl"),
+  pl: localizeServices("pl"), es: localizeServices("es"), it: localizeServices("it"), cs: localizeServices("cs"),
+})[lang];
+const serviceFaqs = expandRegionalLocales({ de: germanServiceFaqs, ...translatedServiceFaqs })[lang];
 const canonical = absoluteUrl(localizePath("services", lang));
 const offerCatalogSchema = {
   "@context": "https://schema.org",

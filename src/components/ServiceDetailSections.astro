@@ -49,7 +49,7 @@ const copy = servicesPageCopy[lang];
           </div>
 
           <div class="service-detail-visual">
-            <img src={service.imageSrc} alt={lang === "de" ? `${service.title} ${copy.detail.imageAlt}` : `${copy.detail.imageAlt} ${service.title}`} loading="lazy" />
+            <img src={service.imageSrc} alt={`${service.title} – ${copy.detail.imageAlt}`} loading="lazy" />
             <span class="service-detail-number">{String(index + 1).padStart(2, "0")}</span>
             <strong>{service.title}</strong>
           </div>

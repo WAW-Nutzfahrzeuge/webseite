@@ -10,6 +10,7 @@ import { absoluteUrl, createBreadcrumbSchema } from "../utils/seo";
 import { getLocaleFromPath, localizePath, localizeCityPath, ui } from "../data/i18n";
 import { locationCopy } from "../data/locations";
 import { homeCopy } from "../data/home";
+import { stateName } from "../data/states";
 
 const lang = getLocaleFromPath(Astro.url.pathname);
 const c = locationCopy(lang);
@@ -36,7 +37,7 @@ const sortedCities = [...cities].sort((a, b) => a.name.localeCompare(b.name, "de
         <div class="city-results">
           {sortedCities.map((city) => (
             <a href={localizeCityPath(city.slug, lang)} data-city-result data-search={`${city.name} ${city.state}`} data-initial={String(city.showInNavigation)} hidden={!city.showInNavigation}>
-              <strong>{h.sellIn} {city.name}</strong><span>{city.state}</span>
+              <strong>{h.sellIn} {city.name}</strong><span>{stateName(city.state, lang)}</span>
             </a>
           ))}
         </div>
@@ -46,7 +47,7 @@ const sortedCities = [...cities].sort((a, b) => a.name.localeCompare(b.name, "de
     <section class="section state-section" aria-labelledby="state-list-title">
       <div class="container">
         <h2 id="state-list-title">{c.statesTitle}</h2>
-        <div class="state-links">{stateGroups.map((state) => <a href={`${localizePath("locations", lang)}/${state.slug}`}>{state.name}</a>)}</div>
+        <div class="state-links">{stateGroups.map((state) => <a href={`${localizePath("locations", lang)}/${state.slug}`}>{stateName(state.name, lang)}</a>)}</div>
         <p>{c.multiple}</p>
         <a href={localizePath("process", lang)}>{c.processLink}</a>
       </div>

@@ -1,6 +1,7 @@
 import type { Locale } from "./i18n";
+import { expandRegionalLocales } from "./localeRegistry";
 
-export const contactCopy = {
+export const contactCopy = expandRegionalLocales({
   de: {
     title: "Fahrzeug unverbindlich anbieten",
     intro: "Name, Telefonnummer und E-Mail-Adresse reichen für den ersten Kontakt. Alle Fahrzeugangaben sind freiwillig.",
@@ -85,8 +86,411 @@ export const contactCopy = {
     thanksText: "Votre demande a été envoyée. Nous examinerons vos informations et vous recontacterons. Vous pouvez nous envoyer photos et documents par e-mail.",
     call: "Appeler", email: "Envoyer un e-mail",
   },
-} satisfies Record<Locale, object>;
+  nl: {
+  "title": "Uw voertuig vrijblijvend aanbieden",
+  "intro": "Uw naam, telefoonnummer en e-mailadres zijn voldoende voor het eerste contact. Alle voertuiggegevens zijn optioneel.",
+  "attachments": "Stuur foto's, documenten en voertuiglijsten per e-mail of WhatsApp, indien beschikbaar. Dit formulier ondersteunt geen bestandsuploads.",
+  "details": "Meer voertuiggegevens (optioneel)",
+  "vehicleHint": "bijv. MAN TGX, oplegger of wagenpark",
+  "conditionHint": "bijv. motorschade, zonder keuring, niet rijklaar",
+  "submit": "Aanvraag versturen",
+  "sending": "Wordt verstuurd…",
+  "privacy": "Informatie over de verwerking van uw gegevens:",
+  "privacyLink": "Privacyverklaring",
+  "error": "Uw aanvraag kon niet worden verstuurd. Probeer het opnieuw of neem telefonisch of per e-mail contact met ons op.",
+  "validation": "Corrigeer de gemarkeerde gegevens.",
+  "nameError": "Vul uw naam in.",
+  "phoneError": "Vul een geldig telefoonnummer in.",
+  "emailError": "Vul een geldig e-mailadres in.",
+  "yearError": "Vul een geldig bouwjaar in.",
+  "timeError": "Laad de pagina opnieuw en verstuur uw aanvraag nogmaals, of neem telefonisch of per e-mail contact op.",
+  "rateError": "Te veel aanvragen. Probeer het later opnieuw of neem rechtstreeks contact op.",
+  "spamError": "De spambeveiliging heeft deze aanvraag geblokkeerd. Neem telefonisch of per e-mail contact op.",
+  "subject": "Uw aanvraag bij WAW Bedrijfsvoertuigen",
+  "greeting": "Hallo",
+  "confirmation": "Bedankt voor uw aanvraag bij WAW Bedrijfsvoertuigen. Wij hebben uw gegevens ontvangen en nemen contact met u op om de volgende stappen af te stemmen.",
+  "supplement": "U kunt deze e-mail beantwoorden met aanvullende informatie en foto's.",
+  "thanksTitle": "Bedankt voor uw aanvraag",
+  "thanksText": "Uw aanvraag is verstuurd. Wij bekijken uw gegevens en nemen contact met u op. Foto's en documenten kunt u per e-mail toesturen.",
+  "call": "Bellen",
+  "email": "E-mail sturen",
+  "labels": {
+    "name": "Naam *",
+    "phone": "Telefoon *",
+    "email": "E-mail *",
+    "vehicle": "Voertuig / type",
+    "location": "Locatie voertuig",
+    "condition": "Staat / bekende schade",
+    "company": "Bedrijf",
+    "year": "Bouwjaar",
+    "mileage": "Kilometerstand / bedrijfsuren",
+    "message": "Uw bericht (optioneel)"
+  }
+},
+  pl: {
+  "title": "Zgłoś pojazd bez zobowiązań",
+  "intro": "Na początek wystarczą imię i nazwisko, numer telefonu oraz adres e-mail. Dane pojazdu są opcjonalne.",
+  "attachments": "Zdjęcia, dokumenty i listy pojazdów prześlij e-mailem lub przez WhatsApp, jeśli jest dostępny. Formularz nie obsługuje załączników.",
+  "details": "Dodatkowe dane pojazdu (opcjonalnie)",
+  "vehicleHint": "np. MAN TGX, naczepa lub flota",
+  "conditionHint": "np. uszkodzony silnik, brak przeglądu, niesprawny",
+  "submit": "Wyślij zapytanie",
+  "sending": "Wysyłanie…",
+  "privacy": "Informacje o przetwarzaniu danych:",
+  "privacyLink": "Polityka prywatności",
+  "error": "Nie udało się wysłać zapytania. Spróbuj ponownie lub skontaktuj się telefonicznie albo e-mailem.",
+  "validation": "Popraw zaznaczone dane.",
+  "nameError": "Podaj imię i nazwisko.",
+  "phoneError": "Podaj prawidłowy numer telefonu.",
+  "emailError": "Podaj prawidłowy adres e-mail.",
+  "yearError": "Podaj prawidłowy rok produkcji.",
+  "timeError": "Odśwież stronę i wyślij zapytanie ponownie lub skontaktuj się telefonicznie albo e-mailem.",
+  "rateError": "Zbyt wiele zapytań. Spróbuj później lub skontaktuj się bezpośrednio.",
+  "spamError": "Ochrona przed spamem zablokowała zapytanie. Skontaktuj się telefonicznie lub e-mailem.",
+  "subject": "Twoje zapytanie do WAW Pojazdy Użytkowe",
+  "greeting": "Dzień dobry",
+  "confirmation": "Dziękujemy za kontakt z WAW Pojazdy Użytkowe. Otrzymaliśmy Twoje dane i skontaktujemy się w sprawie dalszych kroków.",
+  "supplement": "Odpowiedz na ten e-mail, aby dodać informacje i zdjęcia.",
+  "thanksTitle": "Dziękujemy za zapytanie",
+  "thanksText": "Zapytanie zostało wysłane. Sprawdzimy dane i skontaktujemy się w sprawie dalszych kroków. Zdjęcia i dokumenty możesz przesłać e-mailem.",
+  "call": "Zadzwoń",
+  "email": "Napisz e-mail",
+  "labels": {
+    "name": "Imię i nazwisko *",
+    "phone": "Telefon *",
+    "email": "E-mail *",
+    "vehicle": "Pojazd / typ",
+    "location": "Lokalizacja pojazdu",
+    "condition": "Stan / znane uszkodzenia",
+    "company": "Firma",
+    "year": "Rok produkcji",
+    "mileage": "Przebieg / motogodziny",
+    "message": "Wiadomość (opcjonalnie)"
+  }
+},
+  es: {
+  "title": "Ofrezca su vehículo sin compromiso",
+  "intro": "Su nombre, teléfono y correo electrónico bastan para el primer contacto. Los datos del vehículo son opcionales.",
+  "attachments": "Envíe fotos, documentos y listas de vehículos por correo electrónico o WhatsApp, si está disponible. Este formulario no admite archivos adjuntos.",
+  "details": "Más datos del vehículo (opcional)",
+  "vehicleHint": "p. ej., MAN TGX, semirremolque o flota",
+  "conditionHint": "p. ej., avería de motor, sin inspección, no circula",
+  "submit": "Enviar consulta",
+  "sending": "Enviando…",
+  "privacy": "Información sobre el tratamiento de sus datos:",
+  "privacyLink": "Política de privacidad",
+  "error": "No se pudo enviar su consulta. Inténtelo de nuevo o contacte por teléfono o correo electrónico.",
+  "validation": "Corrija los datos señalados.",
+  "nameError": "Introduzca su nombre.",
+  "phoneError": "Introduzca un teléfono válido.",
+  "emailError": "Introduzca un correo electrónico válido.",
+  "yearError": "Introduzca un año de fabricación válido.",
+  "timeError": "Recargue la página y envíe de nuevo la consulta, o contacte por teléfono o correo electrónico.",
+  "rateError": "Demasiadas consultas. Inténtelo más tarde o contacte directamente.",
+  "spamError": "La protección antispam bloqueó esta consulta. Contacte por teléfono o correo electrónico.",
+  "subject": "Su consulta a WAW Vehículos Industriales",
+  "greeting": "Hola",
+  "confirmation": "Gracias por contactar con WAW Vehículos Industriales. Hemos recibido sus datos y le contactaremos para acordar los siguientes pasos.",
+  "supplement": "Puede responder a este correo con información y fotos adicionales.",
+  "thanksTitle": "Gracias por su consulta",
+  "thanksText": "Su consulta se ha enviado. Revisaremos sus datos y le contactaremos para acordar los siguientes pasos. Puede enviar fotos y documentos por correo electrónico.",
+  "call": "Llamar",
+  "email": "Enviar correo",
+  "labels": {
+    "name": "Nombre *",
+    "phone": "Teléfono *",
+    "email": "Correo electrónico *",
+    "vehicle": "Vehículo / tipo",
+    "location": "Ubicación del vehículo",
+    "condition": "Estado / daños conocidos",
+    "company": "Empresa",
+    "year": "Año de fabricación",
+    "mileage": "Kilometraje / horas de servicio",
+    "message": "Mensaje (opcional)"
+  }
+},
+  it: {
+  "title": "Proponi il tuo veicolo senza impegno",
+  "intro": "Nome, numero di telefono e indirizzo e-mail sono sufficienti per il primo contatto. I dati del veicolo sono facoltativi.",
+  "attachments": "Invia foto, documenti ed elenchi di veicoli via e-mail o WhatsApp, se disponibile. Questo modulo non consente di allegare file.",
+  "details": "Altri dati del veicolo (facoltativi)",
+  "vehicleHint": "ad es. MAN TGX, semirimorchio o flotta",
+  "conditionHint": "ad es. motore guasto, senza revisione, non marciante",
+  "submit": "Invia richiesta",
+  "sending": "Invio in corso…",
+  "privacy": "Informazioni sul trattamento dei dati:",
+  "privacyLink": "Informativa sulla privacy",
+  "error": "Impossibile inviare la richiesta. Riprova o contattaci per telefono o e-mail.",
+  "validation": "Correggi i dati evidenziati.",
+  "nameError": "Inserisci il tuo nome.",
+  "phoneError": "Inserisci un numero di telefono valido.",
+  "emailError": "Inserisci un indirizzo e-mail valido.",
+  "yearError": "Inserisci un anno di immatricolazione valido.",
+  "timeError": "Ricarica la pagina e invia nuovamente la richiesta, oppure contattaci per telefono o e-mail.",
+  "rateError": "Troppe richieste. Riprova più tardi o contattaci direttamente.",
+  "spamError": "La protezione antispam ha bloccato la richiesta. Contattaci per telefono o e-mail.",
+  "subject": "La tua richiesta a WAW Veicoli Commerciali",
+  "greeting": "Buongiorno",
+  "confirmation": "Grazie per aver contattato WAW Veicoli Commerciali. Abbiamo ricevuto i tuoi dati e ti contatteremo per concordare i prossimi passi.",
+  "supplement": "Puoi rispondere a questa e-mail con ulteriori informazioni e foto.",
+  "thanksTitle": "Grazie per la tua richiesta",
+  "thanksText": "La richiesta è stata inviata. Esamineremo i dati e ti contatteremo per concordare i prossimi passi. Puoi inviare foto e documenti via e-mail.",
+  "call": "Chiama",
+  "email": "Invia e-mail",
+  "labels": {
+    "name": "Nome *",
+    "phone": "Telefono *",
+    "email": "E-mail *",
+    "vehicle": "Veicolo / tipo",
+    "location": "Posizione del veicolo",
+    "condition": "Condizioni / danni noti",
+    "company": "Azienda",
+    "year": "Anno",
+    "mileage": "Chilometraggio / ore di lavoro",
+    "message": "Messaggio (facoltativo)"
+  }
+},
+  cs: {
+  "title": "Nabídněte své vozidlo nezávazně",
+  "intro": "Pro první kontakt stačí jméno, telefonní číslo a e-mailová adresa. Údaje o vozidle jsou nepovinné.",
+  "attachments": "Fotografie, dokumenty a seznamy vozidel zašlete e-mailem nebo přes WhatsApp, pokud je dostupný. Tento formulář neumožňuje nahrávání souborů.",
+  "details": "Další údaje o vozidle (nepovinné)",
+  "vehicleHint": "např. MAN TGX, návěs nebo vozový park",
+  "conditionHint": "např. poškozený motor, bez technické kontroly, nepojízdné",
+  "submit": "Odeslat poptávku",
+  "sending": "Odesílání…",
+  "privacy": "Informace o zpracování vašich údajů:",
+  "privacyLink": "Zásady ochrany osobních údajů",
+  "error": "Poptávku se nepodařilo odeslat. Zkuste to znovu nebo nás kontaktujte telefonicky či e-mailem.",
+  "validation": "Opravte označené údaje.",
+  "nameError": "Zadejte své jméno.",
+  "phoneError": "Zadejte platné telefonní číslo.",
+  "emailError": "Zadejte platnou e-mailovou adresu.",
+  "yearError": "Zadejte platný rok výroby.",
+  "timeError": "Načtěte stránku znovu a odešlete poptávku, nebo nás kontaktujte telefonicky či e-mailem.",
+  "rateError": "Příliš mnoho poptávek. Zkuste to později nebo nás kontaktujte přímo.",
+  "spamError": "Ochrana proti spamu zablokovala poptávku. Kontaktujte nás telefonicky nebo e-mailem.",
+  "subject": "Vaše poptávka u WAW Užitková Vozidla",
+  "greeting": "Dobrý den",
+  "confirmation": "Děkujeme za kontaktování WAW Užitková Vozidla. Vaše údaje jsme obdrželi a ozveme se vám ohledně dalších kroků.",
+  "supplement": "Na tento e-mail můžete odpovědět s dalšími informacemi a fotografiemi.",
+  "thanksTitle": "Děkujeme za vaši poptávku",
+  "thanksText": "Vaše poptávka byla odeslána. Údaje prověříme a ozveme se vám ohledně dalších kroků. Fotografie a dokumenty můžete poslat e-mailem.",
+  "call": "Zavolat",
+  "email": "Napsat e-mail",
+  "labels": {
+    "name": "Jméno *",
+    "phone": "Telefon *",
+    "email": "E-mail *",
+    "vehicle": "Vozidlo / typ",
+    "location": "Umístění vozidla",
+    "condition": "Stav / známá poškození",
+    "company": "Firma",
+    "year": "Rok výroby",
+    "mileage": "Najeté kilometry / motohodiny",
+    "message": "Zpráva (nepovinné)"
+  }
+},
+});
 
 export function thankYouPath(locale: Locale) {
   return locale === "de" ? "/danke" : `/${locale}/danke`;
 }
+
+export const contactRequestErrors = expandRegionalLocales({
+  "de": {
+    "tooLarge": "Die Anfrage ist zu groß.",
+    "invalidFormat": "Ungültiges Anfrageformat."
+  },
+  "en": {
+    "tooLarge": "The inquiry is too large.",
+    "invalidFormat": "Invalid request format."
+  },
+  "fr": {
+    "tooLarge": "La demande est trop volumineuse.",
+    "invalidFormat": "Format de demande invalide."
+  },
+  "nl": {
+    "tooLarge": "De aanvraag is te groot.",
+    "invalidFormat": "Ongeldig aanvraagformaat."
+  },
+  "pl": {
+    "tooLarge": "Zapytanie jest zbyt duże.",
+    "invalidFormat": "Nieprawidłowy format zapytania."
+  },
+  "es": {
+    "tooLarge": "La consulta es demasiado grande.",
+    "invalidFormat": "Formato de solicitud no válido."
+  },
+  "it": {
+    "tooLarge": "La richiesta è troppo grande.",
+    "invalidFormat": "Formato della richiesta non valido."
+  },
+  "cs": {
+    "tooLarge": "Poptávka je příliš velká.",
+    "invalidFormat": "Neplatný formát požadavku."
+  }
+});
+
+export const contactDisplayCopy = expandRegionalLocales({
+  "de": {
+    "heroTitle": "Fahrzeug unverbindlich anbieten",
+    "heroText": "Einzelfahrzeug oder Fuhrpark – auch beschädigt, ohne HU oder nicht fahrbereit: Name, Telefonnummer und E-Mail-Adresse reichen für den ersten Kontakt.",
+    "methods": {
+      "kicker": "KONTAKTWEGE",
+      "title": "So erreichen Sie uns schnell und direkt.",
+      "text": "Nutzen Sie das Formular für den ersten Kontakt. Fahrzeuglisten, Fotos und Unterlagen können Sie uns per E-Mail senden. Wenn Sie lieber persönlich sprechen, rufen Sie uns an.",
+      "phoneLabel": "Direkt anrufen",
+      "whatsappText": "Jetzt per WhatsApp schreiben",
+      "whatsappHint": "Ideal für kurze Infos, Fotos und Rückfragen",
+      "emailLabel": "E-Mail",
+      "emailHint": "Für Fahrzeuglisten, Unterlagen und ausführlichere Angaben",
+      "locationLabel": "Standort",
+      "locationCountry": "Deutschland"
+    },
+    "faqKicker": "FRAGEN & ANTWORTEN",
+    "faqTitle": "Häufige Fragen zur Kontaktaufnahme",
+    "mapTitle": "Standort WAW Nutzfahrzeuge in Talkau",
+    "vehicleCondition": "Auch beschädigt, älter, mit hoher Laufleistung, ohne HU oder nicht fahrbereit: Bieten Sie uns Ihr Fahrzeug an. Ob ein Ankauf möglich ist, prüfen wir im Einzelfall. Die Bilder zeigen Fahrzeugarten, keine Verkaufsangebote."
+  },
+  "en": {
+    "heroTitle": "Offer your vehicle without obligation",
+    "heroText": "Individual vehicle or fleet – including damaged or non-running vehicles and those without inspection. Your name, phone number and email address are enough for the first contact.",
+    "methods": {
+      "kicker": "CONTACT OPTIONS",
+      "title": "Get in touch in the way that suits you best.",
+      "text": "Use the form for your first inquiry, or call us. Send photos, documents and vehicle lists by email.",
+      "phoneLabel": "Call us directly",
+      "whatsappText": "Message us on WhatsApp",
+      "whatsappHint": "Best for quick details, photos and questions",
+      "emailLabel": "Email",
+      "emailHint": "For vehicle lists, documents and more detailed information",
+      "locationLabel": "Location",
+      "locationCountry": "Germany"
+    },
+    "faqKicker": "QUESTIONS & ANSWERS",
+    "faqTitle": "Frequently asked questions",
+    "mapTitle": "WAW Commercial Vehicles in Talkau",
+    "vehicleCondition": "Damaged, older, high-mileage, without inspection or non-running: offer your vehicle and we will assess whether a purchase is possible. The images illustrate vehicle types, not stock for sale."
+  },
+  "fr": {
+    "heroTitle": "Proposer votre véhicule sans engagement",
+    "heroText": "Véhicule seul ou flotte, même endommagé, non roulant ou sans contrôle technique : votre nom, votre téléphone et votre adresse e-mail suffisent pour un premier contact.",
+    "methods": {
+      "kicker": "MOYENS DE CONTACT",
+      "title": "Contactez-nous de la manière la plus simple pour vous.",
+      "text": "Utilisez le formulaire pour une première demande, ou appelez-nous. Envoyez photos, documents et listes de véhicules par e-mail.",
+      "phoneLabel": "Appeler directement",
+      "whatsappText": "Écrire sur WhatsApp",
+      "whatsappHint": "Idéal pour envoyer rapidement infos, photos et questions",
+      "emailLabel": "E-mail",
+      "emailHint": "Pour les listes de véhicules, les documents et les informations détaillées",
+      "locationLabel": "Site",
+      "locationCountry": "Allemagne"
+    },
+    "faqKicker": "QUESTIONS ET RÉPONSES",
+    "faqTitle": "Questions fréquentes",
+    "mapTitle": "WAW Véhicules Utilitaires à Talkau",
+    "vehicleCondition": "Endommagé, ancien, fortement kilométré, sans contrôle technique ou non roulant : proposez votre véhicule. Nous examinerons la possibilité d'un rachat. Les images illustrent les types de véhicules, pas un stock à vendre."
+  },
+  "nl": {
+    "heroTitle": "Uw voertuig vrijblijvend aanbieden",
+    "heroText": "Eén voertuig of een wagenpark, ook beschadigd, zonder keuring of niet rijklaar. Uw naam, telefoonnummer en e-mailadres volstaan voor het eerste contact.",
+    "methods": {
+      "kicker": "CONTACTMOGELIJKHEDEN",
+      "title": "Neem contact op op de manier die u het beste uitkomt.",
+      "text": "Gebruik het formulier voor uw eerste aanvraag of bel ons. Stuur foto's, documenten en voertuiglijsten per e-mail.",
+      "phoneLabel": "Rechtstreeks bellen",
+      "whatsappText": "Stuur een WhatsApp-bericht",
+      "whatsappHint": "Voor korte informatie, foto's en vragen",
+      "emailLabel": "E-mail",
+      "emailHint": "Voor voertuiglijsten, documenten en uitgebreide informatie",
+      "locationLabel": "Locatie",
+      "locationCountry": "Duitsland"
+    },
+    "faqKicker": "VRAGEN & ANTWOORDEN",
+    "faqTitle": "Veelgestelde vragen",
+    "mapTitle": "WAW Bedrijfsvoertuigen in Talkau",
+    "vehicleCondition": "Beschadigd, ouder, met hoge kilometerstand, zonder keuring of niet rijklaar: bied uw voertuig aan. Wij beoordelen per geval of inkoop mogelijk is. De afbeeldingen tonen voertuigtypen, geen verkoopvoorraad."
+  },
+  "pl": {
+    "heroTitle": "Zgłoś pojazd bez zobowiązań",
+    "heroText": "Pojedynczy pojazd lub flota, także uszkodzone, niesprawne i bez przeglądu. Na początek wystarczą imię i nazwisko, telefon i e-mail.",
+    "methods": {
+      "kicker": "SPOSOBY KONTAKTU",
+      "title": "Skontaktuj się w najwygodniejszy dla siebie sposób.",
+      "text": "Wyślij pierwsze zapytanie przez formularz lub zadzwoń. Zdjęcia, dokumenty i listy pojazdów prześlij e-mailem.",
+      "phoneLabel": "Zadzwoń bezpośrednio",
+      "whatsappText": "Napisz przez WhatsApp",
+      "whatsappHint": "Do krótkich informacji, zdjęć i pytań",
+      "emailLabel": "E-mail",
+      "emailHint": "Do list pojazdów, dokumentów i szczegółowych informacji",
+      "locationLabel": "Lokalizacja",
+      "locationCountry": "Niemcy"
+    },
+    "faqKicker": "PYTANIA I ODPOWIEDZI",
+    "faqTitle": "Najczęściej zadawane pytania",
+    "mapTitle": "WAW Pojazdy Użytkowe w Talkau",
+    "vehicleCondition": "Uszkodzony, starszy, z dużym przebiegiem, bez przeglądu lub niesprawny: zgłoś swój pojazd. Indywidualnie sprawdzimy możliwość zakupu. Zdjęcia przedstawiają typy pojazdów, a nie oferty sprzedaży."
+  },
+  "es": {
+    "heroTitle": "Ofrezca su vehículo sin compromiso",
+    "heroText": "Vehículo individual o flota, incluso dañados, sin inspección o que no circulan. Para el primer contacto bastan su nombre, teléfono y correo electrónico.",
+    "methods": {
+      "kicker": "VÍAS DE CONTACTO",
+      "title": "Contacte de la manera que más le convenga.",
+      "text": "Use el formulario para su primera consulta o llámenos. Envíe fotos, documentos y listas de vehículos por correo electrónico.",
+      "phoneLabel": "Llámenos directamente",
+      "whatsappText": "Escriba por WhatsApp",
+      "whatsappHint": "Ideal para información breve, fotos y preguntas",
+      "emailLabel": "Correo electrónico",
+      "emailHint": "Para listas de vehículos, documentos e información detallada",
+      "locationLabel": "Ubicación",
+      "locationCountry": "Alemania"
+    },
+    "faqKicker": "PREGUNTAS Y RESPUESTAS",
+    "faqTitle": "Preguntas frecuentes",
+    "mapTitle": "WAW Vehículos Industriales en Talkau",
+    "vehicleCondition": "Dañado, antiguo, con alto kilometraje, sin inspección o que no circula: ofrezca su vehículo y valoraremos si es posible comprarlo. Las imágenes muestran tipos de vehículos, no existencias en venta."
+  },
+  "it": {
+    "heroTitle": "Proponi il tuo veicolo senza impegno",
+    "heroText": "Veicolo singolo o flotta, anche danneggiati, senza revisione o non marcianti. Per il primo contatto bastano nome, telefono ed e-mail.",
+    "methods": {
+      "kicker": "COME CONTATTARCI",
+      "title": "Contattaci nel modo più comodo per te.",
+      "text": "Usa il modulo per la prima richiesta oppure chiamaci. Invia foto, documenti ed elenchi di veicoli via e-mail.",
+      "phoneLabel": "Chiamaci direttamente",
+      "whatsappText": "Scrivici su WhatsApp",
+      "whatsappHint": "Ideale per informazioni rapide, foto e domande",
+      "emailLabel": "E-mail",
+      "emailHint": "Per elenchi di veicoli, documenti e informazioni dettagliate",
+      "locationLabel": "Sede",
+      "locationCountry": "Germania"
+    },
+    "faqKicker": "DOMANDE E RISPOSTE",
+    "faqTitle": "Domande frequenti",
+    "mapTitle": "WAW Veicoli Commerciali a Talkau",
+    "vehicleCondition": "Danneggiato, datato, con chilometraggio elevato, senza revisione o non marciante: proponi il veicolo e valuteremo la possibilità di acquisto. Le immagini mostrano tipi di veicoli, non mezzi in vendita."
+  },
+  "cs": {
+    "heroTitle": "Nabídněte své vozidlo nezávazně",
+    "heroText": "Jednotlivé vozidlo nebo vozový park, také poškozené, bez technické kontroly či nepojízdné. Pro první kontakt stačí jméno, telefon a e-mail.",
+    "methods": {
+      "kicker": "MOŽNOSTI KONTAKTU",
+      "title": "Kontaktujte nás způsobem, který vám vyhovuje.",
+      "text": "Pro první poptávku použijte formulář nebo zavolejte. Fotografie, dokumenty a seznamy vozidel zašlete e-mailem.",
+      "phoneLabel": "Zavolejte přímo",
+      "whatsappText": "Napište přes WhatsApp",
+      "whatsappHint": "Pro stručné informace, fotografie a dotazy",
+      "emailLabel": "E-mail",
+      "emailHint": "Pro seznamy vozidel, dokumenty a podrobné informace",
+      "locationLabel": "Sídlo",
+      "locationCountry": "Německo"
+    },
+    "faqKicker": "OTÁZKY A ODPOVĚDI",
+    "faqTitle": "Časté dotazy",
+    "mapTitle": "WAW Užitková Vozidla v Talkau",
+    "vehicleCondition": "Poškozené, starší, s vysokým nájezdem, bez technické kontroly nebo nepojízdné: nabídněte své vozidlo. Možnost výkupu posoudíme individuálně. Obrázky znázorňují typy vozidel, nikoli nabídky k prodeji."
+  }
+});

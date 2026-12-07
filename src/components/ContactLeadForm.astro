@@ -1,6 +1,6 @@
 ---
 import { Send } from "@lucide/astro";
-import { contactCopy } from "../data/contact";
+import { contactCopy, thankYouPath } from "../data/contact";
 import { getLocaleFromPath, localizePath } from "../data/i18n";
 
 const lang = getLocaleFromPath(Astro.url.pathname);
@@ -11,7 +11,7 @@ const fields = ["email", "vehicle", "location", "condition"] as const;
 const additionalFields = ["company", "year", "mileage"] as const;
 ---
 
-<form class:list={["contact-lead-form", { "contact-lead-form--light": variant === "light" }]} id="kontaktformular" data-contact-form data-error={copy.error} data-validation={copy.validation} data-sending={copy.sending} data-submit={copy.submit}>
+<form class:list={["contact-lead-form", { "contact-lead-form--light": variant === "light" }]} id="kontaktformular" data-contact-form data-error={copy.error} data-validation={copy.validation} data-sending={copy.sending} data-submit={copy.submit} data-thank-you={thankYouPath(lang)} data-field-errors={JSON.stringify({ name: copy.nameError, phone: copy.phoneError, email: copy.emailError, year: copy.yearError })}>
   <span class="form-border-shine" aria-hidden="true"></span>
   <h2>{title}</h2>
   <p>{copy.intro}</p>
@@ -64,6 +64,19 @@ const additionalFields = ["company", "year", "mileage"] as const;
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
     const buttonText = button.querySelector("span")!;
     const startedAt = form.querySelector<HTMLInputElement>("[data-form-started-at]")!;
+    const fieldErrors: Record<string, string> = JSON.parse(form.dataset.fieldErrors!);
+    const validate = (input: HTMLInputElement) => {
+      input.setCustomValidity("");
+      const value = input.value.trim();
+      const invalid = input.name === "name" ? value.length < 2
+        : input.name === "phone" ? !/^[+\d][\d\s()./-]+$/.test(value) || value.replace(/[^\d+]/g, "").length < 7 || value.replace(/[^\d+]/g, "").length > 24
+        : input.name === "email" ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value)
+        : input.name === "year" ? !!value && !/^[\d\s./-]{2,20}$/.test(value)
+        : false;
+      if (invalid) input.setCustomValidity(fieldErrors[input.name]);
+      return invalid;
+    };
+    form.noValidate = true;
     startedAt.value = String(Date.now());
 
     form.addEventListener("input", (event) => {
@@ -75,7 +88,16 @@ const additionalFields = ["company", "year", "mileage"] as const;
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (button.disabled || !form.reportValidity()) return;
+      if (button.disabled) return;
+      form.querySelectorAll<HTMLInputElement>("input").forEach((input) => {
+        if (fieldErrors[input.name]) {
+          if (validate(input)) {
+            input.closest("details")?.setAttribute("open", "");
+            input.setAttribute("aria-invalid", "true");
+          } else input.removeAttribute("aria-invalid");
+        }
+      });
+      if (!form.reportValidity()) return;
       status.textContent = "";
       button.disabled = true;
       buttonText.textContent = form.dataset.sending!;
@@ -104,7 +126,7 @@ const additionalFields = ["company", "year", "mileage"] as const;
           } else status.focus();
           return;
         }
-        window.location.assign(result.redirectTo || "/danke");
+        window.location.assign(result.redirectTo || form.dataset.thankYou!);
       } catch {
         status.textContent = form.dataset.error!;
         status.focus();

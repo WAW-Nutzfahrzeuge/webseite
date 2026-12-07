@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { site } from "../data/site";
 import { createLocalBusinessSchema } from "../utils/seo";
 import { getAlternates, getLocaleFromPath } from "../data/i18n";
+import { localeMeta, accessibilityCopy, type Locale } from "../data/localeRegistry";
 
 const {
     title = "WAW Nutzfahrzeuge",
@@ -12,7 +13,7 @@ const {
     lang = getLocaleFromPath(Astro.url.pathname)
 } = Astro.props;
 
-const currentLang = lang;
+const currentLang = lang as Locale;
 const canonicalUrl = new URL(canonical || Astro.url.pathname, site.url).href;
 const schemaItems = [
     createLocalBusinessSchema(),
@@ -51,7 +52,7 @@ const defaultAlternate = alternateLinks.find((item) => item.hreflang === "de");
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={currentLang === "fr" ? "fr_FR" : currentLang === "en" ? "en_GB" : "de_DE"} />
+    <meta property="og:locale" content={localeMeta[currentLang].og} />
     <meta property="og:image" content="https://www.wawnutzfahrzeuge.de/og-image.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -67,7 +68,7 @@ const defaultAlternate = alternateLinks.find((item) => item.hreflang === "de");
 </head>
 
 <body>
-<a class="skip-link" href="#main-content">{currentLang === "en" ? "Skip to content" : currentLang === "fr" ? "Aller au contenu" : "Zum Inhalt"}</a>
+<a class="skip-link" href="#main-content">{accessibilityCopy[currentLang].skip}</a>
 
 <slot />
 <script>

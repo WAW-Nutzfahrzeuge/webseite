@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { cities, indexableCitySlugs, cityAliasRoutes, stateGroups } from "../src/data/cities.ts";
-import { routeMap, getLocalizedEquivalentPath } from "../src/data/i18n.ts";
+import { routeMap, getLocalizedEquivalentPath, localizeCityPath, locales } from "../src/data/i18n.ts";
 
 const root = new URL("../dist/client/", import.meta.url);
 const readPage = (path) => readFile(new URL(`${path.replace(/^\//, "")}${path === "/" ? "" : "/"}index.html`, root), "utf8");
 const pages = Object.values(routeMap).flatMap((translations) => Object.entries(translations));
 const seenTitles = new Set();
 const seenDescriptions = new Set();
-pages.push(["de", "/danke"], ["en", "/en/danke"], ["fr", "/fr/danke"], ["de", "/standorte/bayern"], ["en", "/en/locations/bayern"], ["fr", "/fr/implantations/bayern"]);
+pages.push(...locales.flatMap(locale => [[locale, locale === "de" ? "/danke" : `/${locale}/danke`], [locale, `${routeMap.locations[locale]}/bayern`]]));
 
 for (const [locale, path] of pages) {
   const html = await readPage(path);
@@ -16,15 +16,20 @@ for (const [locale, path] of pages) {
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(title?.trim(), `${path}: nonempty title`);
   assert.ok(description?.trim(), `${path}: nonempty description`);
-  assert.ok(!seenTitles.has(title), `${path}: duplicate title`);
-  assert.ok(!seenDescriptions.has(description), `${path}: duplicate description`);
-  seenTitles.add(title);
-  seenDescriptions.add(description);
+  assert.ok(!seenTitles.has(`${locale}:${title}`), `${path}: duplicate title within language`);
+  assert.ok(!seenDescriptions.has(`${locale}:${description}`), `${path}: duplicate description within language`);
+  seenTitles.add(`${locale}:${title}`);
+  seenDescriptions.add(`${locale}:${description}`);
   assert.ok(html.includes(`property="og:title" content="${title}"`), `${path}: social title matches title`);
   assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`), path);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${path}: exactly one H1`);
   assert.match(html, new RegExp(`<link[^>]+rel="canonical"[^>]+href="https://www\\.wawnutzfahrzeuge\\.de${path === "/" ? "/" : path}"`), `${path}: canonical`);
   assert.ok(!html.includes('href=""'), `${path}: empty link`);
+  if (!path.includes("danke")) {
+    for (const alternateLocale of locales) {
+      assert.ok(html.includes(`hreflang="${alternateLocale}"`), `${path}: alternate ${alternateLocale}`);
+    }
+  }
   const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer, `${path}: footer exists`);
   const footerBottom = footer.match(/<div class="container footer-bottom"[^>]*>([\s\S]*?)<\/div>/)?.[1];
@@ -64,7 +69,7 @@ for (const path of ["/impressum", "/en/legal-notice", "/fr/mentions-legales"]) {
   assert.doesNotMatch(html, /PLATZHALTER|PLACEHOLDER|À COMPLÉTER/, `${path}: register placeholders removed`);
 }
 
-for (const path of ["/", "/en", "/fr", "/kontakt", "/en/contact", "/fr/contact"]) {
+for (const path of locales.flatMap(locale => [routeMap.home[locale], routeMap.contact[locale]])) {
   const html = await readPage(path);
   const form = html.match(/<form[\s\S]*?<\/form>/)?.[0];
   assert.ok(form, `${path}: shared contact form`);
@@ -97,14 +102,14 @@ const mainContent = (html) => {
   assert.ok(content, "page has main content");
   return content;
 };
-const structure = (html) => [...mainContent(html).matchAll(/<\/?([a-z][a-z0-9-]*)(?:\s[^>]*?)?>/g)]
+const structure = (html) => [...mainContent(html).replace(/<span\b[^>]*class="hero-ampersand"[^>]*>([^<]*)<\/span>/g, "$1").matchAll(/<\/?([a-z][a-z0-9-]*)(?:\s[^>]*?)?>/g)]
   .map((match) => `${match[0].startsWith("</") ? "/" : ""}${match[1]}`);
 const images = (html) => [...mainContent(html).matchAll(/<(?:img|source)\b[^>]*>/g)]
   .map(([tag]) => tag.match(/\b(?:src|srcset)="([^"]+)"/)?.[1]);
 for (const key of ["home", "about", "services", "process", "vehicles", "locations", "contact", "legalNotice", "privacy", "terms"]) {
   const translations = routeMap[key];
   const german = await readPage(translations.de);
-  for (const locale of ["en", "fr"]) {
+  for (const locale of locales.filter(locale => locale !== "de")) {
     const path = translations[locale];
     const html = await readPage(path);
     assert.deepEqual(structure(html), structure(german), `${path}: shared markup structure`);
@@ -114,7 +119,7 @@ for (const key of ["home", "about", "services", "process", "vehicles", "location
 }
 for (const germanPath of ["/lkw-verkaufen/hamburg", "/lkw-verkaufen/berlin", `/lkw-verkaufen/${cities.find((city) => !indexableCitySlugs.has(city.slug)).slug}`, "/standorte/bayern"]) {
   const german = await readPage(germanPath);
-  for (const locale of ["en", "fr"]) {
+  for (const locale of locales.filter(locale => locale !== "de")) {
     const path = getLocalizedEquivalentPath(germanPath, locale);
     const html = await readPage(path);
     assert.deepEqual(structure(html), structure(german), `${path}: shared regional structure`);
@@ -150,7 +155,7 @@ for (const [, href] of homeMain.matchAll(/href="((?:\/[^"]*)?#[^"]+)"/g)) {
   assert.ok(targetHtml.includes(`id="${fragment}"`), `homepage link ${href}: missing anchor target`);
 }
 
-for (const path of ["/en/services", "/fr/services"]) {
+for (const path of locales.map(locale => routeMap.services[locale])) {
   const html = await readPage(path);
   for (const id of ["lkw", "nutzfahrzeuge", "sattelzugmaschinen", "auflieger", "anhaenger", "transporter", "baumaschinen", "fuhrpark"]) {
     assert.ok(html.includes(`id="${id}"`), `${path}#${id}: missing service target`);
@@ -163,12 +168,19 @@ assert.equal(urls.length, new Set(urls).size, "duplicate sitemap entries");
 assert.ok(!urls.some((path) => /\/danke$/.test(path)), "thank-you page in sitemap");
 assert.ok(!urls.some((path) => cityAliasRoutes.some((prefix) => path.startsWith(`/${prefix}/`))), "alias in sitemap");
 for (const city of cities) {
-  const path = `/lkw-verkaufen/${city.slug}`;
-  assert.equal(urls.includes(path), indexableCitySlugs.has(city.slug), `${path}: sitemap follows indexing policy`);
+  for (const locale of locales) {
+    const path = localizeCityPath(city.slug, locale);
+    const html = await readPage(path);
+    assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`), `${path}: correct language`);
+    assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${path}: one H1`);
+    assert.ok(html.includes(`rel="canonical" href="https://www.wawnutzfahrzeuge.de${path}"`), `${path}: canonical`);
+    assert.equal(html.includes('content="noindex,follow"'), !indexableCitySlugs.has(city.slug), `${path}: preserve city indexing policy`);
+    assert.equal(urls.includes(path), indexableCitySlugs.has(city.slug), `${path}: sitemap follows indexing policy`);
+  }
 }
 const genericCity = cities.find((city) => !indexableCitySlugs.has(city.slug));
 for (const path of [`/lkw-verkaufen/${genericCity.slug}`, `/en/sell-trucks/${genericCity.slug}`, `/fr/vendre-camion/${genericCity.slug}`]) {
   assert.match(await readPage(path), /content="noindex,follow"/, `${path}: generic city page must not be indexed`);
 }
 assert.ok(!(await readPage("/lkw-verkaufen/hamburg")).includes('content="noindex,follow"'), "edited Hamburg page should remain indexable");
-console.log(`Built-site checks passed: ${pages.length} main routes, localized service targets, forms, FAQ schema and ${cities.length} city sitemap decisions.`);
+console.log(`Built-site checks passed: ${pages.length} main routes, localized service targets, forms, FAQ schema and ${cities.length * locales.length} city routes.`);

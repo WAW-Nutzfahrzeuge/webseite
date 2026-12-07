@@ -1,14 +1,21 @@
 ---
 import { getLocaleFromPath } from "../data/i18n";
+import { expandRegionalLocales, localeMeta } from "../data/localeRegistry";
 const lang = getLocaleFromPath(Astro.url.pathname);
-const copy = {
+const copy = expandRegionalLocales({
   de: { label: "WAW in Zahlen", over: "Über", years: "Jahre Erfahrung", trucks: "verkaufte LKW", locale: "de-DE" },
   en: { label: "WAW in numbers", over: "Over", years: "years of experience", trucks: "trucks sold", locale: "en-GB" },
   fr: { label: "WAW en chiffres", over: "Plus de", years: "ans d’expérience", trucks: "camions vendus", locale: "fr-FR" },
-}[lang];
+  nl: { label: "WAW in cijfers", over: "Meer dan", years: "jaar ervaring", trucks: "verkochte vrachtwagens", locale: "nl-NL" },
+  pl: { label: "WAW w liczbach", over: "Ponad", years: "lat doświadczenia", trucks: "sprzedanych ciężarówek", locale: "pl-PL" },
+  es: { label: "WAW en cifras", over: "Más de", years: "años de experiencia", trucks: "camiones vendidos", locale: "es-ES" },
+  it: { label: "WAW in cifre", over: "Oltre", years: "anni di esperienza", trucks: "camion venduti", locale: "it-IT" },
+  cs: { label: "WAW v číslech", over: "Více než", years: "let zkušeností", trucks: "prodaných nákladních vozidel", locale: "cs-CZ" },
+})[lang];
+const numberLocale = localeMeta[lang].number;
 ---
-<span aria-label={`${copy.over} ${(7000).toLocaleString(copy.locale)}`}>
-  <span aria-hidden="true">{copy.over} <span class="sales-value"><span data-experience-count="7000" data-number-locale={copy.locale}>{(7000).toLocaleString(copy.locale)}</span><i class="sales-pulse"></i></span></span>
+<span aria-label={`${copy.over} ${(7000).toLocaleString(numberLocale)}`}>
+  <span aria-hidden="true">{copy.over} <span class="sales-value"><span data-experience-count="7000" data-number-locale={numberLocale}>{(7000).toLocaleString(numberLocale)}</span><i class="sales-pulse"></i></span></span>
 </span>
 <script>
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");

@@ -12,11 +12,12 @@ import ContactFAQ from "./ContactFAQ.astro";
 import ContactCallBar from "./ContactCallBar.astro";
 import { site } from "../data/site";
 import { localizeCityPath, localizePath, type Locale } from "../data/i18n";
+import { expandRegionalLocales } from "../data/localeRegistry";
 import { absoluteUrl, createBreadcrumbSchema, createFaqSchema } from "../utils/seo";
 
-const { lang } = Astro.props as { lang: Exclude<Locale, "de"> };
+const { lang } = Astro.props as { lang: Locale };
 
-const content = {
+const content = expandRegionalLocales({
   en: {
     title: "Contact | Sell trucks & commercial vehicles | WAW",
     description:
@@ -44,40 +45,6 @@ const content = {
       emailHint: "For vehicle lists, documents and more detailed information",
       locationLabel: "Location",
       locationCountry: "Germany",
-      form: {
-        kicker: "FORM",
-        title: "Offer your vehicle without obligation",
-        text: "Send us the key details about your vehicle or fleet. We will get back to you as soon as possible.",
-        help: "Do not have every detail ready? No problem. Your name, phone number and email address are enough for the first contact.",
-        source: "Contact page EN",
-        submitLabel: "Sell your vehicle now",
-        sendingLabel: "Sending...",
-        privacyText: "We use your details only to process your inquiry.",
-        defaultError: "We could not send your inquiry.",
-        fallbackError: "We could not send your inquiry. Please call us directly or message us on WhatsApp.",
-        labels: {
-          name: "Name *",
-          phone: "Phone *",
-          email: "Email",
-          company: "Company",
-          vehicle: "Vehicle / type",
-          year: "Year",
-          mileage: "Mileage",
-          condition: "Condition / notes",
-          message: "Your message",
-        },
-        placeholders: {
-          name: "Your name",
-          phone: "+49 ...",
-          email: "name@example.com",
-          company: "Company name (optional)",
-          vehicle: "e.g. truck, semi-trailer or van",
-          year: "e.g. 2018",
-          mileage: "e.g. 420,000 km",
-          condition: "e.g. roadworthy, engine damage, accident damage",
-          message: "Add any other details or questions here",
-        },
-      },
     },
     benefitsTitle: "What you can expect from us",
     benefits: [
@@ -136,40 +103,6 @@ const content = {
       emailHint: "Pour les listes de véhicules, les documents et les informations détaillées",
       locationLabel: "Site",
       locationCountry: "Allemagne",
-      form: {
-        kicker: "FORMULAIRE",
-        title: "Proposer votre véhicule sans engagement",
-        text: "Envoyez-nous les informations essentielles sur votre véhicule ou votre flotte. Nous vous recontactons rapidement.",
-        help: "Vous n'avez pas encore tous les détails ? Ce n'est pas un problème. Votre nom, votre adresse e-mail et votre numéro suffisent pour un premier contact.",
-        source: "Contact FR",
-        submitLabel: "Vendre votre véhicule maintenant",
-        sendingLabel: "Envoi en cours...",
-        privacyText: "Nous utilisons vos données uniquement pour traiter votre demande.",
-        defaultError: "Nous n'avons pas pu envoyer votre demande.",
-        fallbackError: "Nous n'avons pas pu envoyer votre demande. Merci de nous appeler directement ou de nous écrire sur WhatsApp.",
-        labels: {
-          name: "Nom *",
-          phone: "Téléphone *",
-          email: "E-mail",
-          company: "Entreprise",
-          vehicle: "Véhicule / type",
-          year: "Année",
-          mileage: "Kilométrage",
-          condition: "État / remarques",
-          message: "Votre message",
-        },
-        placeholders: {
-          name: "Votre nom",
-          phone: "+49 ...",
-          email: "nom@example.com",
-          company: "Nom de l'entreprise (facultatif)",
-          vehicle: "ex. camion, semi-remorque ou fourgon",
-          year: "ex. 2018",
-          mileage: "ex. 420 000 km",
-          condition: "ex. roulant, panne moteur, accidenté",
-          message: "Ajoutez ici toute précision ou question",
-        },
-      },
     },
     benefitsTitle: "Ce que vous pouvez attendre de nous",
     benefits: [
@@ -201,7 +134,631 @@ const content = {
     ],
     callBar: { eyebrow: "Vous préférez nous parler directement ?", title: "Appelez-nous directement.", buttonLabel: "Appeler directement" },
   },
-} as const;
+  de: {
+  "title": "Kontakt | Fahrzeug anbieten | WAW Nutzfahrzeuge",
+  "description": "Kontaktieren Sie WAW per Formular, WhatsApp oder Telefon und bieten Sie LKW, Nutzfahrzeuge, Auflieger, Anhänger, Transporter, Baumaschinen oder Fuhrparks unverbindlich an.",
+  "home": "Startseite",
+  "current": "Kontakt",
+  "hero": {
+    "kicker": "WIR SIND FÜR SIE DA",
+    "title": "Fahrzeug unverbindlich anbieten",
+    "text": "Einzelfahrzeug oder Fuhrpark – auch beschädigt, ohne HU oder nicht fahrbereit: Name, Telefonnummer und E-Mail-Adresse reichen für den ersten Kontakt.",
+    "trustline": [
+      "Zeitnahe Rückmeldung",
+      "Unverbindliche Anfrage",
+      "Direkte Ansprechpartner"
+    ]
+  },
+  "methods": {
+    "kicker": "KONTAKTWEGE",
+    "title": "So erreichen Sie uns schnell und direkt.",
+    "text": "Nutzen Sie das Formular für den ersten Kontakt. Fahrzeuglisten, Fotos und Unterlagen können Sie uns per E-Mail senden. Wenn Sie lieber persönlich sprechen, rufen Sie uns an.",
+    "phoneLabel": "Direkt anrufen",
+    "whatsappText": "Jetzt per WhatsApp schreiben",
+    "whatsappHint": "Ideal für kurze Infos, Fotos und Rückfragen",
+    "emailLabel": "E-Mail",
+    "emailHint": "Für Fahrzeuglisten, Unterlagen und ausführlichere Angaben",
+    "locationLabel": "Standort",
+    "locationCountry": "Deutschland",
+    "whatsappLabel": "WhatsApp"
+  },
+  "benefitsTitle": "Was Sie von uns erwarten können",
+  "benefits": [
+    {
+      "iconKey": "shield",
+      "title": "Zeitnahe Rückmeldung",
+      "text": "Wir melden uns zügig und besprechen die nächsten Schritte direkt mit Ihnen."
+    },
+    {
+      "iconKey": "clock",
+      "title": "Klare Einschätzung",
+      "text": "Unsere Rückmeldung basiert auf Fahrzeugdaten, Zustand und Standort."
+    },
+    {
+      "iconKey": "euro",
+      "title": "Unkomplizierter Ablauf",
+      "text": "Sie erhalten eine realistische Rückmeldung ohne unnötige Umwege."
+    },
+    {
+      "iconKey": "truck",
+      "title": "Abholung möglich",
+      "text": "Übergabe oder Abholung stimmen wir passend zu Fahrzeug und Standort ab."
+    },
+    {
+      "iconKey": "lock",
+      "title": "Vertrauliche Bearbeitung",
+      "text": "Wir behandeln Ihre Anfrage diskret und professionell."
+    }
+  ],
+  "map": {
+    "routeLabel": "Route planen",
+    "kicker": "STANDORT & ERREICHBARKEIT",
+    "title": "In Talkau zuhause – weltweit im Nutzfahrzeughandel",
+    "text": "Ob einzelnes Fahrzeug oder kompletter Fuhrpark: Sie können uns Ihr Nutzfahrzeug weltweit anbieten. Übergabe, Transport und mögliche Abholung stimmen wir individuell mit Ihnen ab.",
+    "bullets": [
+      "Anfahrt oder Abholung nach Absprache",
+      "Einzelfahrzeuge und Fuhrparks",
+      "Auch bei Schäden oder hoher Laufleistung",
+      "Persönliche Abstimmung ohne Umwege"
+    ],
+    "allLocationsHref": localizePath("locations", lang),
+    "allLocationsLabel": "Alle Ankaufgebiete ansehen",
+    "cityLinks": ["hamburg", "berlin", "hannover", "bremen"].map((slug) => ({ href: localizeCityPath(slug, lang), label: slug[0].toUpperCase() + slug.slice(1) }))
+  },
+  "faqTitle": "Häufige Fragen zur Kontaktaufnahme",
+  "faqs": [
+    {
+      "question": "Wie schnell melden Sie sich zurück?",
+      "answer": "In der Regel melden wir uns nach Eingang Ihrer Anfrage zeitnah bei Ihnen. Je vollständiger Ihre Angaben und Fotos sind, desto genauer können wir antworten."
+    },
+    {
+      "question": "Welche Angaben sollte ich mitsenden?",
+      "answer": "Hilfreich sind Fahrzeugtyp, Marke, Modell, Baujahr, Kilometerstand, Zustand, Standort sowie Fotos oder Unterlagen. Wenn noch nicht alles vorliegt, reichen für den Start auch Ihre Kontaktdaten."
+    },
+    {
+      "question": "Kann ich mein Fahrzeug auch per WhatsApp anbieten?",
+      "answer": site.whatsappHref ? "Ja. Über den WhatsApp-Link können Sie Fahrzeugdaten, Fotos und kurze Informationen senden." : "Aktuell ist hier keine bestätigte WhatsApp-Nummer hinterlegt. Nutzen Sie bitte das Formular, Telefon oder E-Mail."
+    },
+    {
+      "question": "Ist meine Anfrage unverbindlich?",
+      "answer": "Ja. Ihre Anfrage und die erste Abstimmung sind unverbindlich. Alles Weitere klären wir direkt mit Ihnen."
+    },
+    {
+      "question": "Kann ich mehrere Fahrzeuge oder einen ganzen Fuhrpark anbieten?",
+      "answer": "Ja. Wir kaufen einzelne Nutzfahrzeuge genauso wie komplette Fuhrparks von Unternehmen, Händlern und Fuhrparkbetreibern."
+    },
+    {
+      "question": "Kann ich Fotos und Unterlagen mitsenden?",
+      "answer": "Fotos, Fahrzeugschein oder Wartungsnachweise helfen bei der Einschätzung. Senden Sie diese bitte per E-Mail oder über einen verfügbaren WhatsApp-Link. Das Formular selbst enthält keinen Datei-Upload."
+    }
+  ],
+  "callBar": {
+    "eyebrow": "Sie möchten lieber direkt sprechen?",
+    "title": "Rufen Sie uns direkt an.",
+    "buttonLabel": "Direkt anrufen"
+  }
+},
+  nl: {
+  "title": "Contact | Vrachtwagens en bedrijfsvoertuigen verkopen | WAW",
+  "description": "Neem contact op met WAW via het formulier, WhatsApp of telefoon om vrachtwagens, aanhangers, bestelwagens, bouwmachines of wagenparken aan te bieden.",
+  "home": "Home",
+  "current": "Contact",
+  "hero": {
+    "kicker": "WIJ STAAN VOOR U KLAAR",
+    "title": "Uw voertuig vrijblijvend aanbieden",
+    "text": "Eén voertuig of een wagenpark, ook beschadigd, zonder keuring of niet rijklaar. Uw naam, telefoonnummer en e-mailadres volstaan voor het eerste contact.",
+    "trustline": [
+      "Snelle reactie",
+      "Vrijblijvende aanvraag",
+      "Vast aanspreekpunt"
+    ]
+  },
+  "methods": {
+    "kicker": "CONTACTMOGELIJKHEDEN",
+    "title": "Neem contact op op de manier die u het beste uitkomt.",
+    "text": "Gebruik het formulier voor uw eerste aanvraag of bel ons. Stuur foto's, documenten en voertuiglijsten per e-mail.",
+    "phoneLabel": "Rechtstreeks bellen",
+    "whatsappText": "Stuur een WhatsApp-bericht",
+    "whatsappHint": "Voor korte informatie, foto's en vragen",
+    "emailLabel": "E-mail",
+    "emailHint": "Voor voertuiglijsten, documenten en uitgebreide informatie",
+    "locationLabel": "Locatie",
+    "locationCountry": "Duitsland",
+    "whatsappLabel": "WhatsApp"
+  },
+  "benefitsTitle": "Wat u van ons kunt verwachten",
+  "benefits": [
+    {
+      "iconKey": "shield",
+      "title": "Snelle reactie",
+      "text": "Wij reageren snel en bespreken de vervolgstappen rechtstreeks met u."
+    },
+    {
+      "iconKey": "clock",
+      "title": "Duidelijke beoordeling",
+      "text": "Onze reactie is gebaseerd op voertuiggegevens, staat en locatie."
+    },
+    {
+      "iconKey": "euro",
+      "title": "Eenvoudig proces",
+      "text": "U krijgt een realistische reactie zonder onnodig heen en weer."
+    },
+    {
+      "iconKey": "truck",
+      "title": "Ophaling mogelijk",
+      "text": "Overdracht of ophaling stemmen wij af op het voertuig en de locatie."
+    },
+    {
+      "iconKey": "lock",
+      "title": "Vertrouwelijke behandeling",
+      "text": "Wij behandelen uw aanvraag discreet en professioneel."
+    }
+  ],
+  "map": {
+    "routeLabel": "Route plannen",
+    "kicker": "LOCATIE & WERKGEBIED",
+    "title": "Gevestigd in Talkau, wereldwijd actief in bedrijfsvoertuigen",
+    "text": "Eén voertuig of een compleet wagenpark: u kunt ons vanuit de hele wereld bedrijfsvoertuigen aanbieden. Wij stemmen overdracht, transport en eventuele ophaling individueel af.",
+    "bullets": [
+      "Ophaling of overdracht op locatie in overleg",
+      "Losse voertuigen en complete wagenparken",
+      "Ook voertuigen met schade of hoge kilometerstanden",
+      "Directe, persoonlijke afspraken"
+    ],
+    "allLocationsHref": localizePath("locations", lang),
+    "allLocationsLabel": "Inkoopgebieden bekijken",
+    "cityLinks": ["hamburg", "berlin", "hannover", "bremen"].map((slug) => ({ href: localizeCityPath(slug, lang), label: slug[0].toUpperCase() + slug.slice(1) }))
+  },
+  "faqTitle": "Veelgestelde vragen",
+  "faqs": [
+    {
+      "question": "Hoe snel neemt u contact met mij op?",
+      "answer": "Wij reageren doorgaans snel na ontvangst. Hoe vollediger uw gegevens en foto's, hoe nauwkeuriger onze reactie."
+    },
+    {
+      "question": "Welke gegevens moet ik sturen?",
+      "answer": "Voertuigtype, merk, model, bouwjaar, kilometerstand, staat, locatie, foto's en documenten zijn nuttig. Uw contactgegevens volstaan om te beginnen."
+    },
+    {
+      "question": "Kan ik mijn voertuig via WhatsApp aanbieden?",
+      "answer": site.whatsappHref ? "Ja. Gebruik de WhatsApp-link om voertuiggegevens en foto's te sturen." : "Er staat momenteel geen bevestigd WhatsApp-nummer vermeld. Gebruik het formulier, telefoon of e-mail."
+    },
+    {
+      "question": "Is mijn aanvraag vrijblijvend?",
+      "answer": "Ja. Uw aanvraag en het eerste overleg zijn vrijblijvend. Alle verdere afspraken maken wij rechtstreeks met u."
+    },
+    {
+      "question": "Kan ik meerdere voertuigen of een compleet wagenpark aanbieden?",
+      "answer": "Ja. Wij kopen losse bedrijfsvoertuigen en complete wagenparken van bedrijven, handelaren en wagenparkbeheerders."
+    },
+    {
+      "question": "Kan ik foto's en documenten sturen?",
+      "answer": "Stuur foto's, voertuiglijsten en documenten per e-mail of via een beschikbare WhatsApp-link. Dit formulier ondersteunt geen bestandsuploads."
+    }
+  ],
+  "callBar": {
+    "eyebrow": "Liever rechtstreeks met ons spreken?",
+    "title": "Bel ons rechtstreeks.",
+    "buttonLabel": "Rechtstreeks bellen"
+  }
+},
+  pl: {
+  "title": "Kontakt | Sprzedaż ciężarówek i pojazdów użytkowych | WAW",
+  "description": "Skontaktuj się z WAW przez formularz, WhatsApp lub telefon, aby zgłosić ciężarówki, przyczepy, samochody dostawcze, maszyny budowlane lub całe floty.",
+  "home": "Strona główna",
+  "current": "Kontakt",
+  "hero": {
+    "kicker": "JESTEŚMY DO DYSPOZYCJI",
+    "title": "Zgłoś pojazd bez zobowiązań",
+    "text": "Pojedynczy pojazd lub flota, także uszkodzone, niesprawne i bez przeglądu. Na początek wystarczą imię i nazwisko, telefon i e-mail.",
+    "trustline": [
+      "Szybka odpowiedź",
+      "Zapytanie bez zobowiązań",
+      "Bezpośredni kontakt"
+    ]
+  },
+  "methods": {
+    "kicker": "SPOSOBY KONTAKTU",
+    "title": "Skontaktuj się w najwygodniejszy dla siebie sposób.",
+    "text": "Wyślij pierwsze zapytanie przez formularz lub zadzwoń. Zdjęcia, dokumenty i listy pojazdów prześlij e-mailem.",
+    "phoneLabel": "Zadzwoń bezpośrednio",
+    "whatsappText": "Napisz przez WhatsApp",
+    "whatsappHint": "Do krótkich informacji, zdjęć i pytań",
+    "emailLabel": "E-mail",
+    "emailHint": "Do list pojazdów, dokumentów i szczegółowych informacji",
+    "locationLabel": "Lokalizacja",
+    "locationCountry": "Niemcy",
+    "whatsappLabel": "WhatsApp"
+  },
+  "benefitsTitle": "Czego możesz od nas oczekiwać",
+  "benefits": [
+    {
+      "iconKey": "shield",
+      "title": "Szybka odpowiedź",
+      "text": "Szybko odpowiadamy i bezpośrednio omawiamy dalsze kroki."
+    },
+    {
+      "iconKey": "clock",
+      "title": "Jasna ocena",
+      "text": "Ocena uwzględnia dane, stan i lokalizację pojazdu."
+    },
+    {
+      "iconKey": "euro",
+      "title": "Prosty proces",
+      "text": "Otrzymasz realistyczną odpowiedź bez zbędnej wymiany wiadomości."
+    },
+    {
+      "iconKey": "truck",
+      "title": "Możliwy odbiór",
+      "text": "Przekazanie lub odbiór dostosujemy do pojazdu i jego lokalizacji."
+    },
+    {
+      "iconKey": "lock",
+      "title": "Poufna obsługa",
+      "text": "Zapytania traktujemy dyskretnie i profesjonalnie."
+    }
+  ],
+  "map": {
+    "routeLabel": "Wyznacz trasę",
+    "kicker": "LOKALIZACJA I ZASIĘG",
+    "title": "Siedziba w Talkau, handel pojazdami użytkowymi na całym świecie",
+    "text": "Możesz zgłosić pojedynczy pojazd lub całą flotę z dowolnego miejsca na świecie. Przekazanie, transport i ewentualny odbiór ustalamy indywidualnie.",
+    "bullets": [
+      "Odbiór lub przekazanie na miejscu po uzgodnieniu",
+      "Pojedyncze pojazdy i całe floty",
+      "Także pojazdy uszkodzone lub z dużym przebiegiem",
+      "Bezpośrednie, indywidualne ustalenia"
+    ],
+    "allLocationsHref": localizePath("locations", lang),
+    "allLocationsLabel": "Zobacz obszary skupu",
+    "cityLinks": ["hamburg", "berlin", "hannover", "bremen"].map((slug) => ({ href: localizeCityPath(slug, lang), label: slug[0].toUpperCase() + slug.slice(1) }))
+  },
+  "faqTitle": "Najczęściej zadawane pytania",
+  "faqs": [
+    {
+      "question": "Jak szybko się odezwiecie?",
+      "answer": "Zwykle odpowiadamy wkrótce po otrzymaniu zapytania. Im pełniejsze dane i zdjęcia, tym dokładniejsza odpowiedź."
+    },
+    {
+      "question": "Jakie dane przesłać?",
+      "answer": "Pomocne są typ, marka, model, rok, przebieg, stan, lokalizacja, zdjęcia i dokumenty. Na początek wystarczą dane kontaktowe."
+    },
+    {
+      "question": "Czy mogę zgłosić pojazd przez WhatsApp?",
+      "answer": site.whatsappHref ? "Tak. Użyj odnośnika WhatsApp, aby przesłać dane i zdjęcia pojazdu." : "Obecnie nie podano potwierdzonego numeru WhatsApp. Skorzystaj z formularza, telefonu lub e-maila."
+    },
+    {
+      "question": "Czy zapytanie jest niezobowiązujące?",
+      "answer": "Tak. Zapytanie i pierwsza rozmowa nie zobowiązują do sprzedaży. Dalsze kwestie ustalamy bezpośrednio."
+    },
+    {
+      "question": "Czy mogę zgłosić kilka pojazdów lub całą flotę?",
+      "answer": "Tak. Kupujemy pojedyncze pojazdy użytkowe i całe floty od firm, handlarzy i operatorów flot."
+    },
+    {
+      "question": "Czy mogę wysłać zdjęcia i dokumenty?",
+      "answer": "Zdjęcia, listy pojazdów i dokumenty wyślij e-mailem lub przez dostępny WhatsApp. Formularz nie obsługuje załączników."
+    }
+  ],
+  "callBar": {
+    "eyebrow": "Wolisz porozmawiać bezpośrednio?",
+    "title": "Zadzwoń do nas.",
+    "buttonLabel": "Zadzwoń bezpośrednio"
+  }
+},
+  es: {
+  "title": "Contacto | Vender camiones y vehículos industriales | WAW",
+  "description": "Contacte con WAW por formulario, WhatsApp o teléfono para ofrecer camiones, remolques, furgonetas, maquinaria de construcción o flotas completas.",
+  "home": "Inicio",
+  "current": "Contacto",
+  "hero": {
+    "kicker": "ESTAMOS A SU DISPOSICIÓN",
+    "title": "Ofrezca su vehículo sin compromiso",
+    "text": "Vehículo individual o flota, incluso dañados, sin inspección o que no circulan. Para el primer contacto bastan su nombre, teléfono y correo electrónico.",
+    "trustline": [
+      "Respuesta rápida",
+      "Consulta sin compromiso",
+      "Interlocutor directo"
+    ]
+  },
+  "methods": {
+    "kicker": "VÍAS DE CONTACTO",
+    "title": "Contacte de la manera que más le convenga.",
+    "text": "Use el formulario para su primera consulta o llámenos. Envíe fotos, documentos y listas de vehículos por correo electrónico.",
+    "phoneLabel": "Llámenos directamente",
+    "whatsappText": "Escriba por WhatsApp",
+    "whatsappHint": "Ideal para información breve, fotos y preguntas",
+    "emailLabel": "Correo electrónico",
+    "emailHint": "Para listas de vehículos, documentos e información detallada",
+    "locationLabel": "Ubicación",
+    "locationCountry": "Alemania",
+    "whatsappLabel": "WhatsApp"
+  },
+  "benefitsTitle": "Qué puede esperar de nosotros",
+  "benefits": [
+    {
+      "iconKey": "shield",
+      "title": "Respuesta rápida",
+      "text": "Respondemos pronto y comentamos directamente los siguientes pasos."
+    },
+    {
+      "iconKey": "clock",
+      "title": "Valoración clara",
+      "text": "La respuesta se basa en los datos, el estado y la ubicación del vehículo."
+    },
+    {
+      "iconKey": "euro",
+      "title": "Proceso sencillo",
+      "text": "Recibe una respuesta realista sin intercambios innecesarios."
+    },
+    {
+      "iconKey": "truck",
+      "title": "Recogida disponible",
+      "text": "La entrega o recogida se organiza según el vehículo y su ubicación."
+    },
+    {
+      "iconKey": "lock",
+      "title": "Trato confidencial",
+      "text": "Tratamos su consulta con discreción y profesionalidad."
+    }
+  ],
+  "map": {
+    "routeLabel": "Cómo llegar",
+    "kicker": "UBICACIÓN Y COBERTURA",
+    "title": "En Talkau, comprando vehículos industriales en todo el mundo",
+    "text": "Puede ofrecer un vehículo o una flota completa desde cualquier lugar del mundo. Acordamos individualmente la entrega, el transporte y una posible recogida.",
+    "bullets": [
+      "Recogida o entrega en el lugar previo acuerdo",
+      "Vehículos individuales y flotas completas",
+      "También vehículos dañados o con alto kilometraje",
+      "Coordinación directa y personal"
+    ],
+    "allLocationsHref": localizePath("locations", lang),
+    "allLocationsLabel": "Ver zonas de compra",
+    "cityLinks": ["hamburg", "berlin", "hannover", "bremen"].map((slug) => ({ href: localizeCityPath(slug, lang), label: slug[0].toUpperCase() + slug.slice(1) }))
+  },
+  "faqTitle": "Preguntas frecuentes",
+  "faqs": [
+    {
+      "question": "¿Cuándo se pondrán en contacto conmigo?",
+      "answer": "Normalmente respondemos pronto tras recibir su consulta. Cuanto más completos sean sus datos y fotos, más precisa será la respuesta."
+    },
+    {
+      "question": "¿Qué datos debo enviar?",
+      "answer": "Son útiles el tipo, marca, modelo, año, kilometraje, estado, ubicación, fotos y documentos. Sus datos de contacto bastan para empezar."
+    },
+    {
+      "question": "¿Puedo ofrecer mi vehículo por WhatsApp?",
+      "answer": site.whatsappHref ? "Sí. Use el enlace de WhatsApp para enviar datos y fotos del vehículo." : "Actualmente no se indica ningún número de WhatsApp verificado. Use el formulario, el teléfono o el correo electrónico."
+    },
+    {
+      "question": "¿Mi consulta es sin compromiso?",
+      "answer": "Sí. Su consulta y el primer contacto no implican compromiso. Aclaramos lo demás directamente con usted."
+    },
+    {
+      "question": "¿Puedo ofrecer varios vehículos o una flota completa?",
+      "answer": "Sí. Compramos vehículos industriales individuales y flotas completas de empresas, comerciantes y gestores de flotas."
+    },
+    {
+      "question": "¿Puedo enviar fotos y documentos?",
+      "answer": "Envíe fotos, listas y documentos por correo electrónico o un enlace de WhatsApp disponible. El formulario no admite archivos adjuntos."
+    }
+  ],
+  "callBar": {
+    "eyebrow": "¿Prefiere hablar directamente?",
+    "title": "Llámenos directamente.",
+    "buttonLabel": "Llamar directamente"
+  }
+},
+  it: {
+  "title": "Contatti | Vendere camion e veicoli commerciali | WAW",
+  "description": "Contatta WAW tramite modulo, WhatsApp o telefono per proporre camion, rimorchi, furgoni, macchine edili o flotte complete.",
+  "home": "Home",
+  "current": "Contatti",
+  "hero": {
+    "kicker": "SIAMO A TUA DISPOSIZIONE",
+    "title": "Proponi il tuo veicolo senza impegno",
+    "text": "Veicolo singolo o flotta, anche danneggiati, senza revisione o non marcianti. Per il primo contatto bastano nome, telefono ed e-mail.",
+    "trustline": [
+      "Risposta rapida",
+      "Richiesta senza impegno",
+      "Referente diretto"
+    ]
+  },
+  "methods": {
+    "kicker": "COME CONTATTARCI",
+    "title": "Contattaci nel modo più comodo per te.",
+    "text": "Usa il modulo per la prima richiesta oppure chiamaci. Invia foto, documenti ed elenchi di veicoli via e-mail.",
+    "phoneLabel": "Chiamaci direttamente",
+    "whatsappText": "Scrivici su WhatsApp",
+    "whatsappHint": "Ideale per informazioni rapide, foto e domande",
+    "emailLabel": "E-mail",
+    "emailHint": "Per elenchi di veicoli, documenti e informazioni dettagliate",
+    "locationLabel": "Sede",
+    "locationCountry": "Germania",
+    "whatsappLabel": "WhatsApp"
+  },
+  "benefitsTitle": "Cosa puoi aspettarti da noi",
+  "benefits": [
+    {
+      "iconKey": "shield",
+      "title": "Risposta rapida",
+      "text": "Rispondiamo rapidamente e discutiamo direttamente i prossimi passi."
+    },
+    {
+      "iconKey": "clock",
+      "title": "Valutazione chiara",
+      "text": "La risposta si basa su dati, condizioni e posizione del veicolo."
+    },
+    {
+      "iconKey": "euro",
+      "title": "Procedura semplice",
+      "text": "Ricevi una risposta realistica senza scambi inutili."
+    },
+    {
+      "iconKey": "truck",
+      "title": "Ritiro disponibile",
+      "text": "Consegna o ritiro vengono concordati in base al veicolo e alla posizione."
+    },
+    {
+      "iconKey": "lock",
+      "title": "Gestione riservata",
+      "text": "Trattiamo la richiesta con discrezione e professionalità."
+    }
+  ],
+  "map": {
+    "routeLabel": "Indicazioni stradali",
+    "kicker": "SEDE E COPERTURA",
+    "title": "A Talkau, nel commercio di veicoli commerciali in tutto il mondo",
+    "text": "Puoi proporre un veicolo o un'intera flotta da qualsiasi parte del mondo. Concordiamo individualmente consegna, trasporto ed eventuale ritiro.",
+    "bullets": [
+      "Ritiro o consegna sul posto su accordo",
+      "Veicoli singoli e flotte complete",
+      "Anche veicoli danneggiati o con chilometraggio elevato",
+      "Accordi diretti e personali"
+    ],
+    "allLocationsHref": localizePath("locations", lang),
+    "allLocationsLabel": "Scopri le zone di acquisto",
+    "cityLinks": ["hamburg", "berlin", "hannover", "bremen"].map((slug) => ({ href: localizeCityPath(slug, lang), label: slug[0].toUpperCase() + slug.slice(1) }))
+  },
+  "faqTitle": "Domande frequenti",
+  "faqs": [
+    {
+      "question": "Quando mi ricontatterete?",
+      "answer": "Di norma rispondiamo rapidamente dopo la richiesta. Più completi sono dati e foto, più precisa sarà la risposta."
+    },
+    {
+      "question": "Quali dati devo inviare?",
+      "answer": "Sono utili tipo, marca, modello, anno, chilometraggio, condizioni, posizione, foto e documenti. Per iniziare bastano i recapiti."
+    },
+    {
+      "question": "Posso proporre il veicolo tramite WhatsApp?",
+      "answer": site.whatsappHref ? "Sì. Usa il link WhatsApp per inviare dati e foto del veicolo." : "Al momento non è indicato un numero WhatsApp verificato. Usa il modulo, il telefono o l'e-mail."
+    },
+    {
+      "question": "La richiesta è senza impegno?",
+      "answer": "Sì. La richiesta e il primo contatto sono senza impegno. Chiariremo il resto direttamente con te."
+    },
+    {
+      "question": "Posso proporre più veicoli o un'intera flotta?",
+      "answer": "Sì. Acquistiamo veicoli commerciali singoli e flotte complete da aziende, commercianti e gestori di flotte."
+    },
+    {
+      "question": "Posso inviare foto e documenti?",
+      "answer": "Invia foto, elenchi e documenti via e-mail o tramite un link WhatsApp disponibile. Il modulo non consente di allegare file."
+    }
+  ],
+  "callBar": {
+    "eyebrow": "Preferisci parlarci direttamente?",
+    "title": "Chiamaci direttamente.",
+    "buttonLabel": "Chiama direttamente"
+  }
+},
+  cs: {
+  "title": "Kontakt | Prodej nákladních a užitkových vozidel | WAW",
+  "description": "Kontaktujte WAW formulářem, přes WhatsApp nebo telefonicky a nabídněte nákladní vozy, přívěsy, dodávky, stavební stroje nebo celé vozové parky.",
+  "home": "Úvod",
+  "current": "Kontakt",
+  "hero": {
+    "kicker": "JSME TU PRO VÁS",
+    "title": "Nabídněte své vozidlo nezávazně",
+    "text": "Jednotlivé vozidlo nebo vozový park, také poškozené, bez technické kontroly či nepojízdné. Pro první kontakt stačí jméno, telefon a e-mail.",
+    "trustline": [
+      "Rychlá odpověď",
+      "Nezávazná poptávka",
+      "Přímá kontaktní osoba"
+    ]
+  },
+  "methods": {
+    "kicker": "MOŽNOSTI KONTAKTU",
+    "title": "Kontaktujte nás způsobem, který vám vyhovuje.",
+    "text": "Pro první poptávku použijte formulář nebo zavolejte. Fotografie, dokumenty a seznamy vozidel zašlete e-mailem.",
+    "phoneLabel": "Zavolejte přímo",
+    "whatsappText": "Napište přes WhatsApp",
+    "whatsappHint": "Pro stručné informace, fotografie a dotazy",
+    "emailLabel": "E-mail",
+    "emailHint": "Pro seznamy vozidel, dokumenty a podrobné informace",
+    "locationLabel": "Sídlo",
+    "locationCountry": "Německo",
+    "whatsappLabel": "WhatsApp"
+  },
+  "benefitsTitle": "Co od nás můžete očekávat",
+  "benefits": [
+    {
+      "iconKey": "shield",
+      "title": "Rychlá odpověď",
+      "text": "Rychle odpovíme a přímo s vámi probereme další postup."
+    },
+    {
+      "iconKey": "clock",
+      "title": "Jasné posouzení",
+      "text": "Odpověď vychází z údajů, stavu a umístění vozidla."
+    },
+    {
+      "iconKey": "euro",
+      "title": "Jednoduchý postup",
+      "text": "Získáte realistickou odpověď bez zbytečného dopisování."
+    },
+    {
+      "iconKey": "truck",
+      "title": "Možnost vyzvednutí",
+      "text": "Předání nebo vyzvednutí dohodneme podle vozidla a jeho umístění."
+    },
+    {
+      "iconKey": "lock",
+      "title": "Důvěrné zpracování",
+      "text": "Vaši poptávku vyřizujeme diskrétně a profesionálně."
+    }
+  ],
+  "map": {
+    "routeLabel": "Naplánovat trasu",
+    "kicker": "SÍDLO A PŮSOBNOST",
+    "title": "Sídlíme v Talkau, obchodujeme s užitkovými vozidly po celém světě",
+    "text": "Jednotlivé vozidlo i celý vozový park můžete nabídnout odkudkoli na světě. Předání, přepravu a případné vyzvednutí dohodneme individuálně.",
+    "bullets": [
+      "Vyzvednutí nebo předání na místě po dohodě",
+      "Jednotlivá vozidla i celé vozové parky",
+      "Také poškozená vozidla a vysoký nájezd",
+      "Přímá a osobní domluva"
+    ],
+    "allLocationsHref": localizePath("locations", lang),
+    "allLocationsLabel": "Zobrazit oblasti výkupu",
+    "cityLinks": ["hamburg", "berlin", "hannover", "bremen"].map((slug) => ({ href: localizeCityPath(slug, lang), label: slug[0].toUpperCase() + slug.slice(1) }))
+  },
+  "faqTitle": "Časté dotazy",
+  "faqs": [
+    {
+      "question": "Jak rychle se mi ozvete?",
+      "answer": "Obvykle odpovídáme brzy po obdržení poptávky. Čím úplnější jsou údaje a fotografie, tím přesnější bude odpověď."
+    },
+    {
+      "question": "Jaké údaje mám zaslat?",
+      "answer": "Pomohou typ, značka, model, rok výroby, nájezd, stav, umístění, fotografie a dokumenty. Pro začátek stačí kontaktní údaje."
+    },
+    {
+      "question": "Mohu nabídnout vozidlo přes WhatsApp?",
+      "answer": site.whatsappHref ? "Ano. Použijte odkaz WhatsApp pro zaslání údajů a fotografií vozidla." : "Momentálně zde není uvedeno ověřené číslo WhatsApp. Použijte formulář, telefon nebo e-mail."
+    },
+    {
+      "question": "Je moje poptávka nezávazná?",
+      "answer": "Ano. Poptávka a první domluva jsou nezávazné. Vše ostatní vyjasníme přímo s vámi."
+    },
+    {
+      "question": "Mohu nabídnout více vozidel nebo celý vozový park?",
+      "answer": "Ano. Kupujeme jednotlivá užitková vozidla i celé vozové parky od firem, obchodníků a správců vozových parků."
+    },
+    {
+      "question": "Mohu zaslat fotografie a dokumenty?",
+      "answer": "Fotografie, seznamy a dokumenty zašlete e-mailem nebo dostupným odkazem WhatsApp. Formulář neumožňuje nahrávání souborů."
+    }
+  ],
+  "callBar": {
+    "eyebrow": "Chcete s námi mluvit přímo?",
+    "title": "Zavolejte nám přímo.",
+    "buttonLabel": "Zavolat přímo"
+  }
+},
+});
 
 const copy = content[lang];
 const canonical = absoluteUrl(localizePath("contact", lang));
@@ -237,8 +794,8 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={copy.title} description={copy.description} canonical={canonical} schema={schema}>
-  <Header transparent />
+<BaseLayout title={copy.title} description={copy.description} canonical={canonical} schema={schema} lang={lang}>
+  <Header transparent lang={lang} />
 
   <main>
     <ContactHero {...copy.hero} />
@@ -249,7 +806,7 @@ const schema = [
     <ContactCallBar {...copy.callBar} />
   </main>
 
-  <Footer />
-  <FloatingContact />
+  <Footer lang={lang} />
+  <FloatingContact lang={lang} />
   <ScrollAnimations />
 </BaseLayout>

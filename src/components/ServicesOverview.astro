@@ -24,7 +24,7 @@ const copy = servicesPageCopy[lang].overview;
     <div class="services-overview-grid">
       {services.map((service) => (
         <article class={`services-overview-card ${service.featured ? "is-featured" : ""}`} data-animate>
-          <a href={`#${service.id}`} aria-label={lang === "de" ? `${service.title} ${copy.view}` : `${copy.view} ${service.title}`}>
+          <a href={`#${service.id}`} aria-label={`${service.title} – ${copy.view}`}>
             <div class="services-card-top">
               <div class="services-card-icon">
                 <img src={service.iconSrc} alt="" loading="lazy" aria-hidden="true" />

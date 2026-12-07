@@ -1,5 +1,6 @@
 import { homeFaqs } from "./homeFaqs";
 import type { Locale } from "./i18n";
+import { expandRegionalLocales } from "./localeRegistry";
 
 const de = {
   title: "LKW verkaufen – Nutzfahrzeug-Ankauf | WAW Nutzfahrzeuge",
@@ -203,4 +204,188 @@ const fr: HomeCopy = {
   rating: "5 étoiles sur 5",
 };
 
-export const homeCopy: Record<Locale, HomeCopy> = { de, en, fr };
+const nl: HomeCopy = {
+  title: "Vrachtwagen verkopen – Inkoop bedrijfswagens | WAW",
+  description: "Verkoop uw vrachtwagen, oplegger, bestelwagen of wagenpark, ook met schade of zonder keuring. Bied uw bedrijfswagen aan via formulier, telefoon of WhatsApp.",
+  hero: ["Uw vrachtwagen verkopen.", "Snel en eenvoudig."],
+  heroText: "Vrachtwagen, oplegger of wagenpark: wij kopen wereldwijd in, ook met schade, zonder keuring of niet rijklaar.",
+  offer: "Voertuig vrijblijvend aanbieden", call: "Direct bellen", whatsapp: "Bericht via WhatsApp",
+  hint: "Voor het eerste contact volstaan uw naam, telefoonnummer en e-mailadres.",
+  facts: [["Losse voertuigen", "en complete wagenparken"], ["Ook beschadigde", "voertuigen aanbieden"], ["Wereldwijde", "in- en verkoop"]],
+  processTitle: ["Van het eerste contact", "tot de overdracht."],
+  processText: "Zo verkoopt u uw bedrijfswagen aan WAW, met direct overleg bij elke stap.", processLink: "Bekijk het verkoopproces",
+  steps: [
+    { title: "Aanvraag versturen", text: "Uw naam, telefoonnummer en e-mailadres volstaan om te beginnen. Het voertuigtype en de locatie helpen bij de eerste beoordeling." },
+    { title: "Gegevens bespreken", text: "We bespreken de voertuiggegevens, de staat en openstaande vragen. Foto's en documenten kunt u later toesturen." },
+    { title: "Bod bespreken", text: "Als inkoop mogelijk is, bespreken we het bod en de volgende stappen met u." },
+    { title: "Verkoop afronden", text: "Vóór de verkoop maken we samen afspraken over de koopovereenkomst, betaling, overdracht en eventuele ophaling." },
+  ],
+  vehicleTitle: ["Van bestelwagen", "tot wagenpark."],
+  vehicleText: "Wilt u een bedrijfswagen verkopen? Wij kopen verschillende voertuigtypen, afzonderlijk, als pakket of als compleet wagenpark.",
+  vehicleNames: ["Vrachtwagens", "Trekkers", "Opleggers", "Aanhangwagens", "Bestelwagens", "Bouwmachines", "Betonmixers en speciale voertuigen", "Wagenparken"],
+  vehicleCaption: "Voorbeelden van voertuigtypen die u ons kunt aanbieden, geen verkoopadvertenties.",
+  vehicleAlt: "Verschillende bedrijfswagens voor een hal", realVehicleAlt: "Trekkers voor het gebouw van WAW Nutzfahrzeuge", vehicleLink: "Alle voertuigtypen bekijken",
+  conditionTitle: ["Ook met schade.", "Ook niet rijklaar."],
+  conditionText: "Schade hoeft geen reden te zijn om uw bedrijfswagen niet aan te bieden. Beschrijf de staat en bekende gebreken, ook als u nog niet alle voertuiggegevens hebt.",
+  conditions: ["Motor- of versnellingsbakschade", "Ongevalsschade", "Hoge kilometerstand of ouder bouwjaar", "Zonder keuring of niet rijklaar"],
+  conditionNote: "We beoordelen op basis van uw gegevens of inkoop mogelijk is. Een aanvraag is geen inkoopgarantie.", conditionLink: "Beschadigd voertuig aanbieden",
+  inspectionAlt: "Inspectie van een trekker", inspectionCaption: "Samen de voertuigstaat en bekende schade bespreken.",
+  fleetTitle: ["Eén voertuig verkopen.", "Of uw wagenpark aanpassen."],
+  fleetText: "Voertuigen vervangen, uw wagenpark vernieuwen of overtollige voertuigen verkopen? Wij werken met transportbedrijven, bouwbedrijven, ondernemers en bedrijfswagenhandelaren.",
+  fleetAlt: "Scania-trekker voor het gebouw van WAW Nutzfahrzeuge",
+  situations: [
+    { title: "Eén voertuig", text: "Geef het voertuigtype, de locatie en de staat door. Ontbrekende gegevens kunnen we tijdens het gesprek aanvullen." },
+    { title: "Meerdere voertuigen of een wagenpark", text: "Een globaal overzicht van aantallen, voertuigtypen en locaties volstaat om te beginnen. Een volledige voertuiglijst is niet vereist." },
+  ],
+  fleetLink: "Voertuig of wagenpark aanbieden", regionsTitle: "Staat uw voertuig niet in Talkau?",
+  regionsText: "Wij kopen wereldwijd in. Deze steden zijn voorbeelden van onze inkoopgebieden, geen extra vestigingen.", regionsLink: "Alle inkoopgebieden", sellIn: "Vrachtwagen verkopen in",
+  contactTitle: ["Wat wilt u", "verkopen?"],
+  contactText: "Een vrachtwagen, oplegger of compleet wagenpark: vertel ons er kort over. Uw naam, telefoonnummer en e-mailadres volstaan voor het eerste contact.",
+  contactNext: "We bespreken uw vragen en bekijken of inkoop mogelijk is.", emailLabel: "Foto's en voertuiglijsten versturen", whatsappLabel: "Liever via WhatsApp?", whatsappHint: "Voertuiggegevens en foto's sturen",
+  faqTitle: "Vragen over de verkoop van uw voertuig?", faqText: "Hier vindt u antwoorden over voertuigtypen, de staat en uw eerste aanvraag.", faqLink: "Bespreek het rechtstreeks met ons",
+  faqs: [
+    { question: "Welke voertuigen kan ik WAW aanbieden?", answer: "U kunt vrachtwagens, trekkers, opleggers, aanhangwagens, bestelwagens, bouwmachines, betonmixers, speciale voertuigen en complete wagenparken aanbieden. Vermeld het type, de locatie en de staat." },
+    { question: "Kan ik een beschadigd of niet-rijklaar voertuig aanbieden?", answer: "Ja. Ook voertuigen met motor-, versnellingsbak- of ongevalsschade, een hoge kilometerstand, een ouder bouwjaar, zonder keuring of niet rijklaar kunt u aanbieden. We beoordelen op basis van uw gegevens of inkoop mogelijk is." },
+    { question: "Heb ik alle voertuiggegevens nodig voor mijn eerste aanvraag?", answer: "Nee. Uw naam, telefoonnummer en e-mailadres volstaan voor het eerste contact. Het voertuigtype, de locatie en de staat zijn nuttig maar niet verplicht. Foto's en documenten kunt u later per e-mail of WhatsApp sturen." },
+    { question: "Kan ik meerdere voertuigen of een compleet wagenpark verkopen?", answer: "Ja. Geef ongeveer het aantal, de voertuigtypen en de locaties door. Een volledige voertuiglijst is niet vereist voor de eerste aanvraag. We bespreken de volgende stappen rechtstreeks met u." },
+    { question: "Waar koopt WAW voertuigen in?", answer: "WAW koopt en verkoopt bedrijfswagens wereldwijd. Ons bedrijf is gevestigd in Talkau, Schleswig-Holstein. Overdracht, transport en eventuele ophaling spreken we per voertuig en locatie af." },
+    { question: "Hoe worden betaling en overdracht geregeld?", answer: "Als inkoop mogelijk is, maken we vóór de verkoop afspraken met u over het bod, de overeenkomst, de betaalwijze en het betaalmoment, de overdracht en eventuele ophaling." },
+  ],
+  reviewsTitle: "Klanten die WAW al vertrouwen", reviewsFrom: "Beoordelingen op", reviewsLabel: "Google-klantbeoordelingen", reviewLabel: "Google-beoordeling · Vertaald uit het Duits", rating: "5 van de 5 sterren",
+};
+
+const pl: HomeCopy = {
+  title: "Sprzedaj ciężarówkę – Skup pojazdów użytkowych | WAW",
+  description: "Sprzedaj ciężarówkę, naczepę, samochód dostawczy lub flotę, także uszkodzone lub bez przeglądu. Zgłoś pojazd przez formularz, telefon lub WhatsApp.",
+  hero: ["Sprzedaj ciężarówkę.", "Szybko i bez komplikacji."], heroText: "Ciężarówka, naczepa lub flota: skupujemy na całym świecie, także pojazdy uszkodzone, bez przeglądu lub niesprawne.",
+  offer: "Zgłoś pojazd bez zobowiązań", call: "Zadzwoń bezpośrednio", whatsapp: "Napisz na WhatsApp", hint: "Do pierwszego kontaktu wystarczą imię i nazwisko, numer telefonu oraz adres e-mail.",
+  facts: [["Pojedyncze pojazdy", "i całe floty"], ["Przyjmujemy zgłoszenia", "także uszkodzonych pojazdów"], ["Na całym świecie", "skup i sprzedaż"]],
+  processTitle: ["Od pierwszego kontaktu", "do przekazania pojazdu."], processText: "Tak sprzedasz pojazd użytkowy firmie WAW, z bezpośrednimi ustaleniami na każdym etapie.", processLink: "Poznaj proces sprzedaży",
+  steps: [
+    { title: "Wyślij zapytanie", text: "Na początek wystarczą imię i nazwisko, numer telefonu i adres e-mail. Typ pojazdu oraz lokalizacja pomogą we wstępnej ocenie." },
+    { title: "Ustal szczegóły", text: "Omówimy dane pojazdu, jego stan i otwarte pytania. Zdjęcia i dokumenty możesz przesłać później." },
+    { title: "Omów ofertę", text: "Jeśli zakup będzie możliwy, omówimy z Tobą ofertę i kolejne kroki." },
+    { title: "Sfinalizuj sprzedaż", text: "Przed sprzedażą wspólnie uzgodnimy umowę, płatność, przekazanie i ewentualny odbiór pojazdu." },
+  ],
+  vehicleTitle: ["Od samochodu dostawczego", "po całą flotę."], vehicleText: "Chcesz sprzedać pojazd użytkowy? Skupujemy różne typy pojazdów, pojedynczo, w pakiecie lub jako całą flotę.",
+  vehicleNames: ["Ciężarówki", "Ciągniki siodłowe", "Naczepy", "Przyczepy", "Samochody dostawcze", "Maszyny budowlane", "Betonomieszarki i pojazdy specjalne", "Floty"],
+  vehicleCaption: "Przykłady typów pojazdów, które możesz nam zaoferować, a nie ogłoszenia sprzedaży.", vehicleAlt: "Różne pojazdy użytkowe przed halą", realVehicleAlt: "Ciągniki siodłowe przed siedzibą WAW Nutzfahrzeuge", vehicleLink: "Zobacz wszystkie typy pojazdów",
+  conditionTitle: ["Także uszkodzone.", "Także niesprawne."], conditionText: "Uszkodzenie nie musi powstrzymywać Cię przed zgłoszeniem pojazdu użytkowego. Opisz jego stan i znane usterki, nawet jeśli nie masz jeszcze wszystkich danych.",
+  conditions: ["Uszkodzenie silnika lub skrzyni biegów", "Uszkodzenia powypadkowe", "Duży przebieg lub starszy rocznik", "Bez przeglądu lub niesprawny"], conditionNote: "Na podstawie Twoich danych ocenimy, czy zakup jest możliwy. Zapytanie nie stanowi gwarancji zakupu.", conditionLink: "Zgłoś uszkodzony pojazd",
+  inspectionAlt: "Oględziny ciągnika siodłowego", inspectionCaption: "Wspólnie ustalimy stan pojazdu i znane uszkodzenia.",
+  fleetTitle: ["Sprzedaj jeden pojazd.", "Lub zmień swoją flotę."], fleetText: "Wymiana pojazdów, odnowienie floty lub sprzedaż nadwyżek? Współpracujemy z firmami transportowymi, budowlanymi, przedsiębiorcami i handlarzami pojazdów użytkowych.", fleetAlt: "Ciągnik siodłowy Scania przed siedzibą WAW Nutzfahrzeuge",
+  situations: [
+    { title: "Jeden pojazd", text: "Podaj typ, lokalizację i stan pojazdu. Brakujące dane możemy uzupełnić podczas rozmowy." },
+    { title: "Kilka pojazdów lub flota", text: "Na początek wystarczy przybliżona liczba, typy pojazdów i lokalizacje. Pełna lista pojazdów nie jest wymagana." },
+  ],
+  fleetLink: "Zgłoś pojazd lub flotę", regionsTitle: "Twój pojazd nie znajduje się w Talkau?", regionsText: "Skupujemy na całym świecie. Te miasta to przykłady obszarów skupu, a nie dodatkowe oddziały.", regionsLink: "Wszystkie obszary skupu", sellIn: "Sprzedaj ciężarówkę w",
+  contactTitle: ["Co chcesz", "sprzedać?"], contactText: "Ciężarówkę, naczepę lub całą flotę: opisz je krótko. Do pierwszego kontaktu wystarczą imię i nazwisko, numer telefonu oraz adres e-mail.", contactNext: "Wyjaśnimy pytania i omówimy możliwość zakupu.", emailLabel: "Wyślij zdjęcia i listy pojazdów", whatsappLabel: "Wolisz WhatsApp?", whatsappHint: "Wyślij dane pojazdu i zdjęcia",
+  faqTitle: "Pytania dotyczące sprzedaży pojazdu?", faqText: "Tutaj znajdziesz odpowiedzi dotyczące typów pojazdów, ich stanu i pierwszego zapytania.", faqLink: "Porozmawiaj z nami bezpośrednio",
+  faqs: [
+    { question: "Jakie pojazdy mogę zaoferować WAW?", answer: "Możesz zaoferować ciężarówki, ciągniki siodłowe, naczepy, przyczepy, samochody dostawcze, maszyny budowlane, betonomieszarki, pojazdy specjalne i całe floty. Podaj typ, lokalizację i stan pojazdu." },
+    { question: "Czy mogę zgłosić pojazd uszkodzony lub niesprawny?", answer: "Tak. Możesz zgłosić pojazd z uszkodzonym silnikiem lub skrzynią biegów, powypadkowy, z dużym przebiegiem, starszy, bez przeglądu lub niesprawny. Możliwość zakupu ocenimy na podstawie Twoich danych." },
+    { question: "Czy do pierwszego zapytania potrzebuję wszystkich danych pojazdu?", answer: "Nie. Wystarczą imię i nazwisko, numer telefonu i adres e-mail. Typ pojazdu, lokalizacja i stan są pomocne, ale nieobowiązkowe. Zdjęcia i dokumenty możesz przesłać później e-mailem lub przez WhatsApp." },
+    { question: "Czy mogę sprzedać kilka pojazdów lub całą flotę?", answer: "Tak. Podaj przybliżoną liczbę, typy pojazdów i lokalizacje. Pełna lista pojazdów nie jest wymagana przy pierwszym zapytaniu. Kolejne kroki omówimy bezpośrednio z Tobą." },
+    { question: "Gdzie WAW skupuje pojazdy?", answer: "WAW skupuje i sprzedaje pojazdy użytkowe na całym świecie. Nasza siedziba znajduje się w Talkau w Szlezwiku-Holsztynie. Przekazanie, transport i ewentualny odbiór uzgadniamy indywidualnie dla każdego pojazdu i lokalizacji." },
+    { question: "Jak ustalane są płatność i przekazanie pojazdu?", answer: "Jeśli zakup będzie możliwy, przed sprzedażą uzgodnimy ofertę, umowę, sposób i termin płatności, przekazanie oraz ewentualny odbiór pojazdu." },
+  ],
+  reviewsTitle: "Klienci, którzy już zaufali WAW", reviewsFrom: "Opinie w", reviewsLabel: "Opinie klientów Google", reviewLabel: "Opinia Google · Tłumaczenie z niemieckiego", rating: "5 z 5 gwiazdek",
+};
+
+const es: HomeCopy = {
+  title: "Vender camiones – Compra de vehículos industriales | WAW", description: "Venda su camión, semirremolque, furgoneta o flota, incluso con daños o sin inspección técnica. Contacte con WAW por formulario, teléfono o WhatsApp.",
+  hero: ["Venda su camión.", "Rápido y sencillo."], heroText: "Camiones, semirremolques o flotas: compramos en todo el mundo, incluso con daños, sin inspección técnica o que no circulan.",
+  offer: "Ofrecer un vehículo sin compromiso", call: "Llamar directamente", whatsapp: "Escribir por WhatsApp", hint: "Para el primer contacto bastan su nombre, teléfono y correo electrónico.",
+  facts: [["Vehículos individuales", "y flotas completas"], ["También puede ofrecer", "vehículos dañados"], ["En todo el mundo", "compra y venta"]],
+  processTitle: ["Del primer contacto", "a la entrega."], processText: "Así vende su vehículo industrial a WAW, con comunicación directa en cada paso.", processLink: "Conocer el proceso de venta",
+  steps: [
+    { title: "Enviar una consulta", text: "Para empezar bastan su nombre, teléfono y correo electrónico. El tipo de vehículo y su ubicación ayudan en la primera valoración." },
+    { title: "Aclarar los detalles", text: "Hablamos de los datos del vehículo, su estado y las dudas pendientes. Puede enviar fotos y documentos más adelante." },
+    { title: "Comentar la oferta", text: "Si la compra es posible, comentamos con usted la oferta y los siguientes pasos." },
+    { title: "Finalizar la venta", text: "Antes de la venta acordamos juntos el contrato, el pago, la entrega y la posible recogida." },
+  ],
+  vehicleTitle: ["De una furgoneta", "a una flota completa."], vehicleText: "¿Quiere vender un vehículo industrial? Compramos distintos tipos de vehículos, individualmente, en lote o como flota completa.",
+  vehicleNames: ["Camiones", "Cabezas tractoras", "Semirremolques", "Remolques", "Furgonetas", "Maquinaria de construcción", "Hormigoneras y vehículos especiales", "Flotas"], vehicleCaption: "Ejemplos de vehículos que puede ofrecernos, no anuncios de venta.", vehicleAlt: "Distintos vehículos industriales delante de una nave", realVehicleAlt: "Cabezas tractoras delante de las instalaciones de WAW Nutzfahrzeuge", vehicleLink: "Ver todos los tipos de vehículos",
+  conditionTitle: ["También con daños.", "Aunque no circule."], conditionText: "Los daños no tienen por qué impedirle ofrecer su vehículo industrial. Describa su estado y los defectos conocidos, aunque aún no disponga de todos los datos.",
+  conditions: ["Avería de motor o caja de cambios", "Daños por accidente", "Kilometraje elevado o vehículo antiguo", "Sin inspección técnica o sin poder circular"], conditionNote: "Evaluamos la posibilidad de compra según sus datos. Una consulta no garantiza la compra.", conditionLink: "Ofrecer un vehículo dañado", inspectionAlt: "Inspección de una cabeza tractora", inspectionCaption: "Aclaramos juntos el estado del vehículo y los daños conocidos.",
+  fleetTitle: ["Venda un vehículo.", "O renueve su flota."], fleetText: "¿Cambio de vehículos, renovación de flota o unidades sobrantes? Trabajamos con transportistas, constructoras, empresas y comerciantes de vehículos industriales.", fleetAlt: "Cabeza tractora Scania delante de las instalaciones de WAW Nutzfahrzeuge",
+  situations: [
+    { title: "Un solo vehículo", text: "Indíquenos el tipo, la ubicación y el estado. Podemos completar los datos que falten durante la conversación." },
+    { title: "Varios vehículos o una flota", text: "Para empezar basta un resumen aproximado del número, los tipos de vehículos y las ubicaciones. No se requiere una lista completa." },
+  ],
+  fleetLink: "Ofrecer un vehículo o una flota", regionsTitle: "¿Su vehículo no está en Talkau?", regionsText: "Compramos en todo el mundo. Estas ciudades son ejemplos de nuestras zonas de compra, no otras sucursales.", regionsLink: "Todas las zonas de compra", sellIn: "Vender camiones en",
+  contactTitle: ["¿Qué quiere", "vender?"], contactText: "Un camión, un semirremolque o una flota completa: cuéntenos brevemente. Para el primer contacto bastan su nombre, teléfono y correo electrónico.", contactNext: "Resolvemos sus dudas y comentamos si la compra es posible.", emailLabel: "Enviar fotos y listas de vehículos", whatsappLabel: "¿Prefiere WhatsApp?", whatsappHint: "Enviar datos y fotos del vehículo",
+  faqTitle: "¿Dudas sobre la venta de su vehículo?", faqText: "Aquí encontrará respuestas sobre los tipos de vehículos, su estado y la primera consulta.", faqLink: "Consúltenos directamente",
+  faqs: [
+    { question: "¿Qué vehículos puedo ofrecer a WAW?", answer: "Puede ofrecer camiones, cabezas tractoras, semirremolques, remolques, furgonetas, maquinaria de construcción, hormigoneras, vehículos especiales y flotas completas. Indique el tipo, la ubicación y el estado." },
+    { question: "¿Puedo ofrecer un vehículo dañado o que no circula?", answer: "Sí. Puede ofrecer vehículos con averías de motor o caja de cambios, daños por accidente, kilometraje elevado, antiguos, sin inspección técnica o que no circulan. Valoramos la posibilidad de compra según sus datos." },
+    { question: "¿Necesito todos los datos para la primera consulta?", answer: "No. Bastan su nombre, teléfono y correo electrónico. El tipo, la ubicación y el estado son útiles pero opcionales. Puede enviar fotos y documentos después por correo electrónico o WhatsApp." },
+    { question: "¿Puedo vender varios vehículos o una flota completa?", answer: "Sí. Indique aproximadamente el número, los tipos de vehículos y las ubicaciones. No se necesita una lista completa para la primera consulta. Hablamos directamente con usted de los siguientes pasos." },
+    { question: "¿Dónde compra vehículos WAW?", answer: "WAW compra y vende vehículos industriales en todo el mundo. Nuestra sede está en Talkau, Schleswig-Holstein. La entrega, el transporte y la posible recogida se acuerdan individualmente según el vehículo y la ubicación." },
+    { question: "¿Cómo se organizan el pago y la entrega?", answer: "Si la compra es posible, antes de la venta acordamos la oferta, el contrato, el método y el momento del pago, la entrega y la posible recogida." },
+  ],
+  reviewsTitle: "Clientes que ya confían en WAW", reviewsFrom: "Reseñas en", reviewsLabel: "Reseñas de clientes en Google", reviewLabel: "Reseña de Google · Traducida del alemán", rating: "5 de 5 estrellas",
+};
+
+const it: HomeCopy = {
+  title: "Vendere camion – Acquisto veicoli commerciali | WAW", description: "Vendi camion, semirimorchi, furgoni o flotte, anche danneggiati o senza revisione. Proponi il tuo veicolo a WAW tramite modulo, telefono o WhatsApp.",
+  hero: ["Vendi il tuo camion.", "In modo rapido e semplice."], heroText: "Camion, semirimorchi o flotte: acquistiamo in tutto il mondo, anche veicoli danneggiati, senza revisione o non marcianti.", offer: "Proponi un veicolo senza impegno", call: "Chiama direttamente", whatsapp: "Scrivi su WhatsApp", hint: "Per il primo contatto bastano nome, numero di telefono e indirizzo e-mail.",
+  facts: [["Singoli veicoli", "e flotte complete"], ["Puoi proporre anche", "veicoli danneggiati"], ["In tutto il mondo", "acquisto e vendita"]],
+  processTitle: ["Dal primo contatto", "alla consegna."], processText: "Vendi il tuo veicolo commerciale a WAW con un confronto diretto in ogni fase.", processLink: "Scopri le fasi della vendita",
+  steps: [
+    { title: "Invia una richiesta", text: "Per iniziare bastano nome, telefono e indirizzo e-mail. Il tipo di veicolo e la posizione aiutano nella prima valutazione." },
+    { title: "Chiarisci i dettagli", text: "Parliamo dei dati del veicolo, delle condizioni e delle domande aperte. Puoi inviare foto e documenti in seguito." },
+    { title: "Discuti l'offerta", text: "Se l'acquisto è possibile, discutiamo con te l'offerta e i passi successivi." },
+    { title: "Concludi la vendita", text: "Prima della vendita concordiamo insieme contratto, pagamento, consegna ed eventuale ritiro." },
+  ],
+  vehicleTitle: ["Dal furgone", "alla flotta completa."], vehicleText: "Vuoi vendere un veicolo commerciale? Acquistiamo diversi tipi di veicoli, singolarmente, in blocco o come flotta completa.", vehicleNames: ["Camion", "Trattori stradali", "Semirimorchi", "Rimorchi", "Furgoni", "Macchine edili", "Betoniere e veicoli speciali", "Flotte"], vehicleCaption: "Esempi dei tipi di veicoli che puoi proporci, non annunci di vendita.", vehicleAlt: "Diversi veicoli commerciali davanti a un capannone", realVehicleAlt: "Trattori stradali davanti alla sede di WAW Nutzfahrzeuge", vehicleLink: "Vedi tutti i tipi di veicoli",
+  conditionTitle: ["Anche danneggiato.", "Anche non marciante."], conditionText: "Un danno non deve impedirti di proporre il tuo veicolo commerciale. Descrivi le condizioni e i difetti noti, anche se non disponi ancora di tutti i dati.", conditions: ["Danni al motore o al cambio", "Danni da incidente", "Chilometraggio elevato o veicolo datato", "Senza revisione o non marciante"], conditionNote: "Valutiamo la possibilità di acquisto in base ai tuoi dati. Una richiesta non garantisce l'acquisto.", conditionLink: "Proponi un veicolo danneggiato", inspectionAlt: "Ispezione di un trattore stradale", inspectionCaption: "Chiariamo insieme le condizioni del veicolo e i danni noti.",
+  fleetTitle: ["Vendi un veicolo.", "O rinnova la tua flotta."], fleetText: "Sostituzione di veicoli, rinnovo della flotta o mezzi in eccesso? Collaboriamo con trasportatori, imprese edili, aziende e commercianti di veicoli commerciali.", fleetAlt: "Trattore stradale Scania davanti alla sede di WAW Nutzfahrzeuge",
+  situations: [
+    { title: "Un solo veicolo", text: "Indicaci tipo, posizione e condizioni. Possiamo completare i dati mancanti durante il colloquio." },
+    { title: "Più veicoli o una flotta", text: "Per iniziare basta una panoramica indicativa di quantità, tipi di veicoli e posizioni. Non serve un elenco completo." },
+  ],
+  fleetLink: "Proponi un veicolo o una flotta", regionsTitle: "Il tuo veicolo non si trova a Talkau?", regionsText: "Acquistiamo in tutto il mondo. Queste città sono esempi delle nostre zone di acquisto, non altre filiali.", regionsLink: "Tutte le zone di acquisto", sellIn: "Vendere camion a",
+  contactTitle: ["Cosa vuoi", "vendere?"], contactText: "Un camion, un semirimorchio o una flotta completa: raccontaci brevemente di cosa si tratta. Per il primo contatto bastano nome, telefono e indirizzo e-mail.", contactNext: "Chiariamo le tue domande e discutiamo se l'acquisto è possibile.", emailLabel: "Invia foto ed elenchi di veicoli", whatsappLabel: "Preferisci WhatsApp?", whatsappHint: "Invia dati e foto del veicolo", faqTitle: "Domande sulla vendita del veicolo?", faqText: "Qui trovi risposte sui tipi di veicoli, sulle condizioni e sulla prima richiesta.", faqLink: "Parlane direttamente con noi",
+  faqs: [
+    { question: "Quali veicoli posso proporre a WAW?", answer: "Puoi proporre camion, trattori stradali, semirimorchi, rimorchi, furgoni, macchine edili, betoniere, veicoli speciali e flotte complete. Indica tipo, posizione e condizioni." },
+    { question: "Posso proporre un veicolo danneggiato o non marciante?", answer: "Sì. Puoi proporre veicoli con danni al motore o al cambio, incidentati, con molti chilometri, datati, senza revisione o non marcianti. Valutiamo la possibilità di acquisto in base ai tuoi dati." },
+    { question: "Servono tutti i dati per la prima richiesta?", answer: "No. Bastano nome, telefono e indirizzo e-mail. Tipo, posizione e condizioni sono utili ma facoltativi. Puoi inviare foto e documenti in seguito tramite e-mail o WhatsApp." },
+    { question: "Posso vendere più veicoli o una flotta completa?", answer: "Sì. Indica quantità approssimativa, tipi di veicoli e posizioni. Per la prima richiesta non serve un elenco completo. Discutiamo direttamente con te i passi successivi." },
+    { question: "Dove acquista veicoli WAW?", answer: "WAW acquista e vende veicoli commerciali in tutto il mondo. La nostra sede è a Talkau, nello Schleswig-Holstein. Consegna, trasporto ed eventuale ritiro vengono concordati individualmente per ogni veicolo e posizione." },
+    { question: "Come vengono organizzati pagamento e consegna?", answer: "Se l'acquisto è possibile, prima della vendita concordiamo offerta, contratto, modalità e tempi di pagamento, consegna ed eventuale ritiro." },
+  ],
+  reviewsTitle: "Clienti che si fidano già di WAW", reviewsFrom: "Recensioni su", reviewsLabel: "Recensioni dei clienti su Google", reviewLabel: "Recensione Google · Tradotta dal tedesco", rating: "5 stelle su 5",
+};
+
+const cs: HomeCopy = {
+  title: "Prodej nákladních vozidel – Výkup užitkových vozidel | WAW", description: "Prodejte nákladní vůz, návěs, dodávku nebo vozový park, i poškozené či bez technické kontroly. Nabídněte vozidlo WAW formulářem, telefonicky nebo přes WhatsApp.",
+  hero: ["Prodejte nákladní vůz.", "Rychle a jednoduše."], heroText: "Nákladní vůz, návěs nebo vozový park: vykupujeme po celém světě, i poškozená vozidla, bez technické kontroly nebo nepojízdná.", offer: "Nezávazně nabídnout vozidlo", call: "Zavolat přímo", whatsapp: "Napsat přes WhatsApp", hint: "Pro první kontakt stačí jméno, telefonní číslo a e-mailová adresa.",
+  facts: [["Jednotlivá vozidla", "i celé vozové parky"], ["Nabídněte i", "poškozená vozidla"], ["Po celém světě", "výkup a prodej"]], processTitle: ["Od prvního kontaktu", "až po předání."], processText: "Takto prodáte užitkové vozidlo WAW, s přímou domluvou v každém kroku.", processLink: "Poznejte postup prodeje",
+  steps: [
+    { title: "Odeslat poptávku", text: "Pro začátek stačí jméno, telefonní číslo a e-mail. Typ a umístění vozidla pomohou s prvním posouzením." },
+    { title: "Upřesnit údaje", text: "Probereme údaje o vozidle, jeho stav a otevřené otázky. Fotografie a dokumenty můžete dodat později." },
+    { title: "Projednat nabídku", text: "Pokud je výkup možný, projednáme s vámi nabídku a další postup." },
+    { title: "Dokončit prodej", text: "Před prodejem společně dohodneme smlouvu, platbu, předání a případný odvoz." },
+  ],
+  vehicleTitle: ["Od dodávky", "po celý vozový park."], vehicleText: "Chcete prodat užitkové vozidlo? Vykupujeme různé typy vozidel, jednotlivě, v balíčku nebo jako celý vozový park.", vehicleNames: ["Nákladní vozidla", "Tahače návěsů", "Návěsy", "Přívěsy", "Dodávky", "Stavební stroje", "Autodomíchávače a speciální vozidla", "Vozové parky"], vehicleCaption: "Příklady typů vozidel, která nám můžete nabídnout, nikoli nabídky k prodeji.", vehicleAlt: "Různé typy užitkových vozidel před halou", realVehicleAlt: "Tahače návěsů před sídlem WAW Nutzfahrzeuge", vehicleLink: "Zobrazit všechny typy vozidel",
+  conditionTitle: ["I poškozené.", "I nepojízdné."], conditionText: "Poškození nemusí bránit nabídnutí vašeho užitkového vozidla. Popište stav a známé závady, i když ještě nemáte všechny údaje.", conditions: ["Poškození motoru nebo převodovky", "Poškození po nehodě", "Vysoký nájezd nebo starší rok výroby", "Bez technické kontroly nebo nepojízdné"], conditionNote: "Možnost výkupu posoudíme podle vašich údajů. Poptávka není zárukou výkupu.", conditionLink: "Nabídnout poškozené vozidlo", inspectionAlt: "Prohlídka tahače návěsů", inspectionCaption: "Společně upřesníme stav vozidla a známá poškození.",
+  fleetTitle: ["Prodejte jedno vozidlo.", "Nebo obměňte vozový park."], fleetText: "Výměna vozidel, obnova vozového parku nebo nadbytečná vozidla? Spolupracujeme s dopravci, stavebními firmami, podnikateli a obchodníky s užitkovými vozidly.", fleetAlt: "Tahač Scania před sídlem WAW Nutzfahrzeuge",
+  situations: [
+    { title: "Jedno vozidlo", text: "Sdělte nám typ, umístění a stav vozidla. Chybějící údaje doplníme při rozhovoru." },
+    { title: "Více vozidel nebo vozový park", text: "Pro začátek stačí přibližný přehled počtu, typů vozidel a umístění. Úplný seznam vozidel není podmínkou." },
+  ],
+  fleetLink: "Nabídnout vozidlo nebo vozový park", regionsTitle: "Vaše vozidlo není v Talkau?", regionsText: "Vykupujeme po celém světě. Tato města jsou příklady oblastí výkupu, nikoli další pobočky.", regionsLink: "Všechny oblasti výkupu", sellIn: "Prodej nákladních vozidel v",
+  contactTitle: ["Co chcete", "prodat?"], contactText: "Nákladní vůz, návěs nebo celý vozový park: stručně nám jej popište. Pro první kontakt stačí jméno, telefonní číslo a e-mailová adresa.", contactNext: "Vyjasníme vaše dotazy a probereme možnost výkupu.", emailLabel: "Poslat fotografie a seznamy vozidel", whatsappLabel: "Raději přes WhatsApp?", whatsappHint: "Poslat údaje a fotografie vozidla", faqTitle: "Máte otázky k prodeji vozidla?", faqText: "Zde najdete odpovědi k typům vozidel, jejich stavu a první poptávce.", faqLink: "Proberte to přímo s námi",
+  faqs: [
+    { question: "Jaká vozidla mohu nabídnout WAW?", answer: "Můžete nabídnout nákladní vozidla, tahače, návěsy, přívěsy, dodávky, stavební stroje, autodomíchávače, speciální vozidla a celé vozové parky. Uveďte typ, umístění a stav." },
+    { question: "Mohu nabídnout poškozené nebo nepojízdné vozidlo?", answer: "Ano. Nabídnout můžete vozidla s poškozeným motorem či převodovkou, po nehodě, s vysokým nájezdem, starší, bez technické kontroly i nepojízdná. Možnost výkupu posoudíme podle vašich údajů." },
+    { question: "Potřebuji pro první poptávku všechny údaje o vozidle?", answer: "Ne. Stačí jméno, telefonní číslo a e-mail. Typ, umístění a stav vozidla jsou užitečné, ale nepovinné. Fotografie a dokumenty můžete poslat později e-mailem nebo přes WhatsApp." },
+    { question: "Mohu prodat více vozidel nebo celý vozový park?", answer: "Ano. Uveďte přibližný počet, typy vozidel a umístění. Pro první poptávku nepotřebujete úplný seznam vozidel. Další postup s vámi probereme přímo." },
+    { question: "Kde WAW vykupuje vozidla?", answer: "WAW vykupuje a prodává užitková vozidla po celém světě. Naše sídlo je v Talkau ve Šlesvicku-Holštýnsku. Předání, přepravu a případný odvoz dohodneme individuálně podle vozidla a umístění." },
+    { question: "Jak probíhá platba a předání?", answer: "Pokud je výkup možný, před prodejem dohodneme nabídku, smlouvu, způsob a termín platby, předání a případný odvoz." },
+  ],
+  reviewsTitle: "Zákazníci, kteří již důvěřují WAW", reviewsFrom: "Recenze na", reviewsLabel: "Zákaznické recenze Google", reviewLabel: "Recenze Google · Přeloženo z němčiny", rating: "5 z 5 hvězdiček",
+};
+
+export const homeCopy: Record<Locale, HomeCopy> = expandRegionalLocales<HomeCopy>({ de, en, fr, nl, pl, es, it, cs });

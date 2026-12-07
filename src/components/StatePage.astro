@@ -12,7 +12,7 @@ import { stateGroups } from "../data/cities";
 import { absoluteUrl, createBreadcrumbSchema } from "../utils/seo";
 import { getLocaleFromPath, localizePath, localizeCityPath, ui } from "../data/i18n";
 import { homeCopy } from "../data/home";
-import { stateCopy, cityCardText } from "../data/states";
+import { stateCopy, cityCardText, stateName } from "../data/states";
 
 const { group } = Astro.props as { group: (typeof stateGroups)[number] };
 const lang = getLocaleFromPath(Astro.url.pathname);
@@ -38,7 +38,7 @@ const schema = [
   createBreadcrumbSchema([
     { name: ui[lang].home, url: absoluteUrl(localizePath("home", lang)) },
     { name: ui[lang].locations, url: absoluteUrl(localizePath("locations", lang)) },
-    { name: group.name, url: canonical },
+    { name: stateName(group.name, lang), url: canonical },
   ]),
 ];
 ---

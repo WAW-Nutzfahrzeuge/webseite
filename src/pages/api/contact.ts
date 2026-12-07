@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
 import { Resend } from "resend";
-import { contactCopy, thankYouPath } from "../../data/contact";
-import type { Locale } from "../../data/i18n";
+import { contactCopy, contactRequestErrors, thankYouPath } from "../../data/contact";
+import { getLocaleFromPath, type Locale } from "../../data/i18n";
+import { isLocale } from "../../data/localeRegistry";
 import { deliverInquiry } from "../../utils/contactMail";
 
 export const prerender = false;
@@ -223,20 +224,28 @@ function buildConfirmationHtml(name: string, locale: Locale) {
 export const POST: APIRoute = async ({ request }) => {
     let locale: Locale = "de";
     try {
+        const referer = request.headers.get("referer");
+        if (referer) {
+            try {
+                locale = getLocaleFromPath(new URL(referer).pathname);
+            } catch {
+                // Invalid referrers do not prevent form submissions.
+            }
+        }
         const contentLength = Number(request.headers.get("content-length") || 0);
         if (contentLength > MAX_BODY_BYTES) {
-            return jsonResponse({ success: false, error: "Die Anfrage ist zu groß." }, 413);
+            return jsonResponse({ success: false, error: contactRequestErrors[locale].tooLarge }, 413);
         }
 
         if (!request.headers.get("content-type")?.includes("application/json")) {
-            return jsonResponse({ success: false, error: "Ungültiges Anfrageformat." }, 415);
+            return jsonResponse({ success: false, error: contactRequestErrors[locale].invalidFormat }, 415);
         }
 
         const body = (await request.json()) as ContactPayload;
         if (!body || typeof body !== "object" || Array.isArray(body)) {
-            return jsonResponse({ success: false, error: contactCopy.de.error }, 400);
+            return jsonResponse({ success: false, error: contactCopy[locale].error }, 400);
         }
-        locale = body.locale === "en" || body.locale === "fr" ? body.locale : "de";
+        locale = isLocale(body.locale) ? body.locale : "de";
         const copy = contactCopy[locale];
         const redirectTo = thankYouPath(locale);
         const ip = getClientIp(request);

@@ -1,17 +1,23 @@
 ---
 import { site } from "../data/site";
-import { getLocaleFromPath, type Locale } from "../data/i18n";
+import { getLocaleFromPath, localizePath, type Locale } from "../data/i18n";
+import { expandRegionalLocales } from "../data/localeRegistry";
 
 const { lang = getLocaleFromPath(Astro.url.pathname) } = Astro.props as { lang?: Locale };
-const labels = {
-  de: { phone: "Telefon", call: "Anrufen", whatsapp: "WhatsApp", inquiryLabel: "Anfrage", inquiry: "Anfrage" },
-  en: { phone: "Phone", call: "Call", whatsapp: "WhatsApp", inquiryLabel: "Inquiry", inquiry: "Inquiry" },
-  fr: { phone: "Téléphone", call: "Appeler", whatsapp: "WhatsApp", inquiryLabel: "Demande", inquiry: "Demande" },
-}[lang];
-const contactPath = `${lang === "de" ? "/kontakt" : lang === "en" ? "/en/contact" : "/fr/contact"}#kontaktformular`;
+const labels = expandRegionalLocales({
+  de: { phone: "Telefon", call: "Anrufen", whatsapp: "WhatsApp", inquiryLabel: "Anfrage", inquiry: "Anfrage", navigation: "Schnellkontakt" },
+  en: { phone: "Phone", call: "Call", whatsapp: "WhatsApp", inquiryLabel: "Inquiry", inquiry: "Inquiry", navigation: "Quick contact" },
+  fr: { phone: "Téléphone", call: "Appeler", whatsapp: "WhatsApp", inquiryLabel: "Demande", inquiry: "Demande", navigation: "Contact rapide" },
+  nl: { phone: "Telefoon", call: "Bellen", whatsapp: "WhatsApp", inquiryLabel: "Aanvraag", inquiry: "Aanvraag", navigation: "Snel contact" },
+  pl: { phone: "Telefon", call: "Zadzwoń", whatsapp: "WhatsApp", inquiryLabel: "Zapytanie", inquiry: "Zapytanie", navigation: "Szybki kontakt" },
+  es: { phone: "Teléfono", call: "Llamar", whatsapp: "WhatsApp", inquiryLabel: "Consulta", inquiry: "Consulta", navigation: "Contacto rápido" },
+  it: { phone: "Telefono", call: "Chiama", whatsapp: "WhatsApp", inquiryLabel: "Richiesta", inquiry: "Richiesta", navigation: "Contatto rapido" },
+  cs: { phone: "Telefon", call: "Zavolat", whatsapp: "WhatsApp", inquiryLabel: "Poptávka", inquiry: "Poptávka", navigation: "Rychlý kontakt" },
+})[lang];
+const contactPath = `${localizePath("contact", lang)}#kontaktformular`;
 ---
 
-<div class="floating-contact" role="navigation" aria-label={lang === "en" ? "Quick contact" : lang === "fr" ? "Contact rapide" : "Schnellkontakt"}>
+<div class="floating-contact" role="navigation" aria-label={labels.navigation}>
     <a href={`tel:${site.phoneHref}`} class="float-btn">
     <span class="float-label">{labels.phone}</span>
     <span class="icon-wrap">

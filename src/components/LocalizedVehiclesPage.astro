@@ -10,12 +10,14 @@ import FahrzeugeBenefits from "./FahrzeugeBenefits.astro";
 import FahrzeugeDamageSection from "./FahrzeugeDamageSection.astro";
 import FahrzeugeCTA from "./FahrzeugeCTA.astro";
 import { localizePath, type Locale } from "../data/i18n";
+import { expandRegionalLocales } from "../data/localeRegistry";
+import { ui } from "../data/i18n";
 import { absoluteUrl, createBreadcrumbSchema } from "../utils/seo";
 import { CircleCheck, Timer, Wallet, ShieldCheck } from "@lucide/astro";
 
-const { lang } = Astro.props as { lang: Exclude<Locale, "de"> };
+const { lang } = Astro.props as { lang: Locale };
 
-const copy = {
+const copy = expandRegionalLocales({
   en: {
     title: "Vehicles | Sell trucks, trailers & commercial vehicles | WAW",
     description:
@@ -67,29 +69,6 @@ const copy = {
       text:
         "Not every commercial vehicle is in perfect condition. We also buy vehicles with damage, high mileage, older model years or missing inspection.",
       points: ["Engine damage", "Gearbox damage", "Accident damage", "Without inspection", "High mileage", "Older model years"],
-    },
-    cta: {
-      kicker: "SELL A VEHICLE?",
-      title: "Select vehicle type and send inquiry",
-      text:
-        "Send us vehicle type, year, mileage, condition, location and available photos. If data is missing, we clarify it together.",
-      callLabel: "Call",
-      whatsappLabel: "WhatsApp",
-      whatsappText: "Write now",
-      placeholders: {
-        name: "Name",
-        phone: "Phone",
-        email: "Email",
-        vehicle: "Vehicle type (e.g. truck, trailer)",
-        year: "Year",
-        mileage: "Mileage (approx.)",
-        message: "Additional vehicle information",
-      },
-      submitLabel: "Send inquiry",
-      sendingLabel: "Sending...",
-      source: "Vehicles page EN",
-      privacyText: "Please see our privacy policy for information about processing your details.",
-      fallbackError: "The inquiry could not be sent. Please try again or call directly.",
     },
   },
   fr: {
@@ -144,35 +123,810 @@ const copy = {
         "Tous les utilitaires ne sont pas en parfait état. Nous achetons aussi des véhicules avec dommages, kilométrage élevé, années anciennes ou sans contrôle technique.",
       points: ["Moteur endommagé", "Boîte de vitesses endommagée", "Dommage accidentel", "Sans contrôle technique", "Kilométrage élevé", "Années anciennes"],
     },
-    cta: {
-      kicker: "VENDRE UN VÉHICULE ?",
-      title: "Sélectionner le type de véhicule et envoyer la demande",
-      text:
-        "Envoyez-nous le type de véhicule, l'année, le kilométrage, l'état, l'emplacement et les photos disponibles. S'il manque des données, nous les clarifions ensemble.",
-      callLabel: "Appeler",
-      whatsappLabel: "WhatsApp",
-      whatsappText: "Écrire maintenant",
-      placeholders: {
-        name: "Nom",
-        phone: "Téléphone",
-        email: "E-mail",
-        vehicle: "Type de véhicule (camion, remorque, etc.)",
-        year: "Année",
-        mileage: "Kilométrage approx.",
-        message: "Informations supplémentaires sur le véhicule",
-      },
-      submitLabel: "Envoyer la demande",
-      sendingLabel: "Envoi...",
-      source: "Page véhicules FR",
-      privacyText: "Consultez notre politique de confidentialité pour le traitement de vos données.",
-      fallbackError: "La demande n'a pas pu être envoyée. Veuillez réessayer ou appeler directement.",
-    },
   },
-}[lang];
+  de: {
+  "title": "Fahrzeuge | LKW, Auflieger & Nutzfahrzeuge verkaufen | WAW Nutzfahrzeuge",
+  "description": "Diese Fahrzeugtypen kauft WAW an: LKW, Sattelzugmaschinen, Auflieger, Anhänger, Transporter, Baumaschinen und Fuhrparks - auch mit Schäden oder hoher Laufleistung.",
+  "breadcrumb": "Fahrzeuge",
+  "hero": {
+    "kicker": "FAHRZEUGE",
+    "h1": "Diese Fahrzeuge können Sie uns anbieten.",
+    "text": "Ob LKW, Sattelzugmaschine, Auflieger, Anhänger, Transporter, Baumaschine oder kompletter Fuhrpark: Wir kaufen gewerbliche Fahrzeuge direkt an.",
+    "trustline": [
+      "Faire Preise",
+      "Schnelle Abwicklung",
+      "Weltweiter Ankauf"
+    ]
+  },
+  "cards": {
+    "introKicker": "UNSERE ANKAUFSBEREICHE",
+    "introTitle": "Wir kaufen viele Arten von LKW und Nutzfahrzeugen",
+    "introText": "Finden Sie schnell die passende Kategorie. Jeden Fahrzeugtyp können Sie einzeln oder als Teil eines Fuhrparks anbieten.",
+    "linkLabel": "Mehr zum Ankauf ->",
+    "benefits": [
+      {
+        "label": "Attraktive, marktgerechte Preise",
+        "icon": Wallet
+      },
+      {
+        "label": "Schnelle & faire Abwicklung",
+        "icon": Timer
+      },
+      {
+        "label": "Abmeldung möglich",
+        "icon": ShieldCheck
+      },
+      {
+        "label": "Abholung nach Absprache",
+        "iconSrc": "/icons/transporter.png"
+      },
+      {
+        "label": "Einzelfahrzeuge & komplette Fuhrparks",
+        "icon": CircleCheck
+      }
+    ],
+    "items": [
+      [
+        "lkw",
+        "LKW Ankauf",
+        "Gebrauchte LKW verschiedener Marken, Gewichtsklassen und Aufbauten - auch mit hoher Laufleistung oder Defekten.",
+        "/images/fahrzeug_lkw.webp",
+        "/icons/lkw.png"
+      ],
+      [
+        "sattelzugmaschinen",
+        "Sattelzugmaschinen Ankauf",
+        "Sattelzugmaschinen verschiedener Hersteller und Baujahre. Auch ältere oder beschädigte Fahrzeuge können Sie anbieten.",
+        "/images/fahrzeug_sattelzugmaschine.webp",
+        "/icons/sattelzugmaschine.png"
+      ],
+      [
+        "auflieger",
+        "Auflieger Ankauf",
+        "Planenauflieger, Kühlauflieger, Kipper, Tieflader und Spezialauflieger aus gewerblicher Nutzung.",
+        "/images/fahrzeug_auflieger.webp",
+        "/icons/auflieger.png"
+      ],
+      [
+        "anhaenger",
+        "Anhänger Ankauf",
+        "Drehschemelanhänger, Zentralachsanhänger und Spezialanhänger für gewerbliche Einsätze.",
+        "/images/fahrzeuge_anhaenger.webp",
+        "/icons/anhaenger.png"
+      ],
+      [
+        "transporter",
+        "Transporter Ankauf",
+        "Transporter und leichte Nutzfahrzeuge wie Sprinter, Crafter, Transit, Ducato und vergleichbare Modelle.",
+        "/images/fahrzeug_transporter.webp",
+        "/icons/transporter.png"
+      ],
+      [
+        "baumaschinen",
+        "Baumaschinen Ankauf",
+        "Bagger, Radlader, Krane, Betonmischer und weitere Baumaschinen - auch mit Defekten.",
+        "/images/fahrzeug_baumaschine.webp",
+        "/icons/bagger.png"
+      ],
+      [
+        "fuhrpark",
+        "Fuhrpark Ankauf",
+        "Bieten Sie mehrere LKW, gemischte Fahrzeugpakete oder komplette Fuhrparks gemeinsam an.",
+        "/images/fahrzeug_fuhrpark.webp",
+        "/icons/fuhrpark.png"
+      ]
+    ]
+  },
+  "benefits": {
+    "kicker": "WARUM WAW?",
+    "title": "LKW und Nutzfahrzeuge direkt an WAW verkaufen",
+    "items": [
+      {
+        "title": "Klare Abstimmung",
+        "text": "Vom ersten Kontakt bis zur Übergabe wissen Sie immer, was als Nächstes passiert.",
+        "iconKey": "shield"
+      },
+      {
+        "title": "Zeitnahe Rückmeldung",
+        "text": "Wir prüfen Ihre Angaben zügig und besprechen die nächsten Schritte direkt.",
+        "iconKey": "clock"
+      },
+      {
+        "title": "Faire Bewertung",
+        "text": "Unser Angebot richtet sich nach Fahrzeugdaten, Zustand und Standort.",
+        "iconKey": "euro"
+      },
+      {
+        "title": "Weltweiter Ankauf",
+        "text": "Bieten Sie uns einzelne Fahrzeuge oder komplette Fuhrparks weltweit direkt an.",
+        "iconKey": "map"
+      }
+    ]
+  },
+  "damage": {
+    "kicker": "AUCH MIT DEFEKTEN",
+    "title": "Auch Fahrzeuge mit Defekten oder Schäden sind interessant",
+    "text": "Nicht jedes Nutzfahrzeug ist in einwandfreiem Zustand. Wir kaufen auch Fahrzeuge mit Schäden, hoher Laufleistung, älteren Baujahren oder ohne HU.",
+    "points": [
+      "Motorschaden",
+      "Getriebeschaden",
+      "Unfallschaden",
+      "Ohne HU",
+      "Hohe Laufleistung",
+      "Ältere Baujahre"
+    ]
+  }
+},
+  nl: {
+  "title": "Voertuigen | Vrachtwagens, opleggers en bedrijfsvoertuigen verkopen | WAW",
+  "description": "WAW koopt wereldwijd vrachtwagens, trekkers, opleggers, aanhangers, bestelwagens, bouwmachines en wagenparken.",
+  "breadcrumb": "Voertuigen",
+  "hero": {
+    "kicker": "VOERTUIGEN",
+    "h1": "Deze voertuigen kunt u ons aanbieden.",
+    "text": "Vrachtwagens, trekkers, opleggers, aanhangers, bestelwagens, bouwmachines of complete wagenparken: wij kopen bedrijfsvoertuigen rechtstreeks in.",
+    "trustline": [
+      "Eerlijke prijzen",
+      "Snelle afhandeling",
+      "Wereldwijde inkoop"
+    ]
+  },
+  "cards": {
+    "introKicker": "ONZE INKOOPGEBIEDEN",
+    "introTitle": "Wij kopen veel soorten vrachtwagens en bedrijfsvoertuigen",
+    "introText": "Vind snel de juiste categorie. Elk voertuigtype kunt u afzonderlijk of als onderdeel van een wagenpark aanbieden.",
+    "linkLabel": "Meer over inkoop ->",
+    "benefits": [
+      {
+        "label": "Aantrekkelijke, marktconforme prijzen",
+        "icon": Wallet
+      },
+      {
+        "label": "Snelle en eerlijke afhandeling",
+        "icon": Timer
+      },
+      {
+        "label": "Afmelding mogelijk",
+        "icon": ShieldCheck
+      },
+      {
+        "label": "Ophaling in overleg",
+        "iconSrc": "/icons/transporter.png"
+      },
+      {
+        "label": "Losse voertuigen en complete wagenparken",
+        "icon": CircleCheck
+      }
+    ],
+    "items": [
+      [
+        "lkw",
+        "Vrachtwageninkoop",
+        "Gebruikte vrachtwagens van verschillende merken, gewichtsklassen en opbouwtypen, ook met hoge kilometerstanden of gebreken.",
+        "/images/fahrzeug_lkw.webp",
+        "/icons/lkw.png"
+      ],
+      [
+        "sattelzugmaschinen",
+        "Inkoop van trekkers",
+        "Trekkers van verschillende fabrikanten en bouwjaren. Ook oudere of beschadigde voertuigen zijn welkom.",
+        "/images/fahrzeug_sattelzugmaschine.webp",
+        "/icons/sattelzugmaschine.png"
+      ],
+      [
+        "auflieger",
+        "Inkoop van opleggers",
+        "Schuifzeilopleggers, koelopleggers, kippers, diepladers en speciale opleggers uit zakelijk gebruik.",
+        "/images/fahrzeug_auflieger.webp",
+        "/icons/auflieger.png"
+      ],
+      [
+        "anhaenger",
+        "Inkoop van aanhangers",
+        "Schamelaanhangers, middenasaanhangers en speciale aanhangers voor zakelijk gebruik.",
+        "/images/fahrzeuge_anhaenger.webp",
+        "/icons/anhaenger.png"
+      ],
+      [
+        "transporter",
+        "Inkoop van bestelwagens",
+        "Bestelwagens en lichte bedrijfsvoertuigen zoals Sprinter, Crafter, Transit, Ducato en vergelijkbare modellen.",
+        "/images/fahrzeug_transporter.webp",
+        "/icons/transporter.png"
+      ],
+      [
+        "baumaschinen",
+        "Inkoop van bouwmachines",
+        "Graafmachines, wielladers, kranen, betonmixers en andere bouwmachines, ook met gebreken.",
+        "/images/fahrzeug_baumaschine.webp",
+        "/icons/bagger.png"
+      ],
+      [
+        "fuhrpark",
+        "Inkoop van wagenparken",
+        "Bied meerdere vrachtwagens, gemengde voertuigpakketten of complete wagenparken samen aan.",
+        "/images/fahrzeug_fuhrpark.webp",
+        "/icons/fuhrpark.png"
+      ]
+    ]
+  },
+  "benefits": {
+    "kicker": "WAAROM WAW?",
+    "title": "Verkoop vrachtwagens en bedrijfsvoertuigen rechtstreeks aan WAW",
+    "items": [
+      {
+        "title": "Duidelijke afspraken",
+        "text": "Van het eerste contact tot de overdracht weet u steeds wat de volgende stap is.",
+        "iconKey": "shield"
+      },
+      {
+        "title": "Snelle reactie",
+        "text": "Wij bekijken uw gegevens snel en bespreken de vervolgstappen rechtstreeks.",
+        "iconKey": "clock"
+      },
+      {
+        "title": "Eerlijke waardebepaling",
+        "text": "Ons bod is gebaseerd op voertuiggegevens, staat en locatie.",
+        "iconKey": "euro"
+      },
+      {
+        "title": "Wereldwijde inkoop",
+        "text": "Bied afzonderlijke voertuigen of complete wagenparken aan, waar ze ook staan.",
+        "iconKey": "map"
+      }
+    ]
+  },
+  "damage": {
+    "kicker": "OOK MET GEBREKEN",
+    "title": "Ook voertuigen met gebreken of schade zijn interessant",
+    "text": "Niet elk bedrijfsvoertuig is in perfecte staat. Wij kopen ook voertuigen met schade, hoge kilometerstanden, oudere bouwjaren of zonder keuring.",
+    "points": [
+      "Motorschade",
+      "Versnellingsbakschade",
+      "Ongevalschade",
+      "Zonder keuring",
+      "Hoge kilometerstand",
+      "Oudere bouwjaren"
+    ]
+  }
+},
+  pl: {
+  "title": "Pojazdy | Sprzedaż ciężarówek, naczep i pojazdów użytkowych | WAW",
+  "description": "WAW kupuje ciężarówki, ciągniki siodłowe, naczepy, przyczepy, samochody dostawcze, maszyny budowlane i floty na całym świecie.",
+  "breadcrumb": "Pojazdy",
+  "hero": {
+    "kicker": "POJAZDY",
+    "h1": "Te pojazdy możesz nam zaoferować.",
+    "text": "Ciężarówki, ciągniki siodłowe, naczepy, przyczepy, samochody dostawcze, maszyny budowlane lub całe floty: kupujemy pojazdy użytkowe bezpośrednio.",
+    "trustline": [
+      "Uczciwe ceny",
+      "Sprawna obsługa",
+      "Skup na całym świecie"
+    ]
+  },
+  "cards": {
+    "introKicker": "CO KUPUJEMY",
+    "introTitle": "Kupujemy wiele typów ciężarówek i pojazdów użytkowych",
+    "introText": "Znajdź odpowiednią kategorię. Każdy pojazd możesz zgłosić osobno lub jako część floty.",
+    "linkLabel": "Więcej o skupie ->",
+    "benefits": [
+      {
+        "label": "Atrakcyjne ceny rynkowe",
+        "icon": Wallet
+      },
+      {
+        "label": "Sprawna i uczciwa obsługa",
+        "icon": Timer
+      },
+      {
+        "label": "Możliwość wyrejestrowania",
+        "icon": ShieldCheck
+      },
+      {
+        "label": "Odbiór po uzgodnieniu",
+        "iconSrc": "/icons/transporter.png"
+      },
+      {
+        "label": "Pojedyncze pojazdy i całe floty",
+        "icon": CircleCheck
+      }
+    ],
+    "items": [
+      [
+        "lkw",
+        "Skup ciężarówek",
+        "Używane ciężarówki różnych marek, klas wagowych i zabudów, także z dużym przebiegiem lub usterkami.",
+        "/images/fahrzeug_lkw.webp",
+        "/icons/lkw.png"
+      ],
+      [
+        "sattelzugmaschinen",
+        "Skup ciągników siodłowych",
+        "Ciągniki siodłowe różnych producentów i roczników. Przyjmujemy także starsze i uszkodzone pojazdy.",
+        "/images/fahrzeug_sattelzugmaschine.webp",
+        "/icons/sattelzugmaschine.png"
+      ],
+      [
+        "auflieger",
+        "Skup naczep",
+        "Naczepy kurtynowe, chłodnie, wywrotki, niskopodwoziowe i specjalistyczne z użytku komercyjnego.",
+        "/images/fahrzeug_auflieger.webp",
+        "/icons/auflieger.png"
+      ],
+      [
+        "anhaenger",
+        "Skup przyczep",
+        "Przyczepy z obrotnicą, centralnoosiowe i specjalistyczne do zastosowań komercyjnych.",
+        "/images/fahrzeuge_anhaenger.webp",
+        "/icons/anhaenger.png"
+      ],
+      [
+        "transporter",
+        "Skup samochodów dostawczych",
+        "Samochody dostawcze i lekkie pojazdy użytkowe, takie jak Sprinter, Crafter, Transit, Ducato i podobne.",
+        "/images/fahrzeug_transporter.webp",
+        "/icons/transporter.png"
+      ],
+      [
+        "baumaschinen",
+        "Skup maszyn budowlanych",
+        "Koparki, ładowarki kołowe, dźwigi, betonomieszarki i inne maszyny budowlane, także z usterkami.",
+        "/images/fahrzeug_baumaschine.webp",
+        "/icons/bagger.png"
+      ],
+      [
+        "fuhrpark",
+        "Skup flot",
+        "Zgłoś kilka ciężarówek, mieszane pakiety pojazdów lub całe floty.",
+        "/images/fahrzeug_fuhrpark.webp",
+        "/icons/fuhrpark.png"
+      ]
+    ]
+  },
+  "benefits": {
+    "kicker": "DLACZEGO WAW?",
+    "title": "Sprzedaj ciężarówki i pojazdy użytkowe bezpośrednio WAW",
+    "items": [
+      {
+        "title": "Jasne ustalenia",
+        "text": "Od pierwszego kontaktu do przekazania zawsze znasz kolejny krok.",
+        "iconKey": "shield"
+      },
+      {
+        "title": "Szybka odpowiedź",
+        "text": "Sprawnie analizujemy dane i bezpośrednio omawiamy dalsze kroki.",
+        "iconKey": "clock"
+      },
+      {
+        "title": "Uczciwa wycena",
+        "text": "Oferta uwzględnia dane, stan i lokalizację pojazdu.",
+        "iconKey": "euro"
+      },
+      {
+        "title": "Skup na całym świecie",
+        "text": "Możesz zgłosić pojedyncze pojazdy lub całe floty niezależnie od lokalizacji.",
+        "iconKey": "map"
+      }
+    ]
+  },
+  "damage": {
+    "kicker": "TAKŻE Z USTERKAMI",
+    "title": "Interesują nas także pojazdy uszkodzone",
+    "text": "Nie każdy pojazd użytkowy jest w idealnym stanie. Kupujemy również pojazdy uszkodzone, z dużym przebiegiem, starsze lub bez przeglądu.",
+    "points": [
+      "Uszkodzony silnik",
+      "Uszkodzona skrzynia biegów",
+      "Uszkodzenia powypadkowe",
+      "Bez przeglądu",
+      "Duży przebieg",
+      "Starsze roczniki"
+    ]
+  }
+},
+  es: {
+  "title": "Vehículos | Vender camiones, remolques y vehículos industriales | WAW",
+  "description": "WAW compra camiones, cabezas tractoras, semirremolques, remolques, furgonetas, maquinaria de construcción y flotas en todo el mundo.",
+  "breadcrumb": "Vehículos",
+  "hero": {
+    "kicker": "VEHÍCULOS",
+    "h1": "Estos son los vehículos que puede ofrecernos.",
+    "text": "Camiones, cabezas tractoras, semirremolques, remolques, furgonetas, maquinaria de construcción o flotas completas: compramos vehículos industriales directamente.",
+    "trustline": [
+      "Precios justos",
+      "Gestión rápida",
+      "Compra mundial"
+    ]
+  },
+  "cards": {
+    "introKicker": "QUÉ COMPRAMOS",
+    "introTitle": "Compramos muchos tipos de camiones y vehículos industriales",
+    "introText": "Encuentre la categoría adecuada. Puede ofrecer cada tipo de vehículo individualmente o como parte de una flota.",
+    "linkLabel": "Más sobre la compra ->",
+    "benefits": [
+      {
+        "label": "Precios atractivos ajustados al mercado",
+        "icon": Wallet
+      },
+      {
+        "label": "Gestión rápida y justa",
+        "icon": Timer
+      },
+      {
+        "label": "Baja del vehículo disponible",
+        "icon": ShieldCheck
+      },
+      {
+        "label": "Recogida previo acuerdo",
+        "iconSrc": "/icons/transporter.png"
+      },
+      {
+        "label": "Vehículos individuales y flotas completas",
+        "icon": CircleCheck
+      }
+    ],
+    "items": [
+      [
+        "lkw",
+        "Compra de camiones",
+        "Camiones usados de distintas marcas, pesos y carrocerías, incluso con alto kilometraje o averías.",
+        "/images/fahrzeug_lkw.webp",
+        "/icons/lkw.png"
+      ],
+      [
+        "sattelzugmaschinen",
+        "Compra de cabezas tractoras",
+        "Cabezas tractoras de diferentes fabricantes y años. También puede ofrecer vehículos antiguos o dañados.",
+        "/images/fahrzeug_sattelzugmaschine.webp",
+        "/icons/sattelzugmaschine.png"
+      ],
+      [
+        "auflieger",
+        "Compra de semirremolques",
+        "Semirremolques de lona, frigoríficos, basculantes, góndolas y semirremolques especiales de uso profesional.",
+        "/images/fahrzeug_auflieger.webp",
+        "/icons/auflieger.png"
+      ],
+      [
+        "anhaenger",
+        "Compra de remolques",
+        "Remolques de ejes giratorios, de eje central y especiales para uso profesional.",
+        "/images/fahrzeuge_anhaenger.webp",
+        "/icons/anhaenger.png"
+      ],
+      [
+        "transporter",
+        "Compra de furgonetas",
+        "Furgonetas y vehículos comerciales ligeros como Sprinter, Crafter, Transit, Ducato y modelos similares.",
+        "/images/fahrzeug_transporter.webp",
+        "/icons/transporter.png"
+      ],
+      [
+        "baumaschinen",
+        "Compra de maquinaria de construcción",
+        "Excavadoras, cargadoras, grúas, hormigoneras y otra maquinaria, incluso con averías.",
+        "/images/fahrzeug_baumaschine.webp",
+        "/icons/bagger.png"
+      ],
+      [
+        "fuhrpark",
+        "Compra de flotas",
+        "Ofrezca varios camiones, lotes mixtos de vehículos o flotas completas.",
+        "/images/fahrzeug_fuhrpark.webp",
+        "/icons/fuhrpark.png"
+      ]
+    ]
+  },
+  "benefits": {
+    "kicker": "¿POR QUÉ WAW?",
+    "title": "Venda camiones y vehículos industriales directamente a WAW",
+    "items": [
+      {
+        "title": "Coordinación clara",
+        "text": "Desde el primer contacto hasta la entrega, siempre conoce el siguiente paso.",
+        "iconKey": "shield"
+      },
+      {
+        "title": "Respuesta rápida",
+        "text": "Revisamos sus datos con rapidez y comentamos directamente los siguientes pasos.",
+        "iconKey": "clock"
+      },
+      {
+        "title": "Valoración justa",
+        "text": "La oferta se basa en los datos, el estado y la ubicación del vehículo.",
+        "iconKey": "euro"
+      },
+      {
+        "title": "Compra mundial",
+        "text": "Ofrezca vehículos individuales o flotas completas desde cualquier lugar del mundo.",
+        "iconKey": "map"
+      }
+    ]
+  },
+  "damage": {
+    "kicker": "TAMBIÉN CON AVERÍAS",
+    "title": "También nos interesan vehículos averiados o dañados",
+    "text": "No todos los vehículos industriales están en perfecto estado. Compramos también vehículos dañados, con alto kilometraje, antiguos o sin inspección.",
+    "points": [
+      "Avería de motor",
+      "Avería de caja de cambios",
+      "Daños por accidente",
+      "Sin inspección",
+      "Alto kilometraje",
+      "Años de fabricación antiguos"
+    ]
+  }
+},
+  it: {
+  "title": "Veicoli | Vendere camion, rimorchi e veicoli commerciali | WAW",
+  "description": "WAW acquista camion, trattori stradali, semirimorchi, rimorchi, furgoni, macchine edili e flotte in tutto il mondo.",
+  "breadcrumb": "Veicoli",
+  "hero": {
+    "kicker": "VEICOLI",
+    "h1": "Questi sono i veicoli che puoi proporci.",
+    "text": "Camion, trattori stradali, semirimorchi, rimorchi, furgoni, macchine edili o flotte complete: acquistiamo veicoli commerciali direttamente.",
+    "trustline": [
+      "Prezzi equi",
+      "Gestione rapida",
+      "Acquisto mondiale"
+    ]
+  },
+  "cards": {
+    "introKicker": "COSA ACQUISTIAMO",
+    "introTitle": "Acquistiamo molti tipi di camion e veicoli commerciali",
+    "introText": "Trova la categoria giusta. Ogni veicolo può essere proposto singolarmente o come parte di una flotta.",
+    "linkLabel": "Scopri l'acquisto ->",
+    "benefits": [
+      {
+        "label": "Prezzi interessanti in linea con il mercato",
+        "icon": Wallet
+      },
+      {
+        "label": "Gestione rapida ed equa",
+        "icon": Timer
+      },
+      {
+        "label": "Radiazione disponibile",
+        "icon": ShieldCheck
+      },
+      {
+        "label": "Ritiro su accordo",
+        "iconSrc": "/icons/transporter.png"
+      },
+      {
+        "label": "Veicoli singoli e flotte complete",
+        "icon": CircleCheck
+      }
+    ],
+    "items": [
+      [
+        "lkw",
+        "Acquisto camion",
+        "Camion usati di diverse marche, classi di peso e allestimenti, anche con chilometraggio elevato o difetti.",
+        "/images/fahrzeug_lkw.webp",
+        "/icons/lkw.png"
+      ],
+      [
+        "sattelzugmaschinen",
+        "Acquisto trattori stradali",
+        "Trattori stradali di diversi produttori e anni. Puoi proporre anche veicoli datati o danneggiati.",
+        "/images/fahrzeug_sattelzugmaschine.webp",
+        "/icons/sattelzugmaschine.png"
+      ],
+      [
+        "auflieger",
+        "Acquisto semirimorchi",
+        "Semirimorchi telonati, frigoriferi, ribaltabili, ribassati e speciali per uso commerciale.",
+        "/images/fahrzeug_auflieger.webp",
+        "/icons/auflieger.png"
+      ],
+      [
+        "anhaenger",
+        "Acquisto rimorchi",
+        "Rimorchi a ralla, ad asse centrale e speciali per uso commerciale.",
+        "/images/fahrzeuge_anhaenger.webp",
+        "/icons/anhaenger.png"
+      ],
+      [
+        "transporter",
+        "Acquisto furgoni",
+        "Furgoni e veicoli commerciali leggeri come Sprinter, Crafter, Transit, Ducato e modelli analoghi.",
+        "/images/fahrzeug_transporter.webp",
+        "/icons/transporter.png"
+      ],
+      [
+        "baumaschinen",
+        "Acquisto macchine edili",
+        "Escavatori, pale gommate, gru, betoniere e altre macchine edili, anche con difetti.",
+        "/images/fahrzeug_baumaschine.webp",
+        "/icons/bagger.png"
+      ],
+      [
+        "fuhrpark",
+        "Acquisto flotte",
+        "Proponi più camion, lotti misti di veicoli o flotte complete.",
+        "/images/fahrzeug_fuhrpark.webp",
+        "/icons/fuhrpark.png"
+      ]
+    ]
+  },
+  "benefits": {
+    "kicker": "PERCHÉ WAW?",
+    "title": "Vendi camion e veicoli commerciali direttamente a WAW",
+    "items": [
+      {
+        "title": "Accordi chiari",
+        "text": "Dal primo contatto alla consegna sai sempre quale sarà il prossimo passo.",
+        "iconKey": "shield"
+      },
+      {
+        "title": "Risposta rapida",
+        "text": "Esaminiamo rapidamente i dati e discutiamo direttamente i prossimi passi.",
+        "iconKey": "clock"
+      },
+      {
+        "title": "Valutazione equa",
+        "text": "L'offerta si basa su dati, condizioni e posizione del veicolo.",
+        "iconKey": "euro"
+      },
+      {
+        "title": "Acquisto mondiale",
+        "text": "Puoi proporre veicoli singoli o intere flotte ovunque si trovino.",
+        "iconKey": "map"
+      }
+    ]
+  },
+  "damage": {
+    "kicker": "ANCHE CON DIFETTI",
+    "title": "Ci interessano anche veicoli con difetti o danni",
+    "text": "Non tutti i veicoli commerciali sono in perfetto stato. Acquistiamo anche veicoli danneggiati, con chilometraggio elevato, datati o senza revisione.",
+    "points": [
+      "Motore guasto",
+      "Cambio guasto",
+      "Danni da incidente",
+      "Senza revisione",
+      "Chilometraggio elevato",
+      "Veicoli datati"
+    ]
+  }
+},
+  cs: {
+  "title": "Vozidla | Prodej nákladních vozů, návěsů a užitkových vozidel | WAW",
+  "description": "WAW kupuje nákladní vozy, tahače, návěsy, přívěsy, dodávky, stavební stroje a vozové parky po celém světě.",
+  "breadcrumb": "Vozidla",
+  "hero": {
+    "kicker": "VOZIDLA",
+    "h1": "Tato vozidla nám můžete nabídnout.",
+    "text": "Nákladní vozy, tahače, návěsy, přívěsy, dodávky, stavební stroje nebo celé vozové parky: užitková vozidla kupujeme přímo.",
+    "trustline": [
+      "Férové ceny",
+      "Rychlé vyřízení",
+      "Celosvětový výkup"
+    ]
+  },
+  "cards": {
+    "introKicker": "CO VYKUPUJEME",
+    "introTitle": "Kupujeme mnoho druhů nákladních a užitkových vozidel",
+    "introText": "Rychle najděte správnou kategorii. Každý typ vozidla lze nabídnout jednotlivě nebo jako součást vozového parku.",
+    "linkLabel": "Více o výkupu ->",
+    "benefits": [
+      {
+        "label": "Výhodné tržní ceny",
+        "icon": Wallet
+      },
+      {
+        "label": "Rychlé a férové vyřízení",
+        "icon": Timer
+      },
+      {
+        "label": "Možnost odhlášení vozidla",
+        "icon": ShieldCheck
+      },
+      {
+        "label": "Vyzvednutí po dohodě",
+        "iconSrc": "/icons/transporter.png"
+      },
+      {
+        "label": "Jednotlivá vozidla i celé vozové parky",
+        "icon": CircleCheck
+      }
+    ],
+    "items": [
+      [
+        "lkw",
+        "Výkup nákladních vozů",
+        "Ojeté nákladní vozy různých značek, hmotnostních tříd a nástaveb, také s vysokým nájezdem nebo závadami.",
+        "/images/fahrzeug_lkw.webp",
+        "/icons/lkw.png"
+      ],
+      [
+        "sattelzugmaschinen",
+        "Výkup tahačů",
+        "Tahače různých výrobců a roků výroby. Nabídnout lze také starší nebo poškozená vozidla.",
+        "/images/fahrzeug_sattelzugmaschine.webp",
+        "/icons/sattelzugmaschine.png"
+      ],
+      [
+        "auflieger",
+        "Výkup návěsů",
+        "Plachtové, chladírenské, sklápěcí, podvalníkové a speciální návěsy z komerčního provozu.",
+        "/images/fahrzeug_auflieger.webp",
+        "/icons/auflieger.png"
+      ],
+      [
+        "anhaenger",
+        "Výkup přívěsů",
+        "Točnicové, tandemové a speciální přívěsy pro komerční využití.",
+        "/images/fahrzeuge_anhaenger.webp",
+        "/icons/anhaenger.png"
+      ],
+      [
+        "transporter",
+        "Výkup dodávek",
+        "Dodávky a lehká užitková vozidla jako Sprinter, Crafter, Transit, Ducato a podobné modely.",
+        "/images/fahrzeug_transporter.webp",
+        "/icons/transporter.png"
+      ],
+      [
+        "baumaschinen",
+        "Výkup stavebních strojů",
+        "Bagry, kolové nakladače, jeřáby, domíchávače a další stavební stroje, také se závadami.",
+        "/images/fahrzeug_baumaschine.webp",
+        "/icons/bagger.png"
+      ],
+      [
+        "fuhrpark",
+        "Výkup vozových parků",
+        "Nabídněte společně více nákladních vozů, smíšené soubory vozidel nebo celé vozové parky.",
+        "/images/fahrzeug_fuhrpark.webp",
+        "/icons/fuhrpark.png"
+      ]
+    ]
+  },
+  "benefits": {
+    "kicker": "PROČ WAW?",
+    "title": "Prodejte nákladní a užitková vozidla přímo WAW",
+    "items": [
+      {
+        "title": "Jasná domluva",
+        "text": "Od prvního kontaktu do předání vždy víte, jaký bude další krok.",
+        "iconKey": "shield"
+      },
+      {
+        "title": "Rychlá odpověď",
+        "text": "Údaje rychle prověříme a přímo probereme další postup.",
+        "iconKey": "clock"
+      },
+      {
+        "title": "Férové ocenění",
+        "text": "Nabídka vychází z údajů, stavu a umístění vozidla.",
+        "iconKey": "euro"
+      },
+      {
+        "title": "Celosvětový výkup",
+        "text": "Nabídněte jednotlivá vozidla nebo celé vozové parky odkudkoli na světě.",
+        "iconKey": "map"
+      }
+    ]
+  },
+  "damage": {
+    "kicker": "TAKÉ SE ZÁVADAMI",
+    "title": "Zajímají nás i vozidla se závadami nebo poškozením",
+    "text": "Ne každé užitkové vozidlo je v dokonalém stavu. Kupujeme také poškozená vozidla, vozidla s vysokým nájezdem, starší ročníky nebo bez technické kontroly.",
+    "points": [
+      "Poškozený motor",
+      "Poškozená převodovka",
+      "Poškození po nehodě",
+      "Bez technické kontroly",
+      "Vysoký nájezd",
+      "Starší ročníky"
+    ]
+  }
+},
+})[lang];
 
 const canonical = absoluteUrl(localizePath("vehicles", lang));
 const schema = createBreadcrumbSchema([
-  { name: lang === "en" ? "Home" : "Accueil", url: absoluteUrl(localizePath("home", lang)) },
+  { name: ui[lang].home, url: absoluteUrl(localizePath("home", lang)) },
   { name: copy.breadcrumb, url: canonical },
 ]);
 const vehicleItems = copy.cards.items.map(([id, title, text, image, iconSrc]) => ({
@@ -200,7 +954,7 @@ const vehicleItems = copy.cards.items.map(([id, title, text, image, iconSrc]) =>
     />
     <FahrzeugeBenefits {...copy.benefits} />
     <FahrzeugeDamageSection {...copy.damage} />
-    <FahrzeugeCTA {...copy.cta} />
+    <FahrzeugeCTA />
   </main>
 
   <Footer lang={lang} />

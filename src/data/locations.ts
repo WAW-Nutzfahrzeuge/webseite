@@ -1,8 +1,277 @@
 import type { Locale } from "./i18n";
 import type { City } from "./cities";
+import { contentLocale, expandRegionalLocales } from "./localeRegistry";
+
+const locationKeys = ["title","description","heading","intro","text","searchTitle","searchLabel","searchPlaceholder","initialCount","matching","selected","results","noResults","noScript","statesTitle","multiple","processLink","cityTitle","cityDescription","cityIntro","cityConditions","cityNote","handoverTitle","handoverText","contactText","contactLink","servicesLink","fleetTitle","fleetText","offerText","detailProcessLink","faqTitle","nearbyLabel"] as const;
+
+function additionalLocationCopy(name: string) {
+  const rows = {
+  "nl": [
+    "Aankoopgebieden | Wereldwijd vrachtwagens verkopen | WAW",
+    "WAW koopt wereldwijd bedrijfsvoertuigen. Gevestigd in Talkau, met regionale aankoopgebieden en direct contact.",
+    "Vrachtwagens verkopen – wereldwijd",
+    "Ons bedrijf is gevestigd in Talkau in Sleeswijk-Holstein. De vermelde steden en regio’s zijn onze aankoopgebieden, geen extra vestigingen.",
+    "Ook buiten deze plaatsen kunt u losse bedrijfsvoertuigen, voertuigpakketten en wagenparken aanbieden. Vermeld de locatie en bekende schade. Overdracht, transport en eventuele ophaling spreken we afzonderlijk af.",
+    "Vind uw aankoopgebied",
+    "Zoek een stad of deelstaat",
+    "bijv. Hamburg, Neumünster of Bayern",
+    "Geselecteerde steden. De zoekfunctie doorzoekt alle {count} beschikbare stadspagina’s.",
+    "gevonden",
+    "geselecteerde",
+    "steden. Aanvragen uit andere plaatsen zijn ook welkom.",
+    "Geen passende stadspagina gevonden. U kunt uw voertuig toch rechtstreeks via ons contactformulier aanbieden.",
+    "Zonder JavaScript vindt u alle steden via de onderstaande deelstaten.",
+    "Aankoopgebieden per deelstaat",
+    "Wilt u meerdere voertuigen op verschillende locaties verkopen? Geef de plaatsen en de omvang van uw wagenpark door. Een eerste aanvraag kan ook zonder volledige voertuigenlijst.",
+    "Zo spreken we aanbod, betaling en overdracht af",
+    "Vrachtwagen verkopen in {name}",
+    "Verkoop vrachtwagens, bedrijfsvoertuigen of een wagenpark in {name}. Bied ook beschadigde of niet-rijdende voertuigen vrijblijvend aan.",
+    "Wilt u een vrachtwagen, trekker, oplegger, aanhanger, bestelwagen, bouwmachine of wagenpark in {name} verkopen? Bied uw voertuig vrijblijvend aan.",
+    "Ook bij motor-, versnellingsbak- of ongevalsschade, een hoge kilometerstand, oudere voertuigen, zonder geldige keuring of niet-rijdend is een aanvraag mogelijk. Op basis van uw gegevens beoordelen we of aankoop mogelijk is.",
+    "Ons bedrijf is gevestigd in Talkau. {name} behoort tot ons aankoopgebied; deze pagina beschrijft geen lokale vestiging.",
+    "Voertuiglocatie en overdracht in {name} afspreken",
+    "Vermeld de exacte locatie in of rond {name} en of het voertuig kan rijden. Informatie over toegang, laden en beschikbare voertuigdocumenten is ook nuttig. Transport en eventuele ophaling spreken we afzonderlijk af, ook voor niet-rijdende voertuigen.",
+    "Voor het eerste contact volstaan uw naam, telefoonnummer en e-mailadres. Meer gegevens en foto’s kunt u later toesturen.",
+    "Contactmogelijkheden en e-mailadres",
+    "Deze voertuigtypen en voertuigcondities kunt u aanbieden",
+    "Eén voertuig of meerdere locaties?",
+    "Vervanging, schade, vernieuwing of verkleining van uw wagenpark: beschrijf kort wat u wilt verkopen. Bij meerdere voertuigen helpen aantal, typen, staat en locaties. Een volledige lijst is niet vereist.",
+    "We bekijken uw gegevens en bespreken openstaande vragen. Als aankoop mogelijk is, spreken we vóór de verkoop het aanbod, de betaalwijze, het betaalmoment en de overdracht af.",
+    "Het verkoopproces in detail",
+    "Vragen over voertuigen verkopen in {name}",
+    "Andere aankoopgebieden"
+  ],
+  "pl": [
+    "Obszary skupu | Sprzedaż ciężarówek na całym świecie | WAW",
+    "WAW kupuje pojazdy użytkowe na całym świecie. Siedziba w Talkau, regionalne obszary skupu i bezpośredni kontakt.",
+    "Sprzedaj ciężarówkę – na całym świecie",
+    "Nasza firma ma siedzibę w Talkau w Szlezwiku-Holsztynie. Wymienione miasta i regiony określają obszary skupu, a nie dodatkowe oddziały.",
+    "Również poza tymi miejscowościami można oferować pojedyncze pojazdy, pakiety pojazdów i floty. Podaj lokalizację i znane uszkodzenia. Przekazanie, transport i ewentualny odbiór uzgadniamy indywidualnie.",
+    "Znajdź obszar skupu",
+    "Szukaj miasta lub kraju związkowego",
+    "np. Hamburg, Neumünster lub Bayern",
+    "Wybrane miasta. Wyszukiwanie obejmuje wszystkie dostępne strony miast: {count}.",
+    "pasujące",
+    "wybrane",
+    "miasta. Przyjmujemy też zapytania z innych miejscowości.",
+    "Nie znaleziono pasującej strony miasta. Nadal możesz zaoferować pojazd bezpośrednio przez formularz kontaktowy.",
+    "Bez JavaScript wszystkie miasta znajdziesz w poniższych krajach związkowych.",
+    "Obszary skupu według krajów związkowych",
+    "Chcesz sprzedać kilka pojazdów w różnych lokalizacjach? Podaj miejscowości i wielkość floty. Pierwsze zapytanie nie wymaga pełnej listy pojazdów.",
+    "Jak uzgadniamy ofertę, płatność i przekazanie",
+    "Sprzedaż ciężarówki: {name}",
+    "Sprzedaj ciężarówki, pojazdy użytkowe lub flotę w miejscowości {name}. Zaoferuj bez zobowiązań także pojazdy uszkodzone lub niesprawne.",
+    "Chcesz sprzedać ciężarówkę, ciągnik siodłowy, naczepę, przyczepę, samochód dostawczy, maszynę budowlaną lub flotę w miejscowości {name}? Zaoferuj nam pojazd bez zobowiązań.",
+    "Możesz zapytać również o pojazdy z uszkodzonym silnikiem lub skrzynią biegów, powypadkowe, z dużym przebiegiem, starsze, bez ważnego badania technicznego lub niesprawne. Możliwość zakupu oceniamy na podstawie podanych informacji.",
+    "Nasza firma ma siedzibę w Talkau. {name} należy do naszego obszaru skupu; ta strona nie opisuje lokalnego oddziału.",
+    "Uzgodnij lokalizację i przekazanie pojazdu: {name}",
+    "Podaj dokładne miejsce postoju w miejscowości {name} lub okolicy oraz informację, czy pojazd jest sprawny. Przydatne są też informacje o dojeździe, załadunku i dokumentach pojazdu. Transport i ewentualny odbiór uzgadniamy indywidualnie, również dla pojazdów niesprawnych.",
+    "Do pierwszego kontaktu wystarczą imię i nazwisko, numer telefonu i adres e-mail. Pozostałe dane i zdjęcia możesz przesłać później.",
+    "Dane kontaktowe i adres e-mail",
+    "Rodzaje i stan pojazdów, które możesz zaoferować",
+    "Jeden pojazd czy kilka lokalizacji?",
+    "Wymiana pojazdu, uszkodzenie, odnowienie lub zmniejszenie floty: opisz krótko, co chcesz sprzedać. Przy kilku pojazdach podaj liczbę, rodzaje, stan i lokalizacje. Pełna lista nie jest wymagana.",
+    "Sprawdzamy dane i wyjaśniamy pytania. Jeśli zakup jest możliwy, przed sprzedażą uzgadniamy ofertę, sposób i termin płatności oraz przekazanie pojazdu.",
+    "Szczegóły procesu sprzedaży",
+    "Pytania o sprzedaż pojazdów: {name}",
+    "Inne obszary skupu"
+  ],
+  "es": [
+    "Zonas de compra | Vender camiones en todo el mundo | WAW",
+    "WAW compra vehículos industriales en todo el mundo. Sede en Talkau, zonas de compra regionales y contacto directo.",
+    "Vender camiones – en todo el mundo",
+    "Nuestra empresa tiene su sede en Talkau, Schleswig-Holstein. Las ciudades y regiones indicadas son zonas de compra, no sucursales adicionales.",
+    "También puede ofrecer vehículos individuales, lotes y flotas fuera de estas localidades. Indique la ubicación y los daños conocidos. Acordamos individualmente la entrega, el transporte y la posible recogida.",
+    "Encuentre su zona de compra",
+    "Buscar ciudad o estado federado",
+    "p. ej., Hamburg, Neumünster o Bayern",
+    "Ciudades seleccionadas. La búsqueda incluye las {count} páginas de ciudades disponibles.",
+    "ciudades coincidentes.",
+    "ciudades seleccionadas.",
+    "También aceptamos consultas de otras localidades.",
+    "No se ha encontrado ninguna página de ciudad. Puede ofrecer su vehículo directamente mediante nuestro formulario de contacto.",
+    "Sin JavaScript, encontrará todas las ciudades en los estados federados siguientes.",
+    "Zonas de compra por estado federado",
+    "¿Vende varios vehículos en distintas ubicaciones? Indique las localidades y el tamaño de su flota. La primera consulta no requiere una lista completa de vehículos.",
+    "Cómo acordamos la oferta, el pago y la entrega",
+    "Vender camiones en {name}",
+    "Venda camiones, vehículos industriales o flotas en {name}. Ofrezca sin compromiso también vehículos dañados o que no circulan.",
+    "¿Quiere vender un camión, tractora, semirremolque, remolque, furgoneta, máquina de construcción o flota en {name}? Ofrézcanos su vehículo sin compromiso.",
+    "También puede consultar por vehículos con averías de motor o caja de cambios, accidentados, con mucho kilometraje, antiguos, sin inspección vigente o que no circulan. Evaluamos la compra según sus datos.",
+    "Nuestra empresa tiene su sede en Talkau. {name} forma parte de nuestra zona de compra; esta página no representa una sucursal local.",
+    "Acordar la ubicación y la entrega en {name}",
+    "Indique la ubicación exacta en {name} o alrededores y si el vehículo circula. También son útiles los datos sobre acceso, carga y documentación disponible. Acordamos individualmente el transporte y la posible recogida, incluso de vehículos que no circulan.",
+    "Para el primer contacto bastan su nombre, teléfono y correo electrónico. Puede enviar más datos y fotos después.",
+    "Opciones de contacto y correo electrónico",
+    "Tipos y estados de vehículos que puede ofrecer",
+    "¿Un vehículo o varias ubicaciones?",
+    "Sustitución, daños, renovación o reducción de flota: describa brevemente qué desea vender. Para varios vehículos, indique cantidad, tipos, estado y ubicaciones. No se requiere una lista completa.",
+    "Revisamos sus datos y aclaramos las dudas. Si la compra es posible, acordamos la oferta, el método y el momento del pago y la entrega antes de la venta.",
+    "El proceso de venta en detalle",
+    "Preguntas sobre la venta de vehículos en {name}",
+    "Otras zonas de compra"
+  ],
+  "it": [
+    "Zone di acquisto | Vendere camion in tutto il mondo | WAW",
+    "WAW acquista veicoli commerciali in tutto il mondo. Sede a Talkau, zone di acquisto regionali e contatto diretto.",
+    "Vendere camion – in tutto il mondo",
+    "La nostra azienda ha sede a Talkau, nello Schleswig-Holstein. Le città e le regioni elencate indicano le nostre zone di acquisto, non altre filiali.",
+    "Potete proporre veicoli singoli, lotti e flotte anche al di fuori delle località indicate. Specificate ubicazione e danni noti. Consegna, trasporto ed eventuale ritiro vengono concordati individualmente.",
+    "Trova la tua zona di acquisto",
+    "Cerca una città o un Land",
+    "ad es. Hamburg, Neumünster o Bayern",
+    "Città selezionate. La ricerca comprende tutte le {count} pagine delle città disponibili.",
+    "città corrispondenti.",
+    "città selezionate.",
+    "Sono benvenute anche richieste da altre località.",
+    "Nessuna pagina di città trovata. Potete comunque proporre il veicolo direttamente tramite il modulo di contatto.",
+    "Senza JavaScript, trovate tutte le città nei Land elencati di seguito.",
+    "Zone di acquisto per Land",
+    "Volete vendere più veicoli in luoghi diversi? Indicate le località e le dimensioni della flotta. Per una prima richiesta non serve un elenco completo dei veicoli.",
+    "Come concordiamo offerta, pagamento e consegna",
+    "Vendere camion a {name}",
+    "Vendete camion, veicoli commerciali o flotte a {name}. Proponete senza impegno anche veicoli danneggiati o non marcianti.",
+    "Volete vendere un camion, trattore stradale, semirimorchio, rimorchio, furgone, macchina edile o flotta a {name}? Proponeteci il veicolo senza impegno.",
+    "Potete inviare richieste anche per veicoli con guasti al motore o al cambio, incidentati, con molti chilometri, datati, senza revisione valida o non marcianti. Valutiamo la possibilità di acquisto in base ai vostri dati.",
+    "La nostra azienda ha sede a Talkau. {name} fa parte della nostra zona di acquisto; questa pagina non rappresenta una filiale locale.",
+    "Concordare ubicazione e consegna a {name}",
+    "Indicate il luogo esatto a {name} o nei dintorni e se il veicolo è marciante. Sono utili anche informazioni su accesso, carico e documenti disponibili. Trasporto ed eventuale ritiro vengono concordati individualmente, anche per veicoli non marcianti.",
+    "Per il primo contatto bastano nome, telefono e indirizzo e-mail. Altri dati e foto possono essere inviati in seguito.",
+    "Contatti e indirizzo e-mail",
+    "Tipi e condizioni dei veicoli che potete proporre",
+    "Un veicolo o più ubicazioni?",
+    "Sostituzione, danni, rinnovo o riduzione della flotta: descrivete brevemente cosa volete vendere. Per più veicoli sono utili quantità, tipi, condizioni e ubicazioni. Non serve un elenco completo.",
+    "Esaminiamo i dati e chiariamo eventuali domande. Se l’acquisto è possibile, concordiamo offerta, modalità e tempi di pagamento e consegna prima della vendita.",
+    "Il processo di vendita nel dettaglio",
+    "Domande sulla vendita di veicoli a {name}",
+    "Altre zone di acquisto"
+  ],
+  "cs": [
+    "Oblasti výkupu | Prodej nákladních vozidel po celém světě | WAW",
+    "WAW kupuje užitková vozidla po celém světě. Sídlo v Talkau, regionální oblasti výkupu a přímý kontakt.",
+    "Prodej nákladních vozidel – po celém světě",
+    "Naše firma sídlí v Talkau ve Šlesvicku-Holštýnsku. Uvedená města a regiony označují oblasti výkupu, nikoli další pobočky.",
+    "I mimo uvedená místa můžete nabídnout jednotlivá vozidla, soubory vozidel i celé vozové parky. Uveďte umístění a známá poškození. Předání, přepravu a případné vyzvednutí domlouváme individuálně.",
+    "Najděte oblast výkupu",
+    "Hledat město nebo spolkovou zemi",
+    "např. Hamburg, Neumünster nebo Bayern",
+    "Vybraná města. Vyhledávání zahrnuje všech {count} dostupných stránek měst.",
+    "odpovídající",
+    "vybraná",
+    "města. Přijímáme i poptávky z jiných míst.",
+    "Odpovídající stránka města nebyla nalezena. Vozidlo můžete přesto nabídnout přímo prostřednictvím kontaktního formuláře.",
+    "Bez JavaScriptu najdete všechna města v níže uvedených spolkových zemích.",
+    "Oblasti výkupu podle spolkových zemí",
+    "Prodáváte více vozidel na různých místech? Uveďte místa a velikost vozového parku. První poptávku můžete poslat i bez úplného seznamu vozidel.",
+    "Jak domlouváme nabídku, platbu a předání",
+    "Prodej nákladních vozidel: {name}",
+    "Prodejte nákladní či užitková vozidla nebo vozový park ve městě {name}. Nezávazně nabídněte i poškozená nebo nepojízdná vozidla.",
+    "Chcete prodat nákladní vozidlo, tahač, návěs, přívěs, dodávku, stavební stroj nebo vozový park ve městě {name}? Nabídněte nám vozidlo nezávazně.",
+    "Poptávku můžete poslat i u vozidel s poškozeným motorem či převodovkou, po nehodě, s vysokým nájezdem, starších, bez platné technické kontroly nebo nepojízdných. Možnost výkupu posoudíme podle vašich údajů.",
+    "Naše firma sídlí v Talkau. {name} patří do oblasti našeho výkupu; tato stránka nepředstavuje místní pobočku.",
+    "Domluvte umístění a předání vozidla: {name}",
+    "Uveďte přesné místo odstavení ve městě {name} nebo okolí a zda je vozidlo pojízdné. Pomohou i informace o přístupu, nakládce a dostupných dokladech. Přepravu a případné vyzvednutí domlouváme individuálně, i u nepojízdných vozidel.",
+    "Pro první kontakt stačí jméno, telefonní číslo a e-mail. Další údaje a fotografie můžete dodat později.",
+    "Možnosti kontaktu a e-mailová adresa",
+    "Typy a stavy vozidel, které můžete nabídnout",
+    "Jedno vozidlo nebo více míst?",
+    "Výměna vozidla, poškození, obnova nebo zmenšení vozového parku: stručně popište, co chcete prodat. U více vozidel pomůže počet, typy, stav a umístění. Úplný seznam není podmínkou.",
+    "Prověříme údaje a vyjasníme otázky. Pokud je výkup možný, před prodejem domluvíme nabídku, způsob a termín platby i předání.",
+    "Podrobný průběh prodeje",
+    "Dotazy k prodeji vozidel: {name}",
+    "Další oblasti výkupu"
+  ]
+};
+  const build = (values: string[]) => Object.fromEntries(locationKeys.map((key, index) => [key, values[index].replaceAll("{name}", name)])) as Record<(typeof locationKeys)[number], string>;
+  return { nl: build(rows.nl), pl: build(rows.pl), es: build(rows.es), it: build(rows.it), cs: build(rows.cs) };
+}
+
+function additionalCityFaqs(city: City, lang: "nl" | "pl" | "es" | "it" | "cs") {
+  const rows = {
+  "nl": [
+    "Koopt WAW vrachtwagens in {name}?",
+    "Ja, we kopen vrachtwagens, trekkers, opleggers, aanhangers, bestelwagens en bouwmachines in en rond {name}.",
+    "Welke voertuigen kan ik in {name} aanbieden?",
+    "U kunt losse bedrijfsvoertuigen, complete wagenparken en gemengde voertuigpakketten aanbieden.",
+    "Kan ik ook voertuigen uit de omgeving van {name} aanbieden?",
+    "Ja. Ook voertuigen uit de omgeving zijn welkom. Vermeld de exacte locatie.",
+    "Hoe verkoop ik een vrachtwagen in {name}?",
+    "Stuur voertuiggegevens, locatie en foto’s. We nemen contact op om een aanbod, overdracht en eventuele ophaling te bespreken.",
+    "Kan ik een beschadigde vrachtwagen of een voertuig zonder keuring in {name} aanbieden?",
+    "Ja. Ook voertuigen zonder geldige keuring, met hoge kilometerstand, oudere voertuigen, met motor-, versnellingsbak- of ongevalsschade en niet-rijdende voertuigen kunt u aanbieden. Vermeld bekende gebreken en de locatie. We beoordelen de aankoop op basis van uw gegevens.",
+    "Behandelt WAW export en aanvragen van handelaren in {name}?",
+    "Ja. We behandelen de aankoop van vrachtwagens en bedrijfsvoertuigen, aanvragen van handelaren, exportvoertuigen en wagenparken in {name} en wereldwijd."
+  ],
+  "pl": [
+    "Czy WAW kupuje ciężarówki w miejscowości {name}?",
+    "Tak, kupujemy ciężarówki, ciągniki siodłowe, naczepy, przyczepy, samochody dostawcze i maszyny budowlane w miejscowości {name} i okolicy.",
+    "Jakie pojazdy można zaoferować w miejscowości {name}?",
+    "Można oferować pojedyncze pojazdy użytkowe, całe floty i mieszane pakiety pojazdów.",
+    "Czy można zaoferować pojazdy z okolic miejscowości {name}?",
+    "Tak. Przyjmujemy również oferty pojazdów z okolicy. Podaj dokładne miejsce postoju.",
+    "Jak sprzedać ciężarówkę w miejscowości {name}?",
+    "Prześlij dane pojazdu, lokalizację i zdjęcia. Skontaktujemy się, aby omówić ofertę, przekazanie i ewentualny odbiór.",
+    "Czy mogę zaoferować uszkodzoną ciężarówkę lub pojazd bez badania technicznego w miejscowości {name}?",
+    "Tak. Można oferować pojazdy bez ważnego badania, z dużym przebiegiem, starsze, z uszkodzonym silnikiem lub skrzynią biegów, powypadkowe i niesprawne. Podaj znane usterki oraz lokalizację. Możliwość zakupu oceniamy na podstawie tych danych.",
+    "Czy WAW obsługuje eksport i zapytania od handlarzy w miejscowości {name}?",
+    "Tak. Obsługujemy skup ciężarówek i pojazdów użytkowych, zapytania handlarzy, pojazdy eksportowe i floty w miejscowości {name} oraz na całym świecie."
+  ],
+  "es": [
+    "¿Compra WAW camiones en {name}?",
+    "Sí, compramos camiones, tractoras, semirremolques, remolques, furgonetas y maquinaria de construcción en {name} y alrededores.",
+    "¿Qué vehículos se pueden ofrecer en {name}?",
+    "Puede ofrecer vehículos industriales individuales, flotas completas y lotes mixtos de vehículos.",
+    "¿Se pueden ofrecer vehículos de los alrededores de {name}?",
+    "Sí. También puede ofrecer vehículos de los alrededores. Indique su ubicación exacta.",
+    "¿Cómo se vende un camión en {name}?",
+    "Envíe los datos del vehículo, su ubicación y fotos. Le contactaremos para hablar de una oferta, la entrega y la posible recogida.",
+    "¿Puedo ofrecer un camión dañado o sin inspección en {name}?",
+    "Sí. Puede ofrecer vehículos sin inspección vigente, con mucho kilometraje, antiguos, con averías de motor o caja de cambios, accidentados o que no circulan. Indique los defectos conocidos y la ubicación. Evaluamos la compra según sus datos.",
+    "¿Gestiona WAW exportaciones y consultas de comerciantes en {name}?",
+    "Sí. Gestionamos la compra de camiones y vehículos industriales, consultas de comerciantes, vehículos de exportación y flotas en {name} y en todo el mundo."
+  ],
+  "it": [
+    "WAW acquista camion a {name}?",
+    "Sì, acquistiamo camion, trattori stradali, semirimorchi, rimorchi, furgoni e macchine edili a {name} e nei dintorni.",
+    "Quali veicoli si possono proporre a {name}?",
+    "Potete proporre singoli veicoli commerciali, flotte complete e lotti misti di veicoli.",
+    "Si possono proporre veicoli dei dintorni di {name}?",
+    "Sì. Potete proporre anche veicoli dei dintorni. Indicate il luogo esatto in cui si trovano.",
+    "Come si vende un camion a {name}?",
+    "Inviate dati del veicolo, ubicazione e foto. Vi ricontatteremo per discutere un’offerta, la consegna e l’eventuale ritiro.",
+    "Posso proporre un camion danneggiato o senza revisione a {name}?",
+    "Sì. Potete proporre veicoli senza revisione valida, con molti chilometri, datati, con guasti al motore o al cambio, incidentati o non marcianti. Indicate difetti noti e ubicazione. Valutiamo l’acquisto in base ai vostri dati.",
+    "WAW gestisce esportazioni e richieste di commercianti a {name}?",
+    "Sì. Gestiamo acquisti di camion e veicoli commerciali, richieste di commercianti, veicoli da esportare e flotte a {name} e in tutto il mondo."
+  ],
+  "cs": [
+    "Kupuje WAW nákladní vozidla ve městě {name}?",
+    "Ano, kupujeme nákladní vozidla, tahače, návěsy, přívěsy, dodávky a stavební stroje ve městě {name} a okolí.",
+    "Jaká vozidla lze nabídnout ve městě {name}?",
+    "Můžete nabídnout jednotlivá užitková vozidla, celé vozové parky i smíšené soubory vozidel.",
+    "Lze nabídnout i vozidla z okolí města {name}?",
+    "Ano. Můžete nabídnout i vozidla z okolí. Uveďte přesné místo odstavení.",
+    "Jak probíhá prodej nákladního vozidla ve městě {name}?",
+    "Pošlete údaje o vozidle, umístění a fotografie. Ozveme se vám a projednáme nabídku, předání a případné vyzvednutí.",
+    "Mohu nabídnout poškozené vozidlo nebo vozidlo bez technické kontroly ve městě {name}?",
+    "Ano. Můžete nabídnout vozidla bez platné technické kontroly, s vysokým nájezdem, starší, s poškozeným motorem či převodovkou, po nehodě nebo nepojízdná. Uveďte známé závady a umístění. Možnost výkupu posoudíme podle vašich údajů.",
+    "Řeší WAW export a poptávky obchodníků ve městě {name}?",
+    "Ano. Zajišťujeme výkup nákladních a užitkových vozidel, poptávky obchodníků, exportní vozidla a vozové parky ve městě {name} i po celém světě."
+  ]
+};
+  const values = rows[lang].map((value) => value.replaceAll("{name}", city.name));
+  return Array.from({ length: 6 }, (_, index) => ({
+    question: values[index * 2],
+    answer: values[index * 2 + 1] + (index === 2 && city.nearbyCities.length ? " (" + city.nearbyCities.join(", ") + ")" : ""),
+  }));
+}
+
+export function regionalText(text: string, lang: Locale): string {
+  return expandRegionalLocales({ de: text, en: text, fr: text, nl: text, pl: text, es: text, it: text, cs: text })[lang];
+}
 
 export function locationCopy(lang: Locale, name = "") {
-  return {
+  const copy = expandRegionalLocales({
     de: {
       title: "Ankaufgebiete | LKW weltweit verkaufen | WAW",
       description: "WAW kauft Nutzfahrzeuge weltweit an. Unternehmensstandort Talkau, regionale Ankaufgebiete und direkte Kontaktmöglichkeiten.",
@@ -108,14 +377,18 @@ export function locationCopy(lang: Locale, name = "") {
       faqTitle: `Questions sur la vente de véhicules à ${name}`,
       nearbyLabel: "Autres zones de rachat",
     },
-  }[lang];
+    ...additionalLocationCopy(name),
+  })[lang];
+  return Object.fromEntries(Object.entries(copy).map(([key, value]) => [key, regionalText(value, lang)])) as typeof copy;
 }
 
 export function cityFaqs(city: City, lang: Locale) {
-  if (lang === "de") return city.faq;
+  const language = contentLocale(lang);
+  if (language === "de") return city.faq.map(({ question, answer }) => ({ question: regionalText(question, lang), answer: regionalText(answer, lang) }));
+  if (language !== "en" && language !== "fr") return additionalCityFaqs(city, language);
   const name = city.name;
   const nearby = city.nearbyCities.join(", ");
-  return lang === "en" ? [
+  return language === "en" ? [
     { question: `Does WAW buy trucks in ${name}?`, answer: `Yes, we buy trucks, tractor units, semi-trailers, trailers, vans and construction machinery in and around ${name}.` },
     { question: `Which vehicles can be offered in ${name}?`, answer: "You can inquire about individual trucks, commercial vehicles, semi-trailers, trailers, vans, construction machinery, complete fleets and mixed vehicle packages." },
     { question: `Can vehicles around ${name} also be offered?`, answer: nearby ? `Yes. You can also offer vehicles in the surrounding area, for example ${nearby}. Tell us the actual vehicle location.` : `Yes. You can also offer vehicles in the area around ${name}. Tell us the actual vehicle location.` },

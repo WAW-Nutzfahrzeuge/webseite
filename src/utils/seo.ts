@@ -1,4 +1,5 @@
 import { site } from "../data/site";
+import { locales } from "../data/i18n";
 
 export interface FaqItem {
     question: string;
@@ -41,7 +42,7 @@ export function createLocalBusinessSchema() {
                 telephone: site.phoneDisplay,
                 contactType: "sales",
                 areaServed: "Worldwide",
-                availableLanguage: ["de", "en", "fr"],
+                availableLanguage: locales,
                 email: site.email,
             },
         ],

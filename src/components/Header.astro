@@ -3,6 +3,15 @@ import { Home, Wrench, ListChecks, Truck, MapPin, Users, Mail } from "@lucide/as
 import germanFlag from "flag-icons/flags/4x3/de.svg?url";
 import frenchFlag from "flag-icons/flags/4x3/fr.svg?url";
 import englishFlag from "flag-icons/flags/4x3/us.svg?url";
+import dutchFlag from "flag-icons/flags/4x3/nl.svg?url";
+import belgianFlag from "flag-icons/flags/4x3/be.svg?url";
+import polishFlag from "flag-icons/flags/4x3/pl.svg?url";
+import spanishFlag from "flag-icons/flags/4x3/es.svg?url";
+import italianFlag from "flag-icons/flags/4x3/it.svg?url";
+import austrianFlag from "flag-icons/flags/4x3/at.svg?url";
+import czechFlag from "flag-icons/flags/4x3/cz.svg?url";
+import swissFlag from "flag-icons/flags/4x3/ch.svg?url";
+import { accessibilityCopy } from "../data/localeRegistry";
 import { serviceLinks, site } from "../data/site";
 import { navigationCities } from "../data/cities";
 import {
@@ -18,11 +27,12 @@ import {
 
 const { transparent = false, lang = getLocaleFromPath(Astro.url.pathname) } = Astro.props;
 const currentLang = lang as Locale;
+const access = accessibilityCopy[currentLang];
 const nav = ui[currentLang];
 const currentPath = Astro.url.pathname;
 const isActive = (path: string) => currentPath === path || currentPath.startsWith(`${path}/`);
 const localized = (route: Parameters<typeof localizePath>[0]) => localizePath(route, currentLang);
-const languageFlags = { de: germanFlag, en: englishFlag, fr: frenchFlag };
+const languageFlags: Record<Locale, string> = { de: germanFlag, en: englishFlag, fr: frenchFlag, nl: dutchFlag, "nl-BE": belgianFlag, pl: polishFlag, es: spanishFlag, it: italianFlag, "de-AT": austrianFlag, cs: czechFlag, "de-CH": swissFlag };
 const languageOptions = locales.map((locale) => ({
   locale,
   label: localeLabels[locale],
@@ -33,11 +43,11 @@ const languageOptions = locales.map((locale) => ({
 
 <header class={`site-header ${transparent ? "site-header--transparent" : "site-header--solid"}`} id="site-header">
   <div class="container header-inner">
-    <a href={localized("home")} class="logo" aria-label="WAW Nutzfahrzeuge Startseite">
+    <a href={localized("home")} class="logo" aria-label={`${site.name} – ${nav.home}`}>
       <img src="/images/waw-logo.svg" alt="WAW Nutzfahrzeuge Logo" />
     </a>
 
-    <nav class="desktop-nav" aria-label={currentLang === "de" ? "Hauptnavigation" : currentLang === "en" ? "Main navigation" : "Navigation principale"}>
+    <nav class="desktop-nav" aria-label={access.navigation}>
       <a href={localized("home")} class={currentPath === localized("home") ? "is-active" : ""}>{nav.home}</a>
 
       <div class={`nav-group ${isActive(localized("services")) ? "is-active" : ""}`}>
@@ -111,7 +121,7 @@ const languageOptions = locales.map((locale) => ({
         {nav.startInquiry}
       </a>
 
-      <button class="mobile-toggle" id="mobile-toggle" aria-label={currentLang === "de" ? "Menü öffnen" : currentLang === "en" ? "Open menu" : "Ouvrir le menu"} aria-expanded="false" aria-controls="mobile-sheet">
+      <button class="mobile-toggle" id="mobile-toggle" aria-label={access.open} aria-expanded="false" aria-controls="mobile-sheet">
         <span></span>
         <span></span>
       </button>
@@ -122,17 +132,17 @@ const languageOptions = locales.map((locale) => ({
 <!-- Mobile sheet overlay -->
 <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
 
-<div class="mobile-sheet" id="mobile-sheet" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Navigation">
+<div class="mobile-sheet" id="mobile-sheet" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label={access.navigation}>
   <div class="sheet-top">
     <a href={localized("home")} class="sheet-logo">
       <img src="/images/waw-logo.svg" alt="WAW Nutzfahrzeuge" />
     </a>
-    <button class="sheet-close" id="sheet-close" aria-label={currentLang === "de" ? "Menü schließen" : currentLang === "en" ? "Close menu" : "Fermer le menu"}>
+    <button class="sheet-close" id="sheet-close" aria-label={access.close}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </div>
 
-  <nav class="sheet-nav" aria-label="Mobile Navigation">
+  <nav class="sheet-nav" aria-label={access.navigation}>
     <div class="nav-group sheet-language-switcher">
       <button class="nav-dropdown-btn" aria-label={`${nav.language}: ${localeLabels[currentLang]}`} aria-controls="sheet-language-menu" aria-expanded="false">
         <span>{nav.language}</span>
@@ -231,7 +241,7 @@ const languageOptions = locales.map((locale) => ({
     </a>}
     <div class="sheet-contact-row sheet-hours">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      {currentLang === "de" ? site.openingHoursDisplay : currentLang === "en" ? "Mon–Fri 08:30–17:30" : "Lun–ven 08:30–17:30"}
+      {access.hours}
     </div>
   </div>
 </div>
@@ -650,7 +660,7 @@ const languageOptions = locales.map((locale) => ({
     border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(15,23,42,0.15);
   }
-  .language-menu { min-width: 170px; }
+  .language-menu { min-width: 240px; max-height: min(65vh, 500px); overflow-y: auto; overscroll-behavior: contain; }
   .language-switcher .chevron,
   .sheet-language-switcher .chevron { transform: none; }
   .language-switcher.is-open .chevron,

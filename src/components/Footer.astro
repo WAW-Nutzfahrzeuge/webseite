@@ -13,7 +13,7 @@ const localized = (route: Parameters<typeof localizePath>[0]) => localizePath(ro
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href={localized("home")} class="footer-logo" aria-label="WAW Nutzfahrzeuge Startseite">
+      <a href={localized("home")} class="footer-logo" aria-label={`${site.name} – ${footer.home}`}>
         <img src="/icons/WAW_Logo_Schrift_weiss.svg" alt="WAW Nutzfahrzeuge Logo" />
       </a>
 

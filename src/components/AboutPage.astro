@@ -24,18 +24,25 @@ import { absoluteUrl, createBreadcrumbSchema, createFaqSchema } from "../utils/s
 
 import { getLocaleFromPath, localizePath, ui, type Locale } from "../data/i18n";
 import { aboutPageCopy } from "../data/about-page";
+import { contentLocale, expandRegionalLocales } from "../data/localeRegistry";
 
 interface Props { lang?: Locale }
 const { lang = getLocaleFromPath(Astro.url.pathname) } = Astro.props;
 const copy = aboutPageCopy[lang];
+const contentLang = contentLocale(lang);
 const canonical = absoluteUrl(localizePath("about", lang));
 
 import ExperienceStats from "./ExperienceStats.astro";
-const heroStats = {
+const heroStats = expandRegionalLocales({
   de: [{ value: "Über 30", label: "Jahre Erfahrung" }, { value: "Über 7.000", label: "verkaufte LKW" }, { value: "Weltweit", label: "An- und Verkauf von Nutzfahrzeugen" }],
   en: [{ value: "Over 30", label: "years of experience" }, { value: "Over 7,000", label: "trucks sold" }, { value: "Worldwide", label: "Buying and selling commercial vehicles" }],
   fr: [{ value: "Plus de 30", label: "ans d’expérience" }, { value: "Plus de 7 000", label: "camions vendus" }, { value: "Mondial", label: "Achat et vente d’utilitaires" }],
-}[lang];
+  nl: [{ value: "Meer dan 30", label: "jaar ervaring" }, { value: "Meer dan 7.000", label: "verkochte vrachtwagens" }, { value: "Wereldwijd", label: "Inkoop en verkoop van bedrijfsvoertuigen" }],
+  pl: [{ value: "Ponad 30", label: "lat doświadczenia" }, { value: "Ponad 7 000", label: "sprzedanych ciężarówek" }, { value: "Cały świat", label: "Skup i sprzedaż pojazdów użytkowych" }],
+  es: [{ value: "Más de 30", label: "años de experiencia" }, { value: "Más de 7.000", label: "camiones vendidos" }, { value: "Todo el mundo", label: "Compra y venta de vehículos industriales" }],
+  it: [{ value: "Oltre 30", label: "anni di esperienza" }, { value: "Oltre 7.000", label: "camion venduti" }, { value: "Tutto il mondo", label: "Acquisto e vendita di veicoli commerciali" }],
+  cs: [{ value: "Více než 30", label: "let zkušeností" }, { value: "Více než 7 000", label: "prodaných nákladních vozů" }, { value: "Celosvětově", label: "Výkup a prodej užitkových vozidel" }],
+})[lang];
 
 const germanReasons = [
   {
@@ -123,11 +130,11 @@ const germanFaqs = [
   },
 ];
 
-const reasons = lang === "de" ? germanReasons : germanReasons.map((reason, index) => ({ ...reason, ...copy.reasons[index] }));
-const sellerGroups = lang === "de" ? germanSellerGroups : germanSellerGroups.map((group, index) => ({ ...group, ...copy.sellers[index] }));
-const keywords = lang === "de" ? germanKeywords : copy.keywords;
-const steps = lang === "de" ? germanSteps : copy.steps;
-const faqs = lang === "de" ? germanFaqs : copy.faqs;
+const reasons = contentLang === "de" ? germanReasons : germanReasons.map((reason, index) => ({ ...reason, ...copy.reasons[index] }));
+const sellerGroups = contentLang === "de" ? germanSellerGroups : germanSellerGroups.map((group, index) => ({ ...group, ...copy.sellers[index] }));
+const keywords = contentLang === "de" ? germanKeywords : copy.keywords;
+const steps = contentLang === "de" ? germanSteps : copy.steps;
+const faqs = contentLang === "de" ? germanFaqs : copy.faqs;
 
 const schema = [
   createBreadcrumbSchema([

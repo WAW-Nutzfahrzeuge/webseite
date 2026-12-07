@@ -5,6 +5,9 @@ import AboutPage from "../../components/AboutPage.astro";
 import LegalNoticePage from "../../components/LegalNoticePage.astro";
 import PrivacyPage from "../../components/PrivacyPage.astro";
 import TermsPage from "../../components/TermsPage.astro";
+import LocalizedProcessPage from "../../components/LocalizedProcessPage.astro";
+import LocalizedVehiclesPage from "../../components/LocalizedVehiclesPage.astro";
+import LocalizedContactPage from "../../components/LocalizedContactPage.astro";
 import {
   locales,
   routeMap,
@@ -13,7 +16,7 @@ import {
   type Locale,
 } from "../../data/i18n";
 
-type SharedRouteKey = Exclude<StaticRouteKey, "vehicles" | "process" | "contact">;
+type SharedRouteKey = StaticRouteKey;
 
 export function getStaticPaths() {
   const staticPaths: Array<{
@@ -23,7 +26,7 @@ export function getStaticPaths() {
 
   for (const lang of locales.filter((locale) => locale !== "de")) {
     for (const key of Object.keys(routeSlugAliases) as StaticRouteKey[]) {
-      if (key === "vehicles" || key === "process" || key === "contact") continue;
+      if ((lang === "en" || lang === "fr") && (key === "vehicles" || key === "process" || key === "contact")) continue;
 
       const canonicalSlug = routeMap[key][lang].split("/").filter(Boolean).at(-1);
       const slugs = new Set([canonicalSlug, ...routeSlugAliases[key]].filter(Boolean) as string[]);
@@ -55,6 +58,9 @@ const Page = {
   legalNotice: LegalNoticePage,
   privacy: PrivacyPage,
   terms: TermsPage,
+  process: LocalizedProcessPage,
+  vehicles: LocalizedVehiclesPage,
+  contact: LocalizedContactPage,
 }[pageKey];
 ---
 

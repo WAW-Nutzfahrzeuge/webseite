@@ -1,7 +1,10 @@
 ---
+import { getLocaleFromPath } from "../data/i18n";
+import { contactDisplayCopy } from "../data/contact";
+const copy = contactDisplayCopy[getLocaleFromPath(Astro.url.pathname)];
 const {
-  title = "Fahrzeug unverbindlich anbieten",
-  text = "Einzelfahrzeug oder Fuhrpark – auch beschädigt, ohne HU oder nicht fahrbereit: Name, Telefonnummer und E-Mail-Adresse reichen für den ersten Kontakt.",
+  title = copy.heroTitle,
+  text = copy.heroText,
 } = Astro.props;
 ---
 

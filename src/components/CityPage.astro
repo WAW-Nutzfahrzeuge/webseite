@@ -11,7 +11,8 @@ import { cities, indexableCitySlugs, type City } from "../data/cities";
 import { absoluteUrl, createBreadcrumbSchema, createFaqSchema } from "../utils/seo";
 import { getCityImage, getMobileCityImage } from "../utils/cityImages";
 import { getLocaleFromPath, localizePath, localizeCityPath, ui } from "../data/i18n";
-import { locationCopy, cityFaqs } from "../data/locations";
+import { locationCopy, cityFaqs, regionalText } from "../data/locations";
+import { contentLocale } from "../data/localeRegistry";
 import { homeCopy } from "../data/home";
 import { cityFocus } from "../data/cityFocus";
 
@@ -35,7 +36,7 @@ const schema = [
   createBreadcrumbSchema([{ name: ui[lang].home, url: absoluteUrl(localizePath("home", lang)) }, { name: ui[lang].locations, url: absoluteUrl(localizePath("locations", lang)) }, { name: city.name, url: canonical }]),
 ];
 ---
-<BaseLayout title={lang === "de" ? city.metaTitle : `${c.cityTitle} | WAW`} description={lang === "de" ? city.metaDescription : c.cityDescription} canonical={canonical} schema={schema}>
+<BaseLayout title={contentLocale(lang) === "de" ? regionalText(city.metaTitle, lang) : `${c.cityTitle} | WAW`} description={contentLocale(lang) === "de" ? regionalText(city.metaDescription, lang) : c.cityDescription} canonical={canonical} schema={schema}>
   {!indexableCitySlugs.has(city.slug) && <Fragment slot="head"><meta name="robots" content="noindex,follow" /></Fragment>}
   <Header />
   <main>

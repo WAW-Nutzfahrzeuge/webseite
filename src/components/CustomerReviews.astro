@@ -1,6 +1,7 @@
 ---
 import { getLocaleFromPath } from "../data/i18n";
 import { homeCopy } from "../data/home";
+import { contentLocale, expandRegionalLocales } from "../data/localeRegistry";
 const lang = getLocaleFromPath(Astro.url.pathname);
 const c = homeCopy[lang];
 const reviews = [
@@ -87,7 +88,93 @@ const reviews = [
   },
 ];
 
-const loopedReviews = [...reviews, ...reviews, ...reviews];
+const translatedTexts = {
+  nl: [
+    "Vriendelijk personeel dat telefonisch goed bereikbaar is. Het voertuig was zoals vooraf besproken en had geen gebreken of soortgelijke problemen. De volgende keer neem ik hier weer contact op.",
+    "Een zeer goed en betrouwbaar bedrijf. Alles verloopt soepel en probleemloos. Bekwame medewerkers die hun werk serieus nemen. Van mij krijgen ze 5 van de 5 sterren.",
+    "Topservice! Het voertuig had geen verborgen gebreken en was zoals beschreven in de advertentie. Als het nodig is, kom ik graag terug!",
+    "Vriendelijk personeel, altijd telefonisch bereikbaar en ze verkopen goede voertuigen. Zeer professioneel en aan te bevelen.",
+    "Een zeer bekwaam team. Het voertuig was zoals beschreven. Ik beveel ze graag aan.",
+    "Vriendelijk en tevreden met de aankoop. Zeker aan te bevelen voor startende transportondernemers.",
+    "Goede afhandeling. Het voertuig was zoals beschreven. Ik beveel jullie graag aan.",
+    "Goede afhandeling. Voertuig zoals beschreven. Graag nog een keer.",
+    "Eenvoudige communicatie, professioneel en betrouwbaar.",
+  ],
+  pl: [
+    "Przyjaźni pracownicy, z którymi łatwo skontaktować się telefonicznie. Pojazd był zgodny z wcześniejszymi ustaleniami, bez usterek ani podobnych problemów. Następnym razem ponownie się do nich zgłoszę.",
+    "Bardzo dobra i godna zaufania firma. Wszystko przebiega sprawnie i bez problemów. Kompetentni pracownicy, którzy poważnie traktują swoją pracę. Ode mnie 5 z 5 gwiazdek.",
+    "Świetna obsługa! Pojazd nie miał ukrytych wad i był zgodny z opisem w ogłoszeniu. W razie potrzeby chętnie wrócę!",
+    "Przyjaźni pracownicy, zawsze dostępni telefonicznie, sprzedający dobre pojazdy. Bardzo profesjonalnie, polecam.",
+    "Bardzo kompetentny zespół. Pojazd był zgodny z opisem. Chętnie polecam.",
+    "Miła obsługa, jestem zadowolony z zakupu. Zdecydowanie polecam początkującym przewoźnikom.",
+    "Sprawna obsługa. Pojazd był zgodny z opisem. Chętnie was polecę.",
+    "Sprawna obsługa. Pojazd zgodny z opisem. Chętnie ponownie skorzystam.",
+    "Łatwa komunikacja, profesjonalizm i rzetelność.",
+  ],
+  es: [
+    "Personal amable y fácil de contactar por teléfono. El vehículo estaba tal como se había acordado, sin defectos ni problemas similares. La próxima vez volveré a consultarles.",
+    "Una empresa muy buena y de confianza. Todo se gestiona bien y sin problemas. Personal competente que se toma su trabajo en serio. Les doy 5 de 5 estrellas.",
+    "¡Excelente servicio! El vehículo no tenía defectos ocultos y era tal como se describía en el anuncio. ¡Volveré cuando lo necesite!",
+    "Personal amable, siempre disponible por teléfono y que vende buenos vehículos. Muy profesionales y recomendables.",
+    "Un equipo muy competente. El vehículo era tal como se describía. Los recomiendo con mucho gusto.",
+    "Trato amable y estoy satisfecho con la compra. Sin duda recomendable para transportistas que están empezando.",
+    "Buena gestión. El vehículo era tal como se describía. Os recomendaré con mucho gusto.",
+    "Buena gestión. Vehículo tal como se describía. Encantado de repetir.",
+    "Comunicación sencilla, profesionalidad y fiabilidad.",
+  ],
+  it: [
+    "Personale cordiale e facilmente raggiungibile al telefono. Il veicolo era come concordato in precedenza, senza difetti o problemi simili. La prossima volta mi rivolgerò di nuovo a loro.",
+    "Un'azienda molto valida e affidabile. Tutto si svolge bene e senza problemi. Personale competente che prende sul serio il proprio lavoro. Per me sono 5 stelle su 5.",
+    "Servizio eccellente! Il veicolo non aveva difetti nascosti ed era come descritto nell'annuncio. Se necessario, tornerò volentieri!",
+    "Personale cordiale, sempre raggiungibile al telefono, che vende buoni veicoli. Molto professionale e da consigliare.",
+    "Un team molto competente. Il veicolo era come descritto. Li consiglio molto volentieri.",
+    "Accoglienza cordiale e sono soddisfatto dell'acquisto. Assolutamente consigliato ai trasportatori alle prime armi.",
+    "Buona gestione. Il veicolo era come descritto. Vi consiglierò volentieri.",
+    "Buona gestione. Veicolo come descritto. Tornerò volentieri.",
+    "Comunicazione semplice, professionalità e affidabilità.",
+  ],
+  cs: [
+    "Příjemní zaměstnanci, kteří jsou dobře dostupní po telefonu. Vozidlo odpovídalo předchozí domluvě a nemělo žádné závady ani podobné problémy. Příště se sem znovu obrátím.",
+    "Velmi dobrá a důvěryhodná firma. Vše probíhá hladce a bez problémů. Kompetentní zaměstnanci, kteří berou svou práci vážně. Ode mě 5 z 5 hvězdiček.",
+    "Skvělé služby! Vozidlo nemělo skryté vady a odpovídalo popisu v inzerátu. V případě potřeby se rád vrátím!",
+    "Příjemní zaměstnanci, vždy dostupní po telefonu, prodávají dobrá vozidla. Velmi profesionální, doporučuji.",
+    "Velmi kompetentní tým. Vozidlo odpovídalo popisu. Rád je doporučím.",
+    "Příjemné jednání a s nákupem jsem spokojený. Rozhodně doporučuji začínajícím dopravcům.",
+    "Dobré vyřízení. Vozidlo odpovídalo popisu. Ráda vás doporučím.",
+    "Dobré vyřízení. Vozidlo podle popisu. Rád využiji znovu.",
+    "Snadná komunikace, profesionalita a spolehlivost.",
+  ],
+};
+const metadata = expandRegionalLocales({
+  de: { guide: "Local Guide", reviews: ["Rezension", "Rezensionen", "Rezensionen"], ago: "vor 3 Jahren" },
+  en: { guide: "Local Guide", reviews: ["review", "reviews", "reviews"], ago: "3 years ago" },
+  fr: { guide: "Local Guide", reviews: ["avis", "avis", "avis"], ago: "il y a 3 ans" },
+  nl: { guide: "Lokale gids", reviews: ["beoordeling", "beoordelingen", "beoordelingen"], ago: "3 jaar geleden" },
+  pl: { guide: "Lokalny przewodnik", reviews: ["opinia", "opinie", "opinii"], ago: "3 lata temu" },
+  es: { guide: "Guía local", reviews: ["reseña", "reseñas", "reseñas"], ago: "hace 3 años" },
+  it: { guide: "Guida locale", reviews: ["recensione", "recensioni", "recensioni"], ago: "3 anni fa" },
+  cs: { guide: "Místní průvodce", reviews: ["recenze", "recenze", "recenzí"], ago: "před 3 lety" },
+})[lang];
+const reviewCounts = [23, 7, 3, 4, 24, 4, 1, 8, 10];
+const baseLocale = contentLocale(lang);
+const localizedReviews = reviews.map((review, index) => {
+  const count = reviewCounts[index];
+  const plural = baseLocale === "pl"
+    ? count % 10 >= 2 && count % 10 <= 4 && !(count % 100 >= 12 && count % 100 <= 14)
+    : baseLocale === "cs" ? count >= 2 && count <= 4 : true;
+  const reviewWord = metadata.reviews[count === 1 ? 0 : plural ? 1 : 2];
+  const guide = index === 0 || index === 4 ? `${metadata.guide} · ` : "";
+  const text = baseLocale === "de" ? review.text
+    : baseLocale === "en" ? review.textEn
+    : baseLocale === "fr" ? review.textFr
+    : translatedTexts[baseLocale][index];
+  return {
+    ...review,
+    localizedMeta: `${guide}${count} ${reviewWord} · ${metadata.ago}`,
+    localizedText: lang === "de-CH" ? text.replaceAll("ß", "ss") : text,
+  };
+});
+const loopedReviews = [...localizedReviews, ...localizedReviews, ...localizedReviews];
 ---
 
 <section class="home-reviews section" aria-labelledby="home-reviews-title">
@@ -116,13 +203,13 @@ const loopedReviews = [...reviews, ...reviews, ...reviews];
           <div class="review-top">
             <div>
               <strong>{review.name}</strong>
-              <span lang={lang}>{lang === "en" ? review.metaEn : lang === "fr" ? review.metaFr : review.meta}</span>
+              <span lang={lang}>{review.localizedMeta}</span>
             </div>
             <div class="review-rating" aria-label={c.rating}>
               <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
             </div>
           </div>
-          <p lang={lang}>“{lang === "en" ? review.textEn : lang === "fr" ? review.textFr : review.text}”</p>
+          <p lang={lang}>“{review.localizedText}”</p>
           <small>{c.reviewLabel}</small>
         </article>
         ))}

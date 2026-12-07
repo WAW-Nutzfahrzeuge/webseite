@@ -1,7 +1,8 @@
 ---
 import ThankYouPage from "../../components/ThankYouPage.astro";
+import { locales } from "../../data/i18n";
 export function getStaticPaths() {
-  return ["en", "fr"].map((lang) => ({ params: { lang } }));
+  return locales.filter(locale => locale !== "de").map((lang) => ({ params: { lang } }));
 }
 ---
 <ThankYouPage />
